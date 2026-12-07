@@ -1,0 +1,92 @@
+# omp docs
+
+> omp is a terminal coding agent. Every page below is also served as Markdown.
+
+## Get started
+
+- [Overview](https://omp.sh/docs/index.md): What omp is and where to begin.
+- [Install & update](https://omp.sh/docs/install.md): Install, update, and uninstall omp.
+- [Quickstart](https://omp.sh/docs/quickstart.md): Sign in, pick a model, and finish a first task.
+- [How omp works](https://omp.sh/docs/how-it-works.md): Sessions, tools, models, and approvals in one picture.
+- [Coming from other agents](https://omp.sh/docs/coming-from.md): Bring your setup from Claude Code, Codex, OpenCode, or pi.
+- [Best practices](https://omp.sh/docs/best-practices.md): Prompt well and keep omp on track.
+
+## Using omp
+
+- [Using omp](https://omp.sh/docs/using.md): The prompt, the transcript, and steering a running turn.
+- [Plan mode](https://omp.sh/docs/plan.md): Agree on a plan before any code changes.
+- [Goals & loops](https://omp.sh/docs/goal.md): Let omp work toward an objective on its own.
+- [Tern](https://omp.sh/docs/tern.md): A native terminal that gives omp live cards and panes.
+- [Voice](https://omp.sh/docs/voice.md): Talk to omp and hear it answer.
+
+## Sessions & context
+
+- [Sessions](https://omp.sh/docs/sessions.md): Resume, name, pin, move, share, and clean up sessions.
+- [Session tree](https://omp.sh/docs/session-tree.md): Rewind to an earlier turn or fork a new path.
+- [Context & compaction](https://omp.sh/docs/context.md): Keep long sessions sharp as the context fills.
+- [Memory](https://omp.sh/docs/memory.md): Let omp remember across sessions.
+
+## Models & accounts
+
+- [Providers](https://omp.sh/docs/providers.md): Connect an account or API key.
+- [Models & roles](https://omp.sh/docs/roles.md): Pick models, thinking levels, presets, and fallbacks.
+- [Speed, usage & cost](https://omp.sh/docs/usage.md): Fast and slow modes, usage limits, and cost.
+- [Custom & local models](https://omp.sh/docs/custom-models.md): Run local models or any compatible endpoint.
+- [Prewalk](https://omp.sh/docs/prewalk.md): Plan with a strong model, build with a fast one.
+
+## Tools & capabilities
+
+- [Files & shell](https://omp.sh/docs/files.md): Read, search, and run commands in your project.
+- [Editing code](https://omp.sh/docs/editing.md): How omp changes files, and how to undo it.
+- [Code intelligence & debugging](https://omp.sh/docs/code-intelligence.md): Language servers and debuggers for safer changes.
+- [Web & browser](https://omp.sh/docs/web.md): Search the web, read pages, and drive a browser.
+- [Desktop control](https://omp.sh/docs/computer.md): Let omp operate apps on your desktop.
+- [Code review](https://omp.sh/docs/review.md): Review changes, pull requests, and plans.
+- [Commits & git](https://omp.sh/docs/commit.md): Clean commits, a git view, and worktrees.
+- [GitHub & GitLab](https://omp.sh/docs/github.md): Issues, pull requests, and CI from the session.
+
+## Agents & collaboration
+
+- [Subagents](https://omp.sh/docs/subagents.md): Delegate work to parallel agents and background jobs.
+- [Advisor](https://omp.sh/docs/advisor.md): Add a second model that reviews as you go.
+- [Vibe mode](https://omp.sh/docs/vibe.md): Direct a team of persistent workers.
+- [Collab & streaming](https://omp.sh/docs/collab.md): Share a live session with teammates or viewers.
+
+## Safety & privacy
+
+- [Tool approvals](https://omp.sh/docs/approvals.md): Choose what runs on its own and what asks first.
+- [What leaves your machine](https://omp.sh/docs/privacy.md): Where your code, prompts, and credentials go.
+- [Credentials & secrets](https://omp.sh/docs/secrets.md): How sign-ins and keys are stored and shared.
+- [Security scans](https://omp.sh/docs/security.md): Find vulnerabilities with a dedicated review.
+
+## Customize
+
+- [Settings](https://omp.sh/docs/settings.md): Where settings live and how to change them.
+- [Ways to extend omp](https://omp.sh/docs/extend.md): Pick the right customization for the job.
+- [Context files](https://omp.sh/docs/context-files.md): Give omp standing project instructions.
+- [Skills](https://omp.sh/docs/skills.md): Reusable playbooks omp loads when needed.
+- [Prompt templates & keywords](https://omp.sh/docs/prompt-templates.md): Turn prompts into commands and one-word modes.
+- [Stream rules](https://omp.sh/docs/ttsr.md): Correct the model the moment it goes off track.
+- [MCP servers](https://omp.sh/docs/mcp.md): Connect external tools over MCP.
+- [Plugins & marketplaces](https://omp.sh/docs/plugins.md): Install and manage packaged extensions.
+- [Themes & status line](https://omp.sh/docs/themes.md): Change colors, symbols, and the status line.
+
+## Build & integrate
+
+- [Authoring extensions](https://omp.sh/docs/extension-authoring.md): Write hooks, tools, and commands in TypeScript.
+- [Authoring subagents](https://omp.sh/docs/subagent-authoring.md): Define reusable specialist agents.
+- [Authoring MCP servers](https://omp.sh/docs/mcp-authoring.md): Build an MCP server for omp.
+- [Headless & CI](https://omp.sh/docs/headless.md): Run omp in scripts and pipelines.
+- [SDK](https://omp.sh/docs/sdk.md): Embed omp in a Bun application.
+- [RPC](https://omp.sh/docs/rpc.md): Drive omp over JSON lines from any language.
+- [Editors (ACP)](https://omp.sh/docs/acp.md): Use omp from Zed and other ACP editors.
+
+## Reference & help
+
+- [CLI reference](https://omp.sh/docs/cli.md): Every command and flag.
+- [Slash commands](https://omp.sh/docs/slash.md): Every in-session command.
+- [Keybindings](https://omp.sh/docs/keybindings.md): Default shortcuts and how to change them.
+- [Environment variables](https://omp.sh/docs/env.md): Variables omp reads, by task.
+- [Built-in tools](https://omp.sh/docs/tools.md): What each tool does and how to turn it on or off.
+- [Session format](https://omp.sh/docs/session-format.md): The session file format, for tooling.
+- [Troubleshooting](https://omp.sh/docs/troubleshooting.md): Fix common problems fast.

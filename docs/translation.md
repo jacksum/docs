@@ -1,0 +1,48 @@
+# 翻译说明与许可证
+
+本站是 [omp 官网文档](https://omp.sh/docs)的非官方简体中文翻译，与 omp 项目及其维护者没有官方隶属关系。使用命令、配置或 API 时如有歧义，请核对各页顶部的官网原文。
+
+## 翻译范围与来源
+
+翻译范围以官网的[文档目录](https://omp.sh/llms.txt)和[站点地图](https://omp.sh/sitemap.xml)为准。正文来自官网提供的 Markdown 页面，按官网的分组与顺序组织。
+
+每页保留原文的章节、段落、列表、表格、代码示例和链接。代码块与行内代码保留原样，示例中的英文注释、提示词和输出也保留原样。文档间的链接指向中文页面，并保留原文标题锚点，便于章节跳转。
+
+译文由 AI 辅助生成，经过结构、代码、链接和构建检查，尚未经逐句人工审校。结构检查不能保证语义完全准确。
+
+[原文快照](https://github.com/jacksum/docs/tree/main/upstream)保存在仓库中。[来源清单](https://github.com/jacksum/docs/blob/main/source-manifest.json)记录每页的官网地址、原文 SHA-256 和抓取日期（`fetchedAt` 字段，UTC）。[翻译版本清单](https://github.com/jacksum/docs/blob/main/translation-manifest.json)记录各页译文所依据的原文哈希。官网变更后，需核对差异并同步译文。
+
+## 术语
+
+产品名、工具名、命令、配置键和协议名保留英文。常用术语采用以下译法：
+
+| 原文 | 译法 |
+|---|---|
+| agent | 智能体 |
+| subagent | 子智能体 |
+| provider | 提供商 |
+| harness | 运行框架 |
+| session | 会话 |
+| turn | 轮次 |
+| steering | 引导 |
+| compaction | 上下文压缩 |
+| context window | 上下文窗口 |
+| worktree | 工作树 |
+| tool approvals | 工具审批 |
+| prompt template | 提示词模板 |
+| stream rules | 流式规则 |
+| headless | 无界面 |
+| skills | 技能 |
+| fallback | 回退 |
+
+## 许可证与署名
+
+omp 上游项目采用 [MIT 许可证](https://github.com/can1357/oh-my-pi/blob/5499cf379e5db359deb901200e3e24c4e6ee1137/LICENSE)。本站保留其版权声明与许可文本，见[许可证全文](https://github.com/jacksum/docs/blob/main/LICENSE)。译文作为衍生文档同样按 MIT 许可证分发。
+
+上游版权声明：
+
+```text
+Copyright (c) 2025 Mario Zechner
+Copyright (c) 2025-2026 Can Bölük
+Copyright (c) 2026 Stencil Labs, Inc.
+```

@@ -1,0 +1,55 @@
+:root {
+  --rp-c-brand: #bf4c17;
+  --rp-c-brand-light: #dc642c;
+  --rp-c-brand-lighter: #f5d8c8;
+  --rp-c-brand-dark: #a73e12;
+  --rp-c-brand-darker: #87320f;
+  --rp-c-brand-tint: #bf4c1712;
+  --rp-font-family-base: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  --rp-font-family-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+}
+
+.dark {
+  --rp-c-brand: #f29a6d;
+  --rp-c-brand-light: #ffb38d;
+  --rp-c-brand-lighter: #593b2b;
+  --rp-c-brand-dark: #ee8b58;
+  --rp-c-brand-darker: #fbb38e;
+  --rp-c-brand-tint: #f29a6d18;
+}
+
+.rp-doc {
+  line-height: 1.85;
+  overflow-wrap: break-word;
+}
+
+.rp-doc h1 {
+  letter-spacing: -0.035em;
+}
+
+.rp-doc h2 {
+  letter-spacing: -0.02em;
+}
+
+.rp-doc :not(pre) > code {
+  overflow-wrap: anywhere;
+}
+
+.rp-doc > blockquote:first-of-type {
+  border-left-color: var(--rp-c-brand);
+  font-size: 0.9rem;
+}
+
+.rp-doc a[id] {
+  scroll-margin-top: 6rem;
+}
+
+.rp-doc table {
+  font-size: 0.9rem;
+}
+
+@media (max-width: 768px) {
+  .rp-doc h1 {
+    font-size: 1.9rem;
+  }
+}

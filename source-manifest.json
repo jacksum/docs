@@ -1,0 +1,709 @@
+{
+  "origin": "https://omp.sh",
+  "directoryUrl": "https://omp.sh/llms.txt",
+  "sitemapUrl": "https://omp.sh/sitemap.xml",
+  "fetchedAt": "2026-12-07T07:51:36.683Z",
+  "groups": [
+    {
+      "title": "Get started",
+      "pages": [
+        "index",
+        "install",
+        "quickstart",
+        "how-it-works",
+        "coming-from",
+        "best-practices"
+      ]
+    },
+    {
+      "title": "Using omp",
+      "pages": [
+        "using",
+        "plan",
+        "goal",
+        "tern",
+        "voice"
+      ]
+    },
+    {
+      "title": "Sessions & context",
+      "pages": [
+        "sessions",
+        "session-tree",
+        "context",
+        "memory"
+      ]
+    },
+    {
+      "title": "Models & accounts",
+      "pages": [
+        "providers",
+        "roles",
+        "usage",
+        "custom-models",
+        "prewalk"
+      ]
+    },
+    {
+      "title": "Tools & capabilities",
+      "pages": [
+        "files",
+        "editing",
+        "code-intelligence",
+        "web",
+        "computer",
+        "review",
+        "commit",
+        "github"
+      ]
+    },
+    {
+      "title": "Agents & collaboration",
+      "pages": [
+        "subagents",
+        "advisor",
+        "vibe",
+        "collab"
+      ]
+    },
+    {
+      "title": "Safety & privacy",
+      "pages": [
+        "approvals",
+        "privacy",
+        "secrets",
+        "security"
+      ]
+    },
+    {
+      "title": "Customize",
+      "pages": [
+        "settings",
+        "extend",
+        "context-files",
+        "skills",
+        "prompt-templates",
+        "ttsr",
+        "mcp",
+        "plugins",
+        "themes"
+      ]
+    },
+    {
+      "title": "Build & integrate",
+      "pages": [
+        "extension-authoring",
+        "subagent-authoring",
+        "mcp-authoring",
+        "headless",
+        "sdk",
+        "rpc",
+        "acp"
+      ]
+    },
+    {
+      "title": "Reference & help",
+      "pages": [
+        "cli",
+        "slash",
+        "keybindings",
+        "env",
+        "tools",
+        "session-format",
+        "troubleshooting"
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "slug": "index",
+      "title": "Overview",
+      "description": "What omp is and where to begin.",
+      "url": "https://omp.sh/docs",
+      "markdownUrl": "https://omp.sh/docs/index.md",
+      "sha256": "26e2ec2ef63b37477362db5c6f820d4292667806a0eb3a1dc2515c7becf1fcaf",
+      "file": "upstream/index.md",
+      "target": "docs/index.md"
+    },
+    {
+      "slug": "install",
+      "title": "Install & update",
+      "description": "Install, update, and uninstall omp.",
+      "url": "https://omp.sh/docs/install",
+      "markdownUrl": "https://omp.sh/docs/install.md",
+      "sha256": "0fb0b69b241c023116bac4e5d7feb84058bdabce7590981f35ee927ade0368cc",
+      "file": "upstream/install.md",
+      "target": "docs/install.md"
+    },
+    {
+      "slug": "quickstart",
+      "title": "Quickstart",
+      "description": "Sign in, pick a model, and finish a first task.",
+      "url": "https://omp.sh/docs/quickstart",
+      "markdownUrl": "https://omp.sh/docs/quickstart.md",
+      "sha256": "f194b7045747066404722b2a02b95e2bb7bfcd802f2197b4e680d95b5f7f9ecc",
+      "file": "upstream/quickstart.md",
+      "target": "docs/quickstart.md"
+    },
+    {
+      "slug": "how-it-works",
+      "title": "How omp works",
+      "description": "Sessions, tools, models, and approvals in one picture.",
+      "url": "https://omp.sh/docs/how-it-works",
+      "markdownUrl": "https://omp.sh/docs/how-it-works.md",
+      "sha256": "9ce3917d4b919949b82eb1a7139db428f35338b73655c71a95dedeeb46f53c30",
+      "file": "upstream/how-it-works.md",
+      "target": "docs/how-it-works.md"
+    },
+    {
+      "slug": "coming-from",
+      "title": "Coming from other agents",
+      "description": "Bring your setup from Claude Code, Codex, OpenCode, or pi.",
+      "url": "https://omp.sh/docs/coming-from",
+      "markdownUrl": "https://omp.sh/docs/coming-from.md",
+      "sha256": "d02bc2edc5312bd565f807d21d48fa719139cab1678a6a3c9128fe5a4ab24d79",
+      "file": "upstream/coming-from.md",
+      "target": "docs/coming-from.md"
+    },
+    {
+      "slug": "best-practices",
+      "title": "Best practices",
+      "description": "Prompt well and keep omp on track.",
+      "url": "https://omp.sh/docs/best-practices",
+      "markdownUrl": "https://omp.sh/docs/best-practices.md",
+      "sha256": "8bb0fbcb8ea2bdab6c46e0be120180d0ebab09d8d211ec638e9141a66d2d051a",
+      "file": "upstream/best-practices.md",
+      "target": "docs/best-practices.md"
+    },
+    {
+      "slug": "using",
+      "title": "Using omp",
+      "description": "The prompt, the transcript, and steering a running turn.",
+      "url": "https://omp.sh/docs/using",
+      "markdownUrl": "https://omp.sh/docs/using.md",
+      "sha256": "69fc0364842db686dec0eda1ed15a6c63d5a52abb65459167f3beccf2d0143d5",
+      "file": "upstream/using.md",
+      "target": "docs/using.md"
+    },
+    {
+      "slug": "plan",
+      "title": "Plan mode",
+      "description": "Agree on a plan before any code changes.",
+      "url": "https://omp.sh/docs/plan",
+      "markdownUrl": "https://omp.sh/docs/plan.md",
+      "sha256": "b1e430cf01a5455ad85b1843c3d2edf3f64b9c6f7790453168014852e002d4ef",
+      "file": "upstream/plan.md",
+      "target": "docs/plan.md"
+    },
+    {
+      "slug": "goal",
+      "title": "Goals & loops",
+      "description": "Let omp work toward an objective on its own.",
+      "url": "https://omp.sh/docs/goal",
+      "markdownUrl": "https://omp.sh/docs/goal.md",
+      "sha256": "d52e27f1fa2bb14688686b1c7fa11a87b7a6029edbbe09d1a964e6abd1258b03",
+      "file": "upstream/goal.md",
+      "target": "docs/goal.md"
+    },
+    {
+      "slug": "tern",
+      "title": "Tern",
+      "description": "A native terminal that gives omp live cards and panes.",
+      "url": "https://omp.sh/docs/tern",
+      "markdownUrl": "https://omp.sh/docs/tern.md",
+      "sha256": "a49a603817bd856c1892d90633f51258f81ab411b50cebb8704e70dea80c31ec",
+      "file": "upstream/tern.md",
+      "target": "docs/tern.md"
+    },
+    {
+      "slug": "voice",
+      "title": "Voice",
+      "description": "Talk to omp and hear it answer.",
+      "url": "https://omp.sh/docs/voice",
+      "markdownUrl": "https://omp.sh/docs/voice.md",
+      "sha256": "0628bc8d58fda2911d326c027776820962ad14aa56f66fa8a9c6ab2e100c7b25",
+      "file": "upstream/voice.md",
+      "target": "docs/voice.md"
+    },
+    {
+      "slug": "sessions",
+      "title": "Sessions",
+      "description": "Resume, name, pin, move, share, and clean up sessions.",
+      "url": "https://omp.sh/docs/sessions",
+      "markdownUrl": "https://omp.sh/docs/sessions.md",
+      "sha256": "7e4c312670a4aa9698028d6423191d31443f6bf0e5cee7beca13c82b0f5c3094",
+      "file": "upstream/sessions.md",
+      "target": "docs/sessions.md"
+    },
+    {
+      "slug": "session-tree",
+      "title": "Session tree",
+      "description": "Rewind to an earlier turn or fork a new path.",
+      "url": "https://omp.sh/docs/session-tree",
+      "markdownUrl": "https://omp.sh/docs/session-tree.md",
+      "sha256": "a08c5e460351f318aca6eb8e149bac9ab6b25412bd5e9b27cc25f6f4b27aee1f",
+      "file": "upstream/session-tree.md",
+      "target": "docs/session-tree.md"
+    },
+    {
+      "slug": "context",
+      "title": "Context & compaction",
+      "description": "Keep long sessions sharp as the context fills.",
+      "url": "https://omp.sh/docs/context",
+      "markdownUrl": "https://omp.sh/docs/context.md",
+      "sha256": "06c6b3b5c49a5476bebbd495a2e2d9d18120aa520e623cbeea3444566236491f",
+      "file": "upstream/context.md",
+      "target": "docs/context.md"
+    },
+    {
+      "slug": "memory",
+      "title": "Memory",
+      "description": "Let omp remember across sessions.",
+      "url": "https://omp.sh/docs/memory",
+      "markdownUrl": "https://omp.sh/docs/memory.md",
+      "sha256": "9ca789b1ff7ffce48aac33ea6f750220a1eb4489e321a333f664fec3fae860a1",
+      "file": "upstream/memory.md",
+      "target": "docs/memory.md"
+    },
+    {
+      "slug": "providers",
+      "title": "Providers",
+      "description": "Connect an account or API key.",
+      "url": "https://omp.sh/docs/providers",
+      "markdownUrl": "https://omp.sh/docs/providers.md",
+      "sha256": "77703cb18bbd0b7aebb7c62b2bb66352ace7e5e13fbd8ae2ff58957e0bae38a4",
+      "file": "upstream/providers.md",
+      "target": "docs/providers.md"
+    },
+    {
+      "slug": "roles",
+      "title": "Models & roles",
+      "description": "Pick models, thinking levels, presets, and fallbacks.",
+      "url": "https://omp.sh/docs/roles",
+      "markdownUrl": "https://omp.sh/docs/roles.md",
+      "sha256": "5709eef0a6b6c00bc613ca72d8d3de47ed4b803144e61d1f95202fd97ca06b45",
+      "file": "upstream/roles.md",
+      "target": "docs/roles.md"
+    },
+    {
+      "slug": "usage",
+      "title": "Speed, usage & cost",
+      "description": "Fast and slow modes, usage limits, and cost.",
+      "url": "https://omp.sh/docs/usage",
+      "markdownUrl": "https://omp.sh/docs/usage.md",
+      "sha256": "8576172e861eba71f69ffdc9ab6c982807a68afadddeb212945a3baeebb94e63",
+      "file": "upstream/usage.md",
+      "target": "docs/usage.md"
+    },
+    {
+      "slug": "custom-models",
+      "title": "Custom & local models",
+      "description": "Run local models or any compatible endpoint.",
+      "url": "https://omp.sh/docs/custom-models",
+      "markdownUrl": "https://omp.sh/docs/custom-models.md",
+      "sha256": "38ab9bf78c00ffa47f1ab4525c1ddfb814171adf9e7af6e091b335676f3f9194",
+      "file": "upstream/custom-models.md",
+      "target": "docs/custom-models.md"
+    },
+    {
+      "slug": "prewalk",
+      "title": "Prewalk",
+      "description": "Plan with a strong model, build with a fast one.",
+      "url": "https://omp.sh/docs/prewalk",
+      "markdownUrl": "https://omp.sh/docs/prewalk.md",
+      "sha256": "a356ba108d8babf0eea0ba2480bf5c7f83de911a563e165c16bdeb1d863cde42",
+      "file": "upstream/prewalk.md",
+      "target": "docs/prewalk.md"
+    },
+    {
+      "slug": "files",
+      "title": "Files & shell",
+      "description": "Read, search, and run commands in your project.",
+      "url": "https://omp.sh/docs/files",
+      "markdownUrl": "https://omp.sh/docs/files.md",
+      "sha256": "ff8dd489809e8af22358b8ed466fd18d188a1f21f68da73aa7855e61436ac3d1",
+      "file": "upstream/files.md",
+      "target": "docs/files.md"
+    },
+    {
+      "slug": "editing",
+      "title": "Editing code",
+      "description": "How omp changes files, and how to undo it.",
+      "url": "https://omp.sh/docs/editing",
+      "markdownUrl": "https://omp.sh/docs/editing.md",
+      "sha256": "983ccbc95d43d3628a8f98581ba6325f135a0ee6ecf2ba04d53c6ad8198d3e5f",
+      "file": "upstream/editing.md",
+      "target": "docs/editing.md"
+    },
+    {
+      "slug": "code-intelligence",
+      "title": "Code intelligence & debugging",
+      "description": "Language servers and debuggers for safer changes.",
+      "url": "https://omp.sh/docs/code-intelligence",
+      "markdownUrl": "https://omp.sh/docs/code-intelligence.md",
+      "sha256": "ddf8f511dfddb024425cf3cd48cb54fb0de9960a5e8a6d41716af109492a8183",
+      "file": "upstream/code-intelligence.md",
+      "target": "docs/code-intelligence.md"
+    },
+    {
+      "slug": "web",
+      "title": "Web & browser",
+      "description": "Search the web, read pages, and drive a browser.",
+      "url": "https://omp.sh/docs/web",
+      "markdownUrl": "https://omp.sh/docs/web.md",
+      "sha256": "d913acbfc1035a67b9690ec370f93c47753a33d52a0c985f924ce9a07b8a9bb2",
+      "file": "upstream/web.md",
+      "target": "docs/web.md"
+    },
+    {
+      "slug": "computer",
+      "title": "Desktop control",
+      "description": "Let omp operate apps on your desktop.",
+      "url": "https://omp.sh/docs/computer",
+      "markdownUrl": "https://omp.sh/docs/computer.md",
+      "sha256": "c406a0ff6f3026f70497d5961a7f0f8ff3d7ed5360ff92d86cb048f86ead833e",
+      "file": "upstream/computer.md",
+      "target": "docs/computer.md"
+    },
+    {
+      "slug": "review",
+      "title": "Code review",
+      "description": "Review changes, pull requests, and plans.",
+      "url": "https://omp.sh/docs/review",
+      "markdownUrl": "https://omp.sh/docs/review.md",
+      "sha256": "f3a46ffdf47eadbec1db6ef9a5685208e65baee78aa7ff7dda487a6bea75d4bc",
+      "file": "upstream/review.md",
+      "target": "docs/review.md"
+    },
+    {
+      "slug": "commit",
+      "title": "Commits & git",
+      "description": "Clean commits, a git view, and worktrees.",
+      "url": "https://omp.sh/docs/commit",
+      "markdownUrl": "https://omp.sh/docs/commit.md",
+      "sha256": "a79dd56d22a6f9358d3a8a0f50d912fc1dc3be1422ab43142493beca0789e215",
+      "file": "upstream/commit.md",
+      "target": "docs/commit.md"
+    },
+    {
+      "slug": "github",
+      "title": "GitHub & GitLab",
+      "description": "Issues, pull requests, and CI from the session.",
+      "url": "https://omp.sh/docs/github",
+      "markdownUrl": "https://omp.sh/docs/github.md",
+      "sha256": "3e31a1bd28032ae7a5becb622148cdf041dad1e5313e0c3299c28a1dbf024368",
+      "file": "upstream/github.md",
+      "target": "docs/github.md"
+    },
+    {
+      "slug": "subagents",
+      "title": "Subagents",
+      "description": "Delegate work to parallel agents and background jobs.",
+      "url": "https://omp.sh/docs/subagents",
+      "markdownUrl": "https://omp.sh/docs/subagents.md",
+      "sha256": "22d3ab577c58cc577a8a88a9f6de6ac616922ecdf00caffcb43f7130da958477",
+      "file": "upstream/subagents.md",
+      "target": "docs/subagents.md"
+    },
+    {
+      "slug": "advisor",
+      "title": "Advisor",
+      "description": "Add a second model that reviews as you go.",
+      "url": "https://omp.sh/docs/advisor",
+      "markdownUrl": "https://omp.sh/docs/advisor.md",
+      "sha256": "ed3c3f21074da87f360a058c4eb0849a5e7ce3e2dde61ed649c27ee87afaf66a",
+      "file": "upstream/advisor.md",
+      "target": "docs/advisor.md"
+    },
+    {
+      "slug": "vibe",
+      "title": "Vibe mode",
+      "description": "Direct a team of persistent workers.",
+      "url": "https://omp.sh/docs/vibe",
+      "markdownUrl": "https://omp.sh/docs/vibe.md",
+      "sha256": "f8f6aa29dc8fe810288a58857879e2deed88280e65a319770b34930ecc0278d6",
+      "file": "upstream/vibe.md",
+      "target": "docs/vibe.md"
+    },
+    {
+      "slug": "collab",
+      "title": "Collab & streaming",
+      "description": "Share a live session with teammates or viewers.",
+      "url": "https://omp.sh/docs/collab",
+      "markdownUrl": "https://omp.sh/docs/collab.md",
+      "sha256": "fc376b38d1c79b49c6eb8997f1bd9b3f90457a2992db9ce3cf37bb4db2f36901",
+      "file": "upstream/collab.md",
+      "target": "docs/collab.md"
+    },
+    {
+      "slug": "approvals",
+      "title": "Tool approvals",
+      "description": "Choose what runs on its own and what asks first.",
+      "url": "https://omp.sh/docs/approvals",
+      "markdownUrl": "https://omp.sh/docs/approvals.md",
+      "sha256": "ef2602f29d576a1bb1d8c231b792b25d134f60a196b936ae2d89f35324641c36",
+      "file": "upstream/approvals.md",
+      "target": "docs/approvals.md"
+    },
+    {
+      "slug": "privacy",
+      "title": "What leaves your machine",
+      "description": "Where your code, prompts, and credentials go.",
+      "url": "https://omp.sh/docs/privacy",
+      "markdownUrl": "https://omp.sh/docs/privacy.md",
+      "sha256": "b7b2c560dc474ee37433efe740f366f687ad1e5bd2e106361c4709bfc35ab019",
+      "file": "upstream/privacy.md",
+      "target": "docs/privacy.md"
+    },
+    {
+      "slug": "secrets",
+      "title": "Credentials & secrets",
+      "description": "How sign-ins and keys are stored and shared.",
+      "url": "https://omp.sh/docs/secrets",
+      "markdownUrl": "https://omp.sh/docs/secrets.md",
+      "sha256": "e6d1649cf32c8b7bfed27ae9f241afcd296cea32ac31c3b7b9360016dee09620",
+      "file": "upstream/secrets.md",
+      "target": "docs/secrets.md"
+    },
+    {
+      "slug": "security",
+      "title": "Security scans",
+      "description": "Find vulnerabilities with a dedicated review.",
+      "url": "https://omp.sh/docs/security",
+      "markdownUrl": "https://omp.sh/docs/security.md",
+      "sha256": "ca592d9dbebef9e820bc214f115bf027da3504452ebed8f964c0eb522289cd5f",
+      "file": "upstream/security.md",
+      "target": "docs/security.md"
+    },
+    {
+      "slug": "settings",
+      "title": "Settings",
+      "description": "Where settings live and how to change them.",
+      "url": "https://omp.sh/docs/settings",
+      "markdownUrl": "https://omp.sh/docs/settings.md",
+      "sha256": "610fb76f03866762c61250a63b1c4b664808436f1f98053ceff25903c655e41d",
+      "file": "upstream/settings.md",
+      "target": "docs/settings.md"
+    },
+    {
+      "slug": "extend",
+      "title": "Ways to extend omp",
+      "description": "Pick the right customization for the job.",
+      "url": "https://omp.sh/docs/extend",
+      "markdownUrl": "https://omp.sh/docs/extend.md",
+      "sha256": "3243ea09d2d9fb72653eb8b550157798267584316c5f53adc138a5baa486215e",
+      "file": "upstream/extend.md",
+      "target": "docs/extend.md"
+    },
+    {
+      "slug": "context-files",
+      "title": "Context files",
+      "description": "Give omp standing project instructions.",
+      "url": "https://omp.sh/docs/context-files",
+      "markdownUrl": "https://omp.sh/docs/context-files.md",
+      "sha256": "b2f6ea524a854315ddbb2e385cc85865de9911c76d79fa672b9fa109db2ce12a",
+      "file": "upstream/context-files.md",
+      "target": "docs/context-files.md"
+    },
+    {
+      "slug": "skills",
+      "title": "Skills",
+      "description": "Reusable playbooks omp loads when needed.",
+      "url": "https://omp.sh/docs/skills",
+      "markdownUrl": "https://omp.sh/docs/skills.md",
+      "sha256": "d0ff5c7ef0112d55c7dc6a23edbaa88fed1177c4854ba0a3a14b13aef7e151ac",
+      "file": "upstream/skills.md",
+      "target": "docs/skills.md"
+    },
+    {
+      "slug": "prompt-templates",
+      "title": "Prompt templates & keywords",
+      "description": "Turn prompts into commands and one-word modes.",
+      "url": "https://omp.sh/docs/prompt-templates",
+      "markdownUrl": "https://omp.sh/docs/prompt-templates.md",
+      "sha256": "c9fcac9bf0c29230806d1af3a58a9f458f498ba198fae87fcdeaf705a63fa2cc",
+      "file": "upstream/prompt-templates.md",
+      "target": "docs/prompt-templates.md"
+    },
+    {
+      "slug": "ttsr",
+      "title": "Stream rules",
+      "description": "Correct the model the moment it goes off track.",
+      "url": "https://omp.sh/docs/ttsr",
+      "markdownUrl": "https://omp.sh/docs/ttsr.md",
+      "sha256": "89209a8f29f536a3565d9aaead2dab8d7fec054c0da9905871ae6f0b1dd58418",
+      "file": "upstream/ttsr.md",
+      "target": "docs/ttsr.md"
+    },
+    {
+      "slug": "mcp",
+      "title": "MCP servers",
+      "description": "Connect external tools over MCP.",
+      "url": "https://omp.sh/docs/mcp",
+      "markdownUrl": "https://omp.sh/docs/mcp.md",
+      "sha256": "239beb5a4aa1029f906fb487949bce415ee5ca7e979c9589a6cf7e95b7a58747",
+      "file": "upstream/mcp.md",
+      "target": "docs/mcp.md"
+    },
+    {
+      "slug": "plugins",
+      "title": "Plugins & marketplaces",
+      "description": "Install and manage packaged extensions.",
+      "url": "https://omp.sh/docs/plugins",
+      "markdownUrl": "https://omp.sh/docs/plugins.md",
+      "sha256": "b0528289adbdaaf228d3ac7aaece28b7a9645e604ea03c965cd73f0125443ba9",
+      "file": "upstream/plugins.md",
+      "target": "docs/plugins.md"
+    },
+    {
+      "slug": "themes",
+      "title": "Themes & status line",
+      "description": "Change colors, symbols, and the status line.",
+      "url": "https://omp.sh/docs/themes",
+      "markdownUrl": "https://omp.sh/docs/themes.md",
+      "sha256": "977902e8ef165a97d72bc1bf4c9127df5e53726fa5d548536719982d87770961",
+      "file": "upstream/themes.md",
+      "target": "docs/themes.md"
+    },
+    {
+      "slug": "extension-authoring",
+      "title": "Authoring extensions",
+      "description": "Write hooks, tools, and commands in TypeScript.",
+      "url": "https://omp.sh/docs/extension-authoring",
+      "markdownUrl": "https://omp.sh/docs/extension-authoring.md",
+      "sha256": "46535b5d6f36a3dd089d63774e7d73db1b94fa57bc679304779d85bf07b84dd6",
+      "file": "upstream/extension-authoring.md",
+      "target": "docs/extension-authoring.md"
+    },
+    {
+      "slug": "subagent-authoring",
+      "title": "Authoring subagents",
+      "description": "Define reusable specialist agents.",
+      "url": "https://omp.sh/docs/subagent-authoring",
+      "markdownUrl": "https://omp.sh/docs/subagent-authoring.md",
+      "sha256": "15bab9d25c19e7e7cb3a191ee94abbfd833de9d9554dbe4af513704393c82070",
+      "file": "upstream/subagent-authoring.md",
+      "target": "docs/subagent-authoring.md"
+    },
+    {
+      "slug": "mcp-authoring",
+      "title": "Authoring MCP servers",
+      "description": "Build an MCP server for omp.",
+      "url": "https://omp.sh/docs/mcp-authoring",
+      "markdownUrl": "https://omp.sh/docs/mcp-authoring.md",
+      "sha256": "273c66abcd05945bc3cd5cd95184836f51d9bbf44a377b9d6f47157bd8c621ad",
+      "file": "upstream/mcp-authoring.md",
+      "target": "docs/mcp-authoring.md"
+    },
+    {
+      "slug": "headless",
+      "title": "Headless & CI",
+      "description": "Run omp in scripts and pipelines.",
+      "url": "https://omp.sh/docs/headless",
+      "markdownUrl": "https://omp.sh/docs/headless.md",
+      "sha256": "e41ff83bcdfaf62d1249839311b111e8997674b8015b80a05687b45e3943a71f",
+      "file": "upstream/headless.md",
+      "target": "docs/headless.md"
+    },
+    {
+      "slug": "sdk",
+      "title": "SDK",
+      "description": "Embed omp in a Bun application.",
+      "url": "https://omp.sh/docs/sdk",
+      "markdownUrl": "https://omp.sh/docs/sdk.md",
+      "sha256": "0661bdcdddcc29c302878c6f17de9f03ae70ce495ed207521c9d3701e5c136d5",
+      "file": "upstream/sdk.md",
+      "target": "docs/sdk.md"
+    },
+    {
+      "slug": "rpc",
+      "title": "RPC",
+      "description": "Drive omp over JSON lines from any language.",
+      "url": "https://omp.sh/docs/rpc",
+      "markdownUrl": "https://omp.sh/docs/rpc.md",
+      "sha256": "b76fc556185910b02220b311eadd04bb90f4273cc8e773491fb496bcbf662501",
+      "file": "upstream/rpc.md",
+      "target": "docs/rpc.md"
+    },
+    {
+      "slug": "acp",
+      "title": "Editors (ACP)",
+      "description": "Use omp from Zed and other ACP editors.",
+      "url": "https://omp.sh/docs/acp",
+      "markdownUrl": "https://omp.sh/docs/acp.md",
+      "sha256": "e241360c940d5d8ef8fd000ecf579f73049d68a19223dc9a62cb580a570c0aee",
+      "file": "upstream/acp.md",
+      "target": "docs/acp.md"
+    },
+    {
+      "slug": "cli",
+      "title": "CLI reference",
+      "description": "Every command and flag.",
+      "url": "https://omp.sh/docs/cli",
+      "markdownUrl": "https://omp.sh/docs/cli.md",
+      "sha256": "a12bedf1e11f33c982aacc95f8c7535b1b262a9335039444288ff672ba9b979e",
+      "file": "upstream/cli.md",
+      "target": "docs/cli.md"
+    },
+    {
+      "slug": "slash",
+      "title": "Slash commands",
+      "description": "Every in-session command.",
+      "url": "https://omp.sh/docs/slash",
+      "markdownUrl": "https://omp.sh/docs/slash.md",
+      "sha256": "2d8e4478b23810fa997285e1547548f87bbdbbbeedf7d42b04dde57c734926a9",
+      "file": "upstream/slash.md",
+      "target": "docs/slash.md"
+    },
+    {
+      "slug": "keybindings",
+      "title": "Keybindings",
+      "description": "Default shortcuts and how to change them.",
+      "url": "https://omp.sh/docs/keybindings",
+      "markdownUrl": "https://omp.sh/docs/keybindings.md",
+      "sha256": "1e121cac0027b443e10b20cb5f52bc6c339cf12aedc115b64311fe2f4212052e",
+      "file": "upstream/keybindings.md",
+      "target": "docs/keybindings.md"
+    },
+    {
+      "slug": "env",
+      "title": "Environment variables",
+      "description": "Variables omp reads, by task.",
+      "url": "https://omp.sh/docs/env",
+      "markdownUrl": "https://omp.sh/docs/env.md",
+      "sha256": "3800f025d49aa9eeee047cd7780bea221e0e6fc61ddf678385c34fc6a79d01d7",
+      "file": "upstream/env.md",
+      "target": "docs/env.md"
+    },
+    {
+      "slug": "tools",
+      "title": "Built-in tools",
+      "description": "What each tool does and how to turn it on or off.",
+      "url": "https://omp.sh/docs/tools",
+      "markdownUrl": "https://omp.sh/docs/tools.md",
+      "sha256": "b1b473ada9feb47c24d7a22aed6bc010f881c68582efbc97f7570dfbe28955b6",
+      "file": "upstream/tools.md",
+      "target": "docs/tools.md"
+    },
+    {
+      "slug": "session-format",
+      "title": "Session format",
+      "description": "The session file format, for tooling.",
+      "url": "https://omp.sh/docs/session-format",
+      "markdownUrl": "https://omp.sh/docs/session-format.md",
+      "sha256": "9a44a8310ff31b45e95b9349a42307a70a314b3deeaf7589869904fad3f87dcc",
+      "file": "upstream/session-format.md",
+      "target": "docs/session-format.md"
+    },
+    {
+      "slug": "troubleshooting",
+      "title": "Troubleshooting",
+      "description": "Fix common problems fast.",
+      "url": "https://omp.sh/docs/troubleshooting",
+      "markdownUrl": "https://omp.sh/docs/troubleshooting.md",
+      "sha256": "675595b69a6a89413ebd9aa484c43a43727088747811636677a6192c2d345aa5",
+      "file": "upstream/troubleshooting.md",
+      "target": "docs/troubleshooting.md"
+    }
+  ]
+}

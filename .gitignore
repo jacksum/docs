@@ -1,8 +1,7 @@
 /node_modules/
-/sites/*/node_modules/
 /doc_build/
-/.collection-build-*/
-/sites/*/doc_build/
+/.translation-work/
+/.rspress/
 .env
 .env.*
 *.log

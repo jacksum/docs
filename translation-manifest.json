@@ -1,0 +1,240 @@
+{
+  "pages": [
+    {
+      "slug": "index",
+      "sourceSha256": "26e2ec2ef63b37477362db5c6f820d4292667806a0eb3a1dc2515c7becf1fcaf"
+    },
+    {
+      "slug": "install",
+      "sourceSha256": "0fb0b69b241c023116bac4e5d7feb84058bdabce7590981f35ee927ade0368cc"
+    },
+    {
+      "slug": "quickstart",
+      "sourceSha256": "f194b7045747066404722b2a02b95e2bb7bfcd802f2197b4e680d95b5f7f9ecc"
+    },
+    {
+      "slug": "how-it-works",
+      "sourceSha256": "9ce3917d4b919949b82eb1a7139db428f35338b73655c71a95dedeeb46f53c30"
+    },
+    {
+      "slug": "coming-from",
+      "sourceSha256": "d02bc2edc5312bd565f807d21d48fa719139cab1678a6a3c9128fe5a4ab24d79"
+    },
+    {
+      "slug": "best-practices",
+      "sourceSha256": "8bb0fbcb8ea2bdab6c46e0be120180d0ebab09d8d211ec638e9141a66d2d051a"
+    },
+    {
+      "slug": "using",
+      "sourceSha256": "69fc0364842db686dec0eda1ed15a6c63d5a52abb65459167f3beccf2d0143d5"
+    },
+    {
+      "slug": "plan",
+      "sourceSha256": "b1e430cf01a5455ad85b1843c3d2edf3f64b9c6f7790453168014852e002d4ef"
+    },
+    {
+      "slug": "goal",
+      "sourceSha256": "d52e27f1fa2bb14688686b1c7fa11a87b7a6029edbbe09d1a964e6abd1258b03"
+    },
+    {
+      "slug": "tern",
+      "sourceSha256": "a49a603817bd856c1892d90633f51258f81ab411b50cebb8704e70dea80c31ec"
+    },
+    {
+      "slug": "voice",
+      "sourceSha256": "0628bc8d58fda2911d326c027776820962ad14aa56f66fa8a9c6ab2e100c7b25"
+    },
+    {
+      "slug": "sessions",
+      "sourceSha256": "7e4c312670a4aa9698028d6423191d31443f6bf0e5cee7beca13c82b0f5c3094"
+    },
+    {
+      "slug": "session-tree",
+      "sourceSha256": "a08c5e460351f318aca6eb8e149bac9ab6b25412bd5e9b27cc25f6f4b27aee1f"
+    },
+    {
+      "slug": "context",
+      "sourceSha256": "06c6b3b5c49a5476bebbd495a2e2d9d18120aa520e623cbeea3444566236491f"
+    },
+    {
+      "slug": "memory",
+      "sourceSha256": "9ca789b1ff7ffce48aac33ea6f750220a1eb4489e321a333f664fec3fae860a1"
+    },
+    {
+      "slug": "providers",
+      "sourceSha256": "77703cb18bbd0b7aebb7c62b2bb66352ace7e5e13fbd8ae2ff58957e0bae38a4"
+    },
+    {
+      "slug": "roles",
+      "sourceSha256": "5709eef0a6b6c00bc613ca72d8d3de47ed4b803144e61d1f95202fd97ca06b45"
+    },
+    {
+      "slug": "usage",
+      "sourceSha256": "8576172e861eba71f69ffdc9ab6c982807a68afadddeb212945a3baeebb94e63"
+    },
+    {
+      "slug": "custom-models",
+      "sourceSha256": "38ab9bf78c00ffa47f1ab4525c1ddfb814171adf9e7af6e091b335676f3f9194"
+    },
+    {
+      "slug": "prewalk",
+      "sourceSha256": "a356ba108d8babf0eea0ba2480bf5c7f83de911a563e165c16bdeb1d863cde42"
+    },
+    {
+      "slug": "files",
+      "sourceSha256": "ff8dd489809e8af22358b8ed466fd18d188a1f21f68da73aa7855e61436ac3d1"
+    },
+    {
+      "slug": "editing",
+      "sourceSha256": "983ccbc95d43d3628a8f98581ba6325f135a0ee6ecf2ba04d53c6ad8198d3e5f"
+    },
+    {
+      "slug": "code-intelligence",
+      "sourceSha256": "ddf8f511dfddb024425cf3cd48cb54fb0de9960a5e8a6d41716af109492a8183"
+    },
+    {
+      "slug": "web",
+      "sourceSha256": "d913acbfc1035a67b9690ec370f93c47753a33d52a0c985f924ce9a07b8a9bb2"
+    },
+    {
+      "slug": "computer",
+      "sourceSha256": "c406a0ff6f3026f70497d5961a7f0f8ff3d7ed5360ff92d86cb048f86ead833e"
+    },
+    {
+      "slug": "review",
+      "sourceSha256": "f3a46ffdf47eadbec1db6ef9a5685208e65baee78aa7ff7dda487a6bea75d4bc"
+    },
+    {
+      "slug": "commit",
+      "sourceSha256": "a79dd56d22a6f9358d3a8a0f50d912fc1dc3be1422ab43142493beca0789e215"
+    },
+    {
+      "slug": "github",
+      "sourceSha256": "3e31a1bd28032ae7a5becb622148cdf041dad1e5313e0c3299c28a1dbf024368"
+    },
+    {
+      "slug": "subagents",
+      "sourceSha256": "22d3ab577c58cc577a8a88a9f6de6ac616922ecdf00caffcb43f7130da958477"
+    },
+    {
+      "slug": "advisor",
+      "sourceSha256": "ed3c3f21074da87f360a058c4eb0849a5e7ce3e2dde61ed649c27ee87afaf66a"
+    },
+    {
+      "slug": "vibe",
+      "sourceSha256": "f8f6aa29dc8fe810288a58857879e2deed88280e65a319770b34930ecc0278d6"
+    },
+    {
+      "slug": "collab",
+      "sourceSha256": "fc376b38d1c79b49c6eb8997f1bd9b3f90457a2992db9ce3cf37bb4db2f36901"
+    },
+    {
+      "slug": "approvals",
+      "sourceSha256": "ef2602f29d576a1bb1d8c231b792b25d134f60a196b936ae2d89f35324641c36"
+    },
+    {
+      "slug": "privacy",
+      "sourceSha256": "b7b2c560dc474ee37433efe740f366f687ad1e5bd2e106361c4709bfc35ab019"
+    },
+    {
+      "slug": "secrets",
+      "sourceSha256": "e6d1649cf32c8b7bfed27ae9f241afcd296cea32ac31c3b7b9360016dee09620"
+    },
+    {
+      "slug": "security",
+      "sourceSha256": "ca592d9dbebef9e820bc214f115bf027da3504452ebed8f964c0eb522289cd5f"
+    },
+    {
+      "slug": "settings",
+      "sourceSha256": "610fb76f03866762c61250a63b1c4b664808436f1f98053ceff25903c655e41d"
+    },
+    {
+      "slug": "extend",
+      "sourceSha256": "3243ea09d2d9fb72653eb8b550157798267584316c5f53adc138a5baa486215e"
+    },
+    {
+      "slug": "context-files",
+      "sourceSha256": "b2f6ea524a854315ddbb2e385cc85865de9911c76d79fa672b9fa109db2ce12a"
+    },
+    {
+      "slug": "skills",
+      "sourceSha256": "d0ff5c7ef0112d55c7dc6a23edbaa88fed1177c4854ba0a3a14b13aef7e151ac"
+    },
+    {
+      "slug": "prompt-templates",
+      "sourceSha256": "c9fcac9bf0c29230806d1af3a58a9f458f498ba198fae87fcdeaf705a63fa2cc"
+    },
+    {
+      "slug": "ttsr",
+      "sourceSha256": "89209a8f29f536a3565d9aaead2dab8d7fec054c0da9905871ae6f0b1dd58418"
+    },
+    {
+      "slug": "mcp",
+      "sourceSha256": "239beb5a4aa1029f906fb487949bce415ee5ca7e979c9589a6cf7e95b7a58747"
+    },
+    {
+      "slug": "plugins",
+      "sourceSha256": "b0528289adbdaaf228d3ac7aaece28b7a9645e604ea03c965cd73f0125443ba9"
+    },
+    {
+      "slug": "themes",
+      "sourceSha256": "977902e8ef165a97d72bc1bf4c9127df5e53726fa5d548536719982d87770961"
+    },
+    {
+      "slug": "extension-authoring",
+      "sourceSha256": "46535b5d6f36a3dd089d63774e7d73db1b94fa57bc679304779d85bf07b84dd6"
+    },
+    {
+      "slug": "subagent-authoring",
+      "sourceSha256": "15bab9d25c19e7e7cb3a191ee94abbfd833de9d9554dbe4af513704393c82070"
+    },
+    {
+      "slug": "mcp-authoring",
+      "sourceSha256": "273c66abcd05945bc3cd5cd95184836f51d9bbf44a377b9d6f47157bd8c621ad"
+    },
+    {
+      "slug": "headless",
+      "sourceSha256": "e41ff83bcdfaf62d1249839311b111e8997674b8015b80a05687b45e3943a71f"
+    },
+    {
+      "slug": "sdk",
+      "sourceSha256": "0661bdcdddcc29c302878c6f17de9f03ae70ce495ed207521c9d3701e5c136d5"
+    },
+    {
+      "slug": "rpc",
+      "sourceSha256": "b76fc556185910b02220b311eadd04bb90f4273cc8e773491fb496bcbf662501"
+    },
+    {
+      "slug": "acp",
+      "sourceSha256": "e241360c940d5d8ef8fd000ecf579f73049d68a19223dc9a62cb580a570c0aee"
+    },
+    {
+      "slug": "cli",
+      "sourceSha256": "a12bedf1e11f33c982aacc95f8c7535b1b262a9335039444288ff672ba9b979e"
+    },
+    {
+      "slug": "slash",
+      "sourceSha256": "2d8e4478b23810fa997285e1547548f87bbdbbbeedf7d42b04dde57c734926a9"
+    },
+    {
+      "slug": "keybindings",
+      "sourceSha256": "1e121cac0027b443e10b20cb5f52bc6c339cf12aedc115b64311fe2f4212052e"
+    },
+    {
+      "slug": "env",
+      "sourceSha256": "3800f025d49aa9eeee047cd7780bea221e0e6fc61ddf678385c34fc6a79d01d7"
+    },
+    {
+      "slug": "tools",
+      "sourceSha256": "b1b473ada9feb47c24d7a22aed6bc010f881c68582efbc97f7570dfbe28955b6"
+    },
+    {
+      "slug": "session-format",
+      "sourceSha256": "9a44a8310ff31b45e95b9349a42307a70a314b3deeaf7589869904fad3f87dcc"
+    },
+    {
+      "slug": "troubleshooting",
+      "sourceSha256": "675595b69a6a89413ebd9aa484c43a43727088747811636677a6192c2d345aa5"
+    }
+  ]
+}
