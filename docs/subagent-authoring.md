@@ -1,3 +1,7 @@
+---
+description: "在一个 Markdown 文件中定义一个具名的专用智能体，为其提供所需的工具和模型，然后让 omp 按名称将工作委派给它。"
+---
+
 <a id="authoring-subagents"></a>
 
 # 编写子智能体

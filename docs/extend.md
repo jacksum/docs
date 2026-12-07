@@ -1,3 +1,7 @@
+---
+description: "根据你想更改的内容，选择合适的 omp 自定义方式。omp 提供了多种改变其行为的方式，从包含指令的 Markdown 文件，到在智能体内部运行的 TypeScript 代码。"
+---
+
 <a id="ways-to-extend-omp"></a>
 
 # 扩展 omp 的方式

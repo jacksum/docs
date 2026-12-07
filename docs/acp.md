@@ -1,3 +1,7 @@
+---
+description: "将 omp 添加到 Zed、JetBrains IDE 或任何其他 ACP 编辑器，在编辑器的智能体面板中与它协作。"
+---
+
 <a id="editors-acp"></a>
 
 # 编辑器（ACP）

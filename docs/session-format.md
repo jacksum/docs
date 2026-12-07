@@ -1,3 +1,7 @@
+---
+description: "使用你自己的工具读取、移动、脱敏和验证 omp 保存的会话文件，而不破坏它们。omp 将每个会话保存为一个 JSONL 文件：每行一个 JSON 对象。"
+---
+
 <a id="session-format"></a>
 
 # 会话格式

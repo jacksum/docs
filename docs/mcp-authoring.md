@@ -1,3 +1,7 @@
+---
+description: "构建 MCP 服务器，将其连接到 omp，并设计其工具、结果和错误，让 omp 能够有效地使用它们。"
+---
+
 <a id="authoring-mcp-servers"></a>
 
 # 编写 MCP 服务器

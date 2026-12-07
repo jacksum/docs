@@ -3,6 +3,8 @@ import { readFile, readdir } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { canonicalLink, headings, parse, resolveOfficialLink, sha256, stripTranslationNotice, structure, walk } from './markdown.mjs';
+import { navigationChanged, parseOfficialDirectory } from './upstream-directory.mjs';
+import { pageMetadata } from './page-metadata.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const read = (path) => readFile(resolve(root, path), 'utf8');
@@ -12,16 +14,19 @@ const translations = JSON.parse(await read('translation-manifest.json'));
 const known = new Set(manifest.pages.map(({ slug }) => slug));
 assert.equal(known.size, manifest.pages.length, 'Duplicate source pages');
 const directory = await read('upstream/llms.txt');
-const directorySlugs = [...directory.matchAll(/\]\(https:\/\/omp\.sh\/docs\/([\w-]+)\.md\)/g)].map(([, slug]) => slug);
-assert.deepEqual(manifest.pages.map(({ slug }) => slug), directorySlugs, 'Source manifest does not cover the official directory');
 const sitemap = await read('upstream/sitemap.xml');
-const sitemapSlugs = [...sitemap.matchAll(/<loc>https:\/\/omp\.sh\/docs(?:\/([\w-]+))?<\/loc>/g)].map(([, slug]) => slug || 'index');
-assert.deepEqual([...known].sort(), sitemapSlugs.sort(), 'Source manifest and sitemap disagree');
+const officialDirectory = parseOfficialDirectory(directory, sitemap);
+assert.ok(!navigationChanged(manifest, officialDirectory), 'Source manifest navigation does not match the official directory snapshot');
 assert.deepEqual(manifest.groups.flatMap(({ pages }) => pages), [...known], 'Navigation is incomplete or out of order');
 assert.deepEqual(translations.pages.map(({ slug }) => slug), [...known], 'Missing or extra translation revisions');
 const revisions = new Map(translations.pages.map((page) => [page.slug, page.sourceSha256]));
 const files = (await readdir(resolve(root, 'docs'))).filter((name) => name.endsWith('.md')).sort();
 assert.deepEqual(files, [...known].map((slug) => `${slug}.md`).concat('translation.md').sort(), 'Missing or extra published Markdown pages');
+for (const name of files) {
+  const { description } = pageMetadata(await read(`docs/${name}`));
+  assert.ok(typeof description === 'string' && description.length >= 50 && description.length <= 160, `${name}: description frontmatter must contain 50-160 characters`);
+  assert.ok(!/`|\*\*|\]\(/.test(description), `${name}: description must be plain text`);
+}
 const contents = new Map();
 const ids = new Map();
 let codeBlocks = 0, tableRows = 0;

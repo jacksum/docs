@@ -1,3 +1,7 @@
+---
+description: "在 AGENTS.md 中编写一次项目规则，让 omp 在每个会话中遵循这些规则。上下文文件是包含长期有效指令的 Markdown 文件。"
+---
+
 <a id="context-files"></a>
 
 # 上下文文件

@@ -3,6 +3,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { renderTranslation, sha256, structure } from './markdown.mjs';
+import { withDescription } from './page-metadata.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const input = process.argv[2];
@@ -30,7 +31,7 @@ for (const page of pages) {
   });
   if (metadata) assert.equal(metadata.sourceSha256, page.sha256, `${page.slug}: translation belongs to another source revision`);
   assert.deepEqual(structure(translated, page.slug, known), structure(source, page.slug, known), `${page.slug}: incomplete translation or modified code`);
-  const output = renderTranslation(source, translated, page, known);
+  const output = withDescription(renderTranslation(source, translated, page, known));
   assert.deepEqual(structure(output, page.slug, known), structure(source, page.slug, known), `${page.slug}: import changed structure`);
   prepared.push({ path: resolve(root, page.target), content: output });
   revisions.set(page.slug, { slug: page.slug, sourceSha256: page.sha256 });

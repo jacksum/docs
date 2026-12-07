@@ -1,3 +1,7 @@
+---
+description: "复用 Claude Code、Codex、OpenCode 或 pi 的项目文件，导入以往的会话，并了解日常命令在 omp 中的对应方式。"
+---
+
 <a id="coming-from-other-agents"></a>
 
 # 从其他智能体迁移

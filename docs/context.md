@@ -1,3 +1,7 @@
+---
+description: "查看上下文窗口中有哪些内容，让自动上下文压缩保持长会话顺畅运行，并有针对性地使用 /compact、/handoff 和 /shake。"
+---
+
 <a id="context--compaction"></a>
 
 # 上下文与上下文压缩

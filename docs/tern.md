@@ -1,3 +1,7 @@
+---
+description: "在 Tern 中运行 omp，即可获得实时智能体卡片、计划评论、麦克风按钮，以及会话旁的浏览器标签页。"
+---
+
 # Tern
 
 <!-- translation-source -->

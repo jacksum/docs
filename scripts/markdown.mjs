@@ -2,9 +2,10 @@ import { createHash } from 'node:crypto';
 import { unified } from 'unified';
 import remarkParse from 'remark-parse';
 import remarkGfm from 'remark-gfm';
+import remarkFrontmatter from 'remark-frontmatter';
 import GithubSlugger from 'github-slugger';
 
-const parser = unified().use(remarkParse).use(remarkGfm);
+const parser = unified().use(remarkParse).use(remarkGfm).use(remarkFrontmatter);
 export const parse = (text) => parser.parse(text);
 export const sha256 = (text) => createHash('sha256').update(text).digest('hex');
 export function walk(node, visit) {

@@ -1,3 +1,7 @@
+---
+description: "让 omp 使用你自己的 gh 或 glab 登录身份读取议题、审查和更新拉取请求、安全地检出 PR 分支，并跟踪 CI。"
+---
+
 <a id="github--gitlab"></a>
 
 # GitHub 与 GitLab

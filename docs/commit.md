@@ -1,3 +1,7 @@
+---
+description: "只提交 omp 更改的内容，在 git 视图中手动审查和暂存，并将有风险的工作移入工作树。omp 从不自行提交。"
+---
+
 <a id="commits--git"></a>
 
 # 提交与 git

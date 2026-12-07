@@ -3,23 +3,31 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=22.12.0" },
+  "engines": {
+    "node": ">=22.12.0"
+  },
   "scripts": {
     "dev": "rspress dev --host 127.0.0.1",
-    "build": "node scripts/verify.mjs && rspress build",
+    "build": "npm run typecheck && node scripts/verify.mjs && rspress build",
+    "typecheck": "tsc --noEmit",
     "verify": "node scripts/verify.mjs",
     "verify:build": "node scripts/verify-build.mjs",
     "test": "node --test scripts/*.test.mjs",
     "preview": "rspress preview --host 127.0.0.1",
     "sync:upstream": "node scripts/sync-upstream.mjs",
-    "check:upstream": "node scripts/sync-upstream.mjs --check"
+    "check:upstream": "node scripts/sync-upstream.mjs --check",
+    "metadata": "node scripts/page-metadata.mjs"
   },
   "devDependencies": {
     "@rspress/core": "2.1.4",
+    "@types/node": "22.20.7",
     "github-slugger": "2.0.0",
     "parse5": "7.3.0",
+    "remark-frontmatter": "5.0.0",
     "remark-gfm": "4.0.1",
     "remark-parse": "11.0.0",
-    "unified": "11.0.5"
+    "typescript": "7.0.2",
+    "unified": "11.0.5",
+    "yaml": "2.9.0"
   }
 }

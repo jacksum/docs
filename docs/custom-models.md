@@ -1,3 +1,7 @@
+---
+description: "在本地模型服务器、公司网关或任何支持受支持 API 的端点上运行 omp。omp 内置了一份托管提供商目录。"
+---
+
 <a id="custom--local-models"></a>
 
 # 自定义与本地模型

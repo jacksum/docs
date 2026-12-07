@@ -1,3 +1,7 @@
+---
+description: "在你自己的 Bun 应用程序中运行 omp 会话，流式接收会话事件，并为智能体提供调用你代码的工具。"
+---
+
 # SDK
 
 <!-- translation-source -->

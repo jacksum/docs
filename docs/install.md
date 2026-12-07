@@ -1,3 +1,7 @@
+---
+description: "在 macOS、Linux 或 Windows 上安装 omp，保持更新，并将其彻底卸载。omp 以独立预构建二进制文件的形式分发，也可通过 Homebrew、Bun、Nix 和 mise 安装。"
+---
+
 <a id="install--update"></a>
 
 # 安装与更新

@@ -1,3 +1,7 @@
+---
+description: "编写一个 TypeScript 扩展，挂接到会话，添加工具和命令，绘制自己的 UI，并以插件形式分发。"
+---
+
 <a id="authoring-extensions"></a>
 
 # 编写扩展

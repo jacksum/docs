@@ -1,3 +1,7 @@
+---
+description: "从脚本或流水线运行 omp，将其答案输出到 stdout，并控制它在无人值守时可以执行哪些操作。传入 -p 时，omp 会在不启动终端 UI 的情况下运行。"
+---
+
 <a id="headless--ci"></a>
 
 # 无界面与 CI

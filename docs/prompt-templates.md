@@ -1,3 +1,7 @@
+---
+description: "将重复使用的提示词保存为斜杠命令，并用一个词开启内置模式。提示词模板是一个会变成斜杠命令的 Markdown 文件。"
+---
+
 <a id="prompt-templates--keywords"></a>
 
 # 提示词模板与关键词

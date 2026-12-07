@@ -1,3 +1,7 @@
+---
+description: "了解 omp 如何存储和加密凭据、确定优先级、加载 .env 文件，以及跨机器共享身份验证。本页介绍 omp 如何存储、加密、选择、传输和代理提供商凭据（OAuth 登录和 API 密钥）。"
+---
+
 <a id="credentials--secrets"></a>
 
 # 凭据与密钥

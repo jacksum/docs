@@ -1,3 +1,7 @@
+---
+description: "连接账户、API 密钥、本地引擎或自定义端点，让 omp 能够通过它们运行模型。提供商是处理请求的账户或后端，例如 anthropic、openai-codex 或 ollama。"
+---
+
 <a id="providers"></a>
 
 # 提供商

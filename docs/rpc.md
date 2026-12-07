@@ -1,3 +1,7 @@
+---
+description: "将 omp 作为子进程启动，通过每行交换一个 JSON 对象，从任意语言驱动完整会话。RPC 模式将 omp 作为长期运行的进程运行，不提供终端 UI。"
+---
+
 # RPC
 
 <!-- translation-source -->

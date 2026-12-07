@@ -1,3 +1,7 @@
+---
+description: "通过 Model Context Protocol 服务器，将 omp 连接到问题跟踪系统、数据库和其他外部工具。"
+---
+
 <a id="mcp-servers"></a>
 
 # MCP 服务器

@@ -1,3 +1,7 @@
+---
+description: "让 omp 使用项目已有的语言服务器和调试器，以便安全地重命名、发现类型错误，以及检查运行中的程序。"
+---
+
 <a id="code-intelligence--debugging"></a>
 
 # 代码智能与调试

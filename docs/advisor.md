@@ -1,3 +1,7 @@
+---
+description: "为会话配备第二个模型，审查每一步操作，在错误造成高昂代价之前提醒主智能体。Advisor 是一个在会话运行期间持续观察的第二模型。"
+---
+
 # Advisor
 
 <!-- translation-source -->

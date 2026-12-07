@@ -20,7 +20,7 @@ npm run verify:build
 npm run preview
 ```
 
-站点使用 `/docs/` 作为基础路径，本地访问地址以命令输出为准。
+构建会先对 Rspress 配置执行类型检查，也可单独运行 `npm run typecheck`。站点使用 `/docs/` 作为基础路径，本地访问地址以命令输出为准。
 
 ## 目录
 
@@ -33,7 +33,7 @@ npm run preview
 
 ## 同步官网
 
-只检查官网是否变化，不修改原文快照：
+检查官网正文、页面增删及目录分组、顺序、标签和简介是否变化，不修改原文快照：
 
 ```sh
 npm run check:upstream
@@ -45,7 +45,7 @@ npm run check:upstream
 npm run sync:upstream
 ```
 
-根据 Git 差异翻译新增或变更页面，将完整译文放入临时目录，文件名与官网页面的 slug 一致。保留全部 Markdown 结构和代码，不添加本站的原文提示或兼容锚点。导入工具会添加这些内容并将官网内部链接转换为中文链接。
+根据 Git 差异翻译新增或变更页面，将完整译文放入临时目录，文件名与官网页面的 slug 一致。保留全部 Markdown 结构和代码，不添加本站的原文提示或兼容锚点。导入工具会添加这些内容、补齐页面简介元数据，并将官网内部链接转换为中文链接。
 
 导入指定页面，例如 `install`：
 
@@ -57,9 +57,21 @@ node scripts/import-translations.mjs <译文目录> install
 
 `npm run verify` 核对来源清单、翻译覆盖、原文哈希、Markdown 结构、代码原样保留和内部锚点。它不能代替语义审校。原文发生变更而译文版本未同步时，构建会失败。
 
+## 页面元数据
+
+每个页面通过 [Rspress `description` frontmatter](https://rspress.rs/api/config/config-frontmatter#description)提供 50-160 字符的纯文本简介，用于页面元信息和搜索摘要。简介根据该页译文的标题简介、开头正文或章节标题生成，不使用翻译声明代替页面内容。
+
+为缺少简介的页面补齐元数据：
+
+```sh
+npm run metadata
+```
+
+已有非空 `description` 不会被覆盖，可按内容手动审校。构建前校验会检查元数据格式和长度；产物检查会确认 HTML 与搜索索引使用同一份简介。
+
 ## 发布
 
-推送到 `main` 或手动触发 GitHub Actions 后，工作流安装锁定依赖、运行测试、构建并检查产物，再将 `doc_build/` 发布到 GitHub Pages。仓库的 Pages 发布来源需设置为 **GitHub Actions**。
+推送到 `main` 或手动触发 GitHub Actions 后，工作流安装锁定依赖、运行测试、检查配置类型、构建并检查产物，再将 `doc_build/` 发布到 GitHub Pages。仓库的 Pages 发布来源需设置为 **GitHub Actions**。
 
 ## 许可
 

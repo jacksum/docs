@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { resolve } from 'node:path';
+import { navigationChanged, parseOfficialDirectory } from './upstream-directory.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const origin = 'https://omp.sh';
@@ -24,31 +25,13 @@ async function download(url) {
 const [map, directory] = await Promise.all([
   download(`${origin}/sitemap.xml`), download(`${origin}/llms.txt`),
 ]);
-const sitemapPages = [...map.matchAll(/<loc>(https:\/\/omp\.sh\/docs(?:\/[^<]+)?)<\/loc>/g)]
-  .map(([, url]) => url === `${origin}/docs` ? 'index' : url.split('/').at(-1));
-const groups = [];
-const pages = [];
-for (const line of directory.split('\n')) {
-  const group = line.match(/^## (.+)$/);
-  if (group) groups.push({ title: group[1], pages: [] });
-  const page = line.match(/^- \[([^\]]+)\]\((https:\/\/omp\.sh\/docs\/([\w-]+)\.md)\): (.+)$/);
-  if (!page) continue;
-  const [, title, markdownUrl, slug, description] = page;
-  if (!groups.length) throw new Error('Page without a navigation group');
-  groups.at(-1).pages.push(slug);
-  pages.push({ slug, title, description, url: slug === 'index' ? `${origin}/docs` : `${origin}/docs/${slug}`, markdownUrl });
-}
-if (!pages.length || new Set(pages.map(({ slug }) => slug)).size !== pages.length) {
-  throw new Error('Empty or duplicate official directory');
-}
-if (JSON.stringify([...sitemapPages].sort()) !== JSON.stringify(pages.map(({ slug }) => slug).sort())) {
-  throw new Error('Official sitemap and llms.txt disagree; review the directory before syncing');
-}
+const { groups, pages } = parseOfficialDirectory(directory, map);
 const previous = await readFile(resolve(root, 'source-manifest.json'), 'utf8').then(JSON.parse).catch((error) => {
   if (error.code === 'ENOENT') return { pages: [] };
   throw error;
 });
 const old = new Map(previous.pages.map((page) => [page.slug, page]));
+const directoryChanged = navigationChanged(previous, { groups, pages });
 const changed = [];
 let next = 0;
 await mkdir(resolve(root, 'upstream'), { recursive: true });
@@ -68,7 +51,8 @@ await Promise.all(Array.from({ length: 4 }, async () => {
 }));
 const removed = [...old.keys()].filter((slug) => !pages.some((page) => page.slug === slug));
 if (check) {
-  if (changed.length || removed.length) {
+  if (changed.length || removed.length || directoryChanged) {
+    if (directoryChanged) console.error('Official directory metadata changed');
     console.error('Changed or new:', changed.join(', ') || '(none)');
     console.error('Removed:', removed.join(', ') || '(none)');
     process.exitCode = 1;
