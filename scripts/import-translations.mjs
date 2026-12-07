@@ -4,6 +4,7 @@ import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { renderTranslation, sha256, structure } from './markdown.mjs';
 import { withDescription } from './page-metadata.mjs';
+import { writeNavigation } from './navigation.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const input = process.argv[2];
@@ -39,4 +40,5 @@ for (const page of pages) {
 await mkdir(resolve(root, 'docs'), { recursive: true });
 for (const { path, content } of prepared) await writeFile(path, content);
 await writeFile(lockPath, JSON.stringify({ pages: manifest.pages.flatMap(({ slug }) => revisions.has(slug) ? [revisions.get(slug)] : []) }, null, 2) + '\n');
+await writeNavigation(manifest);
 console.log(`Imported ${prepared.length} complete translations`);

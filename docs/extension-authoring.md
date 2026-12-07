@@ -6,10 +6,6 @@ description: "编写一个 TypeScript 扩展，挂接到会话，添加工具和
 
 # 编写扩展
 
-<!-- translation-source -->
-> 非官方简体中文翻译。[阅读官网原文](https://omp.sh/docs/extension-authoring) · [翻译说明与许可证](./translation.md)
-<!-- /translation-source -->
-
 > 编写一个 TypeScript 扩展，挂接到会话，添加工具和命令，绘制自己的 UI，并以插件形式分发。
 
 扩展是在 omp 内部运行的 TypeScript 或 JavaScript 模块。一个模块可以响应会话事件（钩子）、添加模型可调用的工具、添加斜杠命令，以及绘制自定义 UI。

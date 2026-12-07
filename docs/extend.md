@@ -6,10 +6,6 @@ description: "根据你想更改的内容，选择合适的 omp 自定义方式�
 
 # 扩展 omp 的方式
 
-<!-- translation-source -->
-> 非官方简体中文翻译。[阅读官网原文](https://omp.sh/docs/extend) · [翻译说明与许可证](./translation.md)
-<!-- /translation-source -->
-
 > 根据你想更改的内容，选择合适的 omp 自定义方式。
 
 omp 提供了多种改变其行为的方式，从包含指令的 Markdown 文件，到在智能体内部运行的 TypeScript 代码。这些方式在触发者、上下文用量以及编写所需的工作量方面各不相同。先从能满足需求的最简单方式开始。

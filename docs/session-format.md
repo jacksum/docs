@@ -6,10 +6,6 @@ description: "使用你自己的工具读取、移动、脱敏和验证 omp 保�
 
 # 会话格式
 
-<!-- translation-source -->
-> 非官方简体中文翻译。[阅读官网原文](https://omp.sh/docs/session-format) · [翻译说明与许可证](./translation.md)
-<!-- /translation-source -->
-
 > 使用你自己的工具读取、移动、脱敏和验证 omp 保存的会话文件，而不破坏它们。
 
 omp 将每个会话保存为一个 JSONL 文件：每行一个 JSON 对象。本页面向围绕这些文件编写工具的人员，例如导出工具、审计工具、迁移脚本和仪表板的开发者。如果你只是想恢复、重命名或共享会话，请参阅[会话](./sessions.md)。

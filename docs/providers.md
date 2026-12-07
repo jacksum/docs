@@ -6,10 +6,6 @@ description: "连接账户、API 密钥、本地引擎或自定义端点，让 o
 
 # 提供商
 
-<!-- translation-source -->
-> 非官方简体中文翻译。[阅读官网原文](https://omp.sh/docs/providers) · [翻译说明与许可证](./translation.md)
-<!-- /translation-source -->
-
 > 连接账户、API 密钥、本地引擎或自定义端点，让 omp 能够通过它们运行模型。
 
 **提供商**是处理请求的账户或后端，例如 `anthropic`、`openai-codex` 或 `ollama`。**模型**以 `provider/model-id` 的形式选择，例如 `anthropic/claude-opus-5-5`。

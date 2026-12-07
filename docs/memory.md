@@ -6,10 +6,6 @@ description: "启用记忆，让 omp 将决策、约定和偏好从一个会话�
 
 # 记忆
 
-<!-- translation-source -->
-> 非官方简体中文翻译。[阅读官网原文](https://omp.sh/docs/memory) · [翻译说明与许可证](./translation.md)
-<!-- /translation-source -->
-
 > 启用记忆，让 omp 将决策、约定和偏好从一个会话延续到下一个会话。
 
 记忆让 omp 能够跨会话记住信息：这个仓库如何构建、你上周做了什么决定、你希望如何进行审查。没有记忆时，每个新会话都只从你的[上下文文件](./context-files.md)开始，没有其他信息。

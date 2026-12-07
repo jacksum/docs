@@ -6,10 +6,6 @@ description: "对差异、拉取请求或计划进行严格的只读审查，添
 
 # 代码审查
 
-<!-- translation-source -->
-> 非官方简体中文翻译。[阅读官网原文](https://omp.sh/docs/review) · [翻译说明与许可证](./translation.md)
-<!-- /translation-source -->
-
 > 对差异、拉取请求或计划进行严格的只读审查，添加你自己的备注，并推动 CI 通过。
 
 omp 有四个审查命令，各有不同的用途：

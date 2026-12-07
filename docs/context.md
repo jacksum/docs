@@ -6,10 +6,6 @@ description: "查看上下文窗口中有哪些内容，让自动上下文压缩
 
 # 上下文与上下文压缩
 
-<!-- translation-source -->
-> 非官方简体中文翻译。[阅读官网原文](https://omp.sh/docs/context) · [翻译说明与许可证](./translation.md)
-<!-- /translation-source -->
-
 > 查看上下文窗口中有哪些内容，让自动上下文压缩保持长会话顺畅运行，并有针对性地使用 /compact、/handoff 和 /shake。
 
 每个模型的上下文窗口都是有限的。在长会话中，文件读取、命令输出和对话轮次最终会将其填满。自动上下文压缩默认启用，因此 omp 无需手动干预即可持续工作。

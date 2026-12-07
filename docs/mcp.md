@@ -6,10 +6,6 @@ description: "通过 Model Context Protocol 服务器，将 omp 连接到问题�
 
 # MCP 服务器
 
-<!-- translation-source -->
-> 非官方简体中文翻译。[阅读官网原文](https://omp.sh/docs/mcp) · [翻译说明与许可证](./translation.md)
-<!-- /translation-source -->
-
 > 通过 Model Context Protocol 服务器，将 omp 连接到问题跟踪系统、数据库和其他外部工具。
 
 MCP 服务器是通过 Model Context Protocol 发布工具的程序或托管服务。如果某个服务已经提供了 MCP 服务器，而你希望 omp 使用它，就可以将其添加进来。只需配置一次服务器，之后便可用自然语言提出工作要求。

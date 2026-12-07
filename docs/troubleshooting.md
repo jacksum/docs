@@ -6,10 +6,6 @@ description: "根据症状找到解决方法，并在需要报告 bug 时收集�
 
 # 故障排除
 
-<!-- translation-source -->
-> 非官方简体中文翻译。[阅读官网原文](https://omp.sh/docs/troubleshooting) · [翻译说明与许可证](./translation.md)
-<!-- /translation-source -->
-
 > 根据症状找到解决方法，并在需要报告 bug 时收集正确的信息。
 
 在下方表格中查找你的症状。每一行都提供了有效的最简解决方法。如果没有匹配的症状，请[收集诊断信息](#collect-diagnostics)并[报告 bug](#report-a-bug)。

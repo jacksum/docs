@@ -6,10 +6,6 @@ description: "安装 omp，登录模型提供商，完成第一个编码任务�
 
 # 快速入门
 
-<!-- translation-source -->
-> 非官方简体中文翻译。[阅读官网原文](https://omp.sh/docs/quickstart) · [翻译说明与许可证](./translation.md)
-<!-- /translation-source -->
-
 > 安装 omp，登录模型提供商，完成第一个编码任务，并在之后恢复会话。
 
 本指南将带你从一个全新的终端开始，完成并验证一次代码更改。开始使用无需配置文件。

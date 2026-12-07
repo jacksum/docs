@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { canonicalLink, headings, parse, resolveOfficialLink, sha256, stripTranslationNotice, structure, walk } from './markdown.mjs';
 import { navigationChanged, parseOfficialDirectory } from './upstream-directory.mjs';
 import { pageMetadata } from './page-metadata.mjs';
+import { verifyNavigation } from './navigation.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const read = (path) => readFile(resolve(root, path), 'utf8');
@@ -18,6 +19,7 @@ const sitemap = await read('upstream/sitemap.xml');
 const officialDirectory = parseOfficialDirectory(directory, sitemap);
 assert.ok(!navigationChanged(manifest, officialDirectory), 'Source manifest navigation does not match the official directory snapshot');
 assert.deepEqual(manifest.groups.flatMap(({ pages }) => pages), [...known], 'Navigation is incomplete or out of order');
+await verifyNavigation(manifest);
 assert.deepEqual(translations.pages.map(({ slug }) => slug), [...known], 'Missing or extra translation revisions');
 const revisions = new Map(translations.pages.map((page) => [page.slug, page.sourceSha256]));
 const files = (await readdir(resolve(root, 'docs'))).filter((name) => name.endsWith('.md')).sort();
@@ -36,7 +38,7 @@ for (const page of manifest.pages) {
   assert.equal(sha256(source), page.sha256, `${page.slug}: damaged source snapshot`);
   assert.equal(revisions.get(page.slug), page.sha256, `${page.slug}: source changed; translate before publishing`);
   assert.deepEqual(structure(translated, page.slug, known), structure(source, page.slug, known), `${page.slug}: headings, paragraphs, lists, tables, code or links differ from source`);
-  assert.ok(translated.includes(`[阅读官网原文](${page.url})`), `${page.slug}: missing original source link`);
+  assert.ok(!translated.includes('<!-- translation-source -->') && !translated.includes('非官方简体中文翻译。'), `${page.slug}: translation notice belongs only on translation.md`);
   assert.ok(!/OMP_KEEP_\d+|TODO_TRANSLATE|\[翻译待补\]/.test(translated), `${page.slug}: unfinished translation`);
   const body = stripTranslationNotice(translated);
   const tree = parse(body);

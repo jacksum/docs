@@ -6,10 +6,6 @@ description: "将 omp 添加到 Zed、JetBrains IDE 或任何其他 ACP 编辑�
 
 # 编辑器（ACP）
 
-<!-- translation-source -->
-> 非官方简体中文翻译。[阅读官网原文](https://omp.sh/docs/acp) · [翻译说明与许可证](./translation.md)
-<!-- /translation-source -->
-
 > 将 omp 添加到 Zed、JetBrains IDE 或任何其他 ACP 编辑器，在编辑器的智能体面板中与它协作。
 
 [Agent Client Protocol（ACP）](https://agentclientprotocol.com) 让编辑器能够在自己的面板中承载编程智能体。编辑器显示对话、差异和权限提示。omp 则使用你在终端中已经使用的模型、凭据、设置和技能来完成工作。

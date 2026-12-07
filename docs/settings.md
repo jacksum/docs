@@ -6,10 +6,6 @@ description: "了解设置位于何处，从会话或 shell 中修改设置，�
 
 # 设置
 
-<!-- translation-source -->
-> 非官方简体中文翻译。[阅读官网原文](https://omp.sh/docs/settings) · [翻译说明与许可证](./translation.md)
-<!-- /translation-source -->
-
 > 了解设置位于何处，从会话或 shell 中修改设置，并确定哪个值优先。
 
 omp 无需配置文件即可运行。每项设置都有内置默认值，你只需记录要更改的设置。

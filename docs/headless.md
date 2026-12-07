@@ -6,10 +6,6 @@ description: "从脚本或流水线运行 omp，将其答案输出到 stdout，�
 
 # 无界面与 CI
 
-<!-- translation-source -->
-> 非官方简体中文翻译。[阅读官网原文](https://omp.sh/docs/headless) · [翻译说明与许可证](./translation.md)
-<!-- /translation-source -->
-
 > 从脚本或流水线运行 omp，将其答案输出到 stdout，并控制它在无人值守时可以执行哪些操作。
 
 传入 `-p` 时，omp 会在不启动终端 UI 的情况下运行。它接收提示词，持续工作直到任务完成，打印答案，然后退出。可用于 shell 脚本、cron 作业、git 钩子和 CI。

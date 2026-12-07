@@ -6,10 +6,6 @@ description: "选择哪些工具调用自动运行，哪些需要请求确认，
 
 # 工具审批
 
-<!-- translation-source -->
-> 非官方简体中文翻译。[阅读官网原文](https://omp.sh/docs/approvals) · [翻译说明与许可证](./translation.md)
-<!-- /translation-source -->
-
 > 选择哪些工具调用自动运行，哪些需要请求确认，哪些会被阻止。
 
 工具审批位于模型提出工具调用与 omp 使用你的用户账户权限运行该调用之间。它们控制文件读写、shell 命令、代码求值、浏览器和桌面控制、MCP 工具以及子智能体。

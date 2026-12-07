@@ -6,10 +6,6 @@ description: "让队友加入你的实时会话，向观众直播你的终端，
 
 # 协作与流式直播
 
-<!-- translation-source -->
-> 非官方简体中文翻译。[阅读官网原文](https://omp.sh/docs/collab) · [翻译说明与许可证](./translation.md)
-<!-- /translation-source -->
-
 > 让队友加入你的实时会话，向观众直播你的终端，或录制会话以便稍后回放。
 
 omp 提供三种向他人展示会话的方式。它们的区别在于谁可以操作，以及哪些内容会离开你的机器。

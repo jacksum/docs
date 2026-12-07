@@ -6,10 +6,6 @@ description: "复用 Claude Code、Codex、OpenCode 或 pi 的项目文件，导
 
 # 从其他智能体迁移
 
-<!-- translation-source -->
-> 非官方简体中文翻译。[阅读官网原文](https://omp.sh/docs/coming-from) · [翻译说明与许可证](./translation.md)
-<!-- /translation-source -->
-
 > 复用 Claude Code、Codex、OpenCode 或 pi 的项目文件，导入以往的会话，并了解日常命令在 omp 中的对应方式。
 
 如果你的仓库中已有为其他编程智能体编写的指令、技能、命令或 MCP 配置，omp 会自动加载项目级文件，因此无需重写这些文件即可试用。

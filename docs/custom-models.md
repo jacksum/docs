@@ -6,10 +6,6 @@ description: "在本地模型服务器、公司网关或任何支持受支持 AP
 
 # 自定义与本地模型
 
-<!-- translation-source -->
-> 非官方简体中文翻译。[阅读官网原文](https://omp.sh/docs/custom-models) · [翻译说明与许可证](./translation.md)
-<!-- /translation-source -->
-
 > 在本地模型服务器、公司网关或任何支持受支持 API 的端点上运行 omp。
 
 omp 内置了一份托管提供商目录。本页介绍目录以外的各种情况：在你自己的机器上运行的模型、网络中的 OpenAI 兼容服务器、位于托管提供商前端的公司网关，或 omp 未列出的模型。

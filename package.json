@@ -16,7 +16,8 @@
     "preview": "rspress preview --host 127.0.0.1",
     "sync:upstream": "node scripts/sync-upstream.mjs",
     "check:upstream": "node scripts/sync-upstream.mjs --check",
-    "metadata": "node scripts/page-metadata.mjs"
+    "metadata": "node scripts/page-metadata.mjs",
+    "navigation": "node scripts/navigation.mjs"
   },
   "devDependencies": {
     "@rspress/core": "2.1.4",

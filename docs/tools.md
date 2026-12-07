@@ -6,10 +6,6 @@ description: "了解每个内置工具能让 omp 做什么、是否已启用，�
 
 # 内置工具
 
-<!-- translation-source -->
-> 非官方简体中文翻译。[阅读官网原文](https://omp.sh/docs/tools) · [翻译说明与许可证](./translation.md)
-<!-- /translation-source -->
-
 > 了解每个内置工具能让 omp 做什么、是否已启用，以及如何启用或禁用。
 
 工具是 omp 可以执行的一项操作：读取文件、运行命令、搜索网页、启动子智能体。你不需要自己调用工具。你只需描述想要的结果，omp 就会选择工具。

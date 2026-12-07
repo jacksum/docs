@@ -6,10 +6,6 @@ description: "查找任意 omp 启动标志或子命令，了解其确切调用�
 
 # CLI 参考
 
-<!-- translation-source -->
-> 非官方简体中文翻译。[阅读官网原文](https://omp.sh/docs/cli) · [翻译说明与许可证](./translation.md)
-<!-- /translation-source -->
-
 > 查找任意 omp 启动标志或子命令，了解其确切调用方式。
 
 `omp` 有一个用于启动编程会话的默认命令，以及一组用于处理会话周边事务的子命令：登录、列出模型、管理插件、迁移会话和收集诊断信息。

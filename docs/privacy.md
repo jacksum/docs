@@ -6,10 +6,6 @@ description: "了解 omp 会向模型提供商和外部服务发送哪些数据�
 
 # 哪些数据会离开你的机器
 
-<!-- translation-source -->
-> 非官方简体中文翻译。[阅读官网原文](https://omp.sh/docs/privacy) · [翻译说明与许可证](./translation.md)
-<!-- /translation-source -->
-
 > 了解 omp 会向模型提供商和外部服务发送哪些数据、哪些数据保留在磁盘上，以及如何限制出站流量。
 
 omp 在你的机器上本地运行。当你发送提示词时，omp 会**直接**与你选择的模型提供商通信，模型请求不会经过 omp 中继，除非你自行配置了中继。

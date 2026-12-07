@@ -4,10 +4,6 @@ description: "将 omp 作为子进程启动，通过每行交换一个 JSON 对�
 
 # RPC
 
-<!-- translation-source -->
-> 非官方简体中文翻译。[阅读官网原文](https://omp.sh/docs/rpc) · [翻译说明与许可证](./translation.md)
-<!-- /translation-source -->
-
 > 将 omp 作为子进程启动，通过每行交换一个 JSON 对象，从任意语言驱动完整会话。
 
 RPC 模式将 omp 作为长期运行的进程运行，不提供终端 UI。你的程序向其 stdin 写入命令，并从其 stdout 读取响应和事件，每行一个 JSON 对象。任何能够启动进程并解析 JSON 的程序都可以使用它。

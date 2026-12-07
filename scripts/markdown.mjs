@@ -70,6 +70,7 @@ export function structure(text, currentSlug, knownSlugs) {
   return result;
 }
 export function renderTranslation(source, translated, page, knownSlugs) {
+  translated = stripTranslationNotice(translated);
   const originalHeadings = headings(source);
   const translatedHeadings = headings(translated);
   if (JSON.stringify(originalHeadings.map(({ depth }) => depth)) !== JSON.stringify(translatedHeadings.map(({ depth }) => depth))) {
@@ -94,9 +95,7 @@ export function renderTranslation(source, translated, page, knownSlugs) {
     if (index === -1) throw new Error(`Cannot locate link ${node.url} in ${page.slug}`);
     edits.push({ start: start + index, end: start + index + node.url.length, text: url });
   });
-  const h1 = translatedHeadings.find(({ depth }) => depth === 1);
-  if (!h1) throw new Error(`Missing H1: ${page.slug}`);
-  edits.push({ start: h1.end, end: h1.end, text: `\n\n<!-- translation-source -->\n> 非官方简体中文翻译。[阅读官网原文](${page.url}) · [翻译说明与许可证](./translation.md)\n<!-- /translation-source -->` });
+  if (!translatedHeadings.some(({ depth }) => depth === 1)) throw new Error(`Missing H1: ${page.slug}`);
   let result = translated;
   for (const edit of edits.sort((a, b) => b.start - a.start)) {
     result = result.slice(0, edit.start) + edit.text + result.slice(edit.end);

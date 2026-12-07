@@ -4,10 +4,6 @@ description: "在你自己的 Bun 应用程序中运行 omp 会话，流式接�
 
 # SDK
 
-<!-- translation-source -->
-> 非官方简体中文翻译。[阅读官网原文](https://omp.sh/docs/sdk) · [翻译说明与许可证](./translation.md)
-<!-- /translation-source -->
-
 > 在你自己的 Bun 应用程序中运行 omp 会话，流式接收会话事件，并为智能体提供调用你代码的工具。
 
 SDK 是以库形式提供的 omp 智能体。你的应用程序创建会话、发送提示词并接收事件，所有操作都在同一个进程中完成。它与 CLI 运行的是同一个智能体，使用相同的工具、设置和凭据。

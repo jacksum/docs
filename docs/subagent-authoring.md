@@ -6,10 +6,6 @@ description: "在一个 Markdown 文件中定义一个具名的专用智能体�
 
 # 编写子智能体
 
-<!-- translation-source -->
-> 非官方简体中文翻译。[阅读官网原文](https://omp.sh/docs/subagent-authoring) · [翻译说明与许可证](./translation.md)
-<!-- /translation-source -->
-
 > 在一个 Markdown 文件中定义一个具名的专用智能体，为其提供所需的工具和模型，然后让 omp 按名称将工作委派给它。
 
 子智能体定义是一个 Markdown 文件：frontmatter 用于命名智能体并设置其工具和模型，正文则作为其系统提示词。当你反复委派同一类工作时，例如审查 API 变更或检查迁移，就可以编写一个定义。

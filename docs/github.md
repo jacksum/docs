@@ -6,10 +6,6 @@ description: "让 omp 使用你自己的 gh 或 glab 登录身份读取议题、
 
 # GitHub 与 GitLab
 
-<!-- translation-source -->
-> 非官方简体中文翻译。[阅读官网原文](https://omp.sh/docs/github) · [翻译说明与许可证](./translation.md)
-<!-- /translation-source -->
-
 > 让 omp 使用你自己的 gh 或 glab 登录身份读取议题、审查和更新拉取请求、安全地检出 PR 分支，并跟踪 CI。
 
 omp 通过 GitHub CLI（`gh`）与 GitHub 交互，通过 GitLab CLI（`glab`）与 GitLab 交互。它能看到的内容与你已登录的账户完全相同，不会自行存储单独的令牌。

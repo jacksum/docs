@@ -6,10 +6,6 @@ description: "构建 MCP 服务器，将其连接到 omp，并设计其工具、
 
 # 编写 MCP 服务器
 
-<!-- translation-source -->
-> 非官方简体中文翻译。[阅读官网原文](https://omp.sh/docs/mcp-authoring) · [翻译说明与许可证](./translation.md)
-<!-- /translation-source -->
-
 > 构建 MCP 服务器，将其连接到 omp，并设计其工具、结果和错误，让 omp 能够有效地使用它们。
 
 MCP 服务器通过 Model Context Protocol 暴露工具。如果集成需要在 omp 进程之外运行、使用任意语言编写，或作为托管服务供团队共享，就可以构建 MCP 服务器。如果某个工具只有 omp 需要，而且一个 TypeScript 文件就能容纳，那么使用[扩展](./extension-authoring.md)更轻量。

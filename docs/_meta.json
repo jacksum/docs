@@ -1,0 +1,285 @@
+[
+  {
+    "type": "section-header",
+    "label": "开始使用"
+  },
+  {
+    "type": "file",
+    "name": "index"
+  },
+  {
+    "type": "file",
+    "name": "install"
+  },
+  {
+    "type": "file",
+    "name": "quickstart"
+  },
+  {
+    "type": "file",
+    "name": "how-it-works"
+  },
+  {
+    "type": "file",
+    "name": "coming-from"
+  },
+  {
+    "type": "file",
+    "name": "best-practices"
+  },
+  {
+    "type": "section-header",
+    "label": "使用 omp"
+  },
+  {
+    "type": "file",
+    "name": "using"
+  },
+  {
+    "type": "file",
+    "name": "plan"
+  },
+  {
+    "type": "file",
+    "name": "goal"
+  },
+  {
+    "type": "file",
+    "name": "tern"
+  },
+  {
+    "type": "file",
+    "name": "voice"
+  },
+  {
+    "type": "section-header",
+    "label": "会话与上下文"
+  },
+  {
+    "type": "file",
+    "name": "sessions"
+  },
+  {
+    "type": "file",
+    "name": "session-tree"
+  },
+  {
+    "type": "file",
+    "name": "context"
+  },
+  {
+    "type": "file",
+    "name": "memory"
+  },
+  {
+    "type": "section-header",
+    "label": "模型与账户"
+  },
+  {
+    "type": "file",
+    "name": "providers"
+  },
+  {
+    "type": "file",
+    "name": "roles"
+  },
+  {
+    "type": "file",
+    "name": "usage"
+  },
+  {
+    "type": "file",
+    "name": "custom-models"
+  },
+  {
+    "type": "file",
+    "name": "prewalk"
+  },
+  {
+    "type": "section-header",
+    "label": "工具与能力"
+  },
+  {
+    "type": "file",
+    "name": "files"
+  },
+  {
+    "type": "file",
+    "name": "editing"
+  },
+  {
+    "type": "file",
+    "name": "code-intelligence"
+  },
+  {
+    "type": "file",
+    "name": "web"
+  },
+  {
+    "type": "file",
+    "name": "computer"
+  },
+  {
+    "type": "file",
+    "name": "review"
+  },
+  {
+    "type": "file",
+    "name": "commit"
+  },
+  {
+    "type": "file",
+    "name": "github"
+  },
+  {
+    "type": "section-header",
+    "label": "智能体与协作"
+  },
+  {
+    "type": "file",
+    "name": "subagents"
+  },
+  {
+    "type": "file",
+    "name": "advisor"
+  },
+  {
+    "type": "file",
+    "name": "vibe"
+  },
+  {
+    "type": "file",
+    "name": "collab"
+  },
+  {
+    "type": "section-header",
+    "label": "安全与隐私"
+  },
+  {
+    "type": "file",
+    "name": "approvals"
+  },
+  {
+    "type": "file",
+    "name": "privacy"
+  },
+  {
+    "type": "file",
+    "name": "secrets"
+  },
+  {
+    "type": "file",
+    "name": "security"
+  },
+  {
+    "type": "section-header",
+    "label": "自定义"
+  },
+  {
+    "type": "file",
+    "name": "settings"
+  },
+  {
+    "type": "file",
+    "name": "extend"
+  },
+  {
+    "type": "file",
+    "name": "context-files"
+  },
+  {
+    "type": "file",
+    "name": "skills"
+  },
+  {
+    "type": "file",
+    "name": "prompt-templates"
+  },
+  {
+    "type": "file",
+    "name": "ttsr"
+  },
+  {
+    "type": "file",
+    "name": "mcp"
+  },
+  {
+    "type": "file",
+    "name": "plugins"
+  },
+  {
+    "type": "file",
+    "name": "themes"
+  },
+  {
+    "type": "section-header",
+    "label": "开发与集成"
+  },
+  {
+    "type": "file",
+    "name": "extension-authoring"
+  },
+  {
+    "type": "file",
+    "name": "subagent-authoring"
+  },
+  {
+    "type": "file",
+    "name": "mcp-authoring"
+  },
+  {
+    "type": "file",
+    "name": "headless"
+  },
+  {
+    "type": "file",
+    "name": "sdk"
+  },
+  {
+    "type": "file",
+    "name": "rpc"
+  },
+  {
+    "type": "file",
+    "name": "acp"
+  },
+  {
+    "type": "section-header",
+    "label": "参考与帮助"
+  },
+  {
+    "type": "file",
+    "name": "cli"
+  },
+  {
+    "type": "file",
+    "name": "slash"
+  },
+  {
+    "type": "file",
+    "name": "keybindings"
+  },
+  {
+    "type": "file",
+    "name": "env"
+  },
+  {
+    "type": "file",
+    "name": "tools"
+  },
+  {
+    "type": "file",
+    "name": "session-format"
+  },
+  {
+    "type": "file",
+    "name": "troubleshooting"
+  },
+  {
+    "type": "divider"
+  },
+  {
+    "type": "file",
+    "name": "translation"
+  }
+]

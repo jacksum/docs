@@ -6,10 +6,6 @@ description: "与 omp 进行语音对话，通过口述而非打字输入提示�
 
 # 语音
 
-<!-- translation-source -->
-> 非官方简体中文翻译。[阅读官网原文](https://omp.sh/docs/voice) · [翻译说明与许可证](./translation.md)
-<!-- /translation-source -->
-
 > 与 omp 进行语音对话，通过口述而非打字输入提示词，并让回复朗读出来。
 
 omp 有三项语音功能。它们彼此独立：按需开启即可。

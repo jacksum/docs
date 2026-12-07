@@ -6,10 +6,6 @@ description: "选择模型、调整思考强度、保存预设、通过内置角
 
 # 模型与角色
 
-<!-- translation-source -->
-> 非官方简体中文翻译。[阅读官网原文](https://omp.sh/docs/roles) · [翻译说明与许可证](./translation.md)
-<!-- /translation-source -->
-
 > 选择模型、调整思考强度、保存预设、通过内置角色路由工作，以及配置回退链。
 
 omp 将**由哪个模型运行请求**与**任务如何执行**分开：

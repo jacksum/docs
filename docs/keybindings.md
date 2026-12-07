@@ -6,10 +6,6 @@ description: "了解 omp 各个部分的默认快捷键，并按需重新映射�
 
 # 快捷键
 
-<!-- translation-source -->
-> 非官方简体中文翻译。[阅读官网原文](https://omp.sh/docs/keybindings) · [翻译说明与许可证](./translation.md)
-<!-- /translation-source -->
-
 > 了解 omp 各个部分的默认快捷键，并按需重新映射。
 
 快捷键取决于当前焦点所在的位置：提示词输入框、对话记录、选择器或对话框。本页按位置列出默认快捷键，然后介绍如何更改它们。

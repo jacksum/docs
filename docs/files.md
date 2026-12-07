@@ -6,10 +6,6 @@ description: "让 omp 读取项目中的任意文件，按文本或语义搜索�
 
 # 文件与 Shell
 
-<!-- translation-source -->
-> 非官方简体中文翻译。[阅读官网原文](https://omp.sh/docs/files) · [翻译说明与许可证](./translation.md)
-<!-- /translation-source -->
-
 > 让 omp 读取项目中的任意文件，按文本或语义搜索，并运行命令，而不会让会话被大量输出淹没。
 
 omp 直接处理你的实际项目，而不是粘贴的代码片段。它有四个文件工具（`read`、`grep`、`glob`、`find`）和一个 Shell 工具（`bash`）。你不需要亲自调用它们：只需描述需求，omp 就会选择工具。本页说明每个工具的功能，帮助你了解可以提出哪些要求，以及如何理解结果。

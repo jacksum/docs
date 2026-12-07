@@ -6,10 +6,6 @@ description: "搜索网页、通过 URL 读取页面，并在任务需要点击�
 
 # Web 与浏览器
 
-<!-- translation-source -->
-> 非官方简体中文翻译。[阅读官网原文](https://omp.sh/docs/web) · [翻译说明与许可证](./translation.md)
-<!-- /translation-source -->
-
 > 搜索网页、通过 URL 读取页面，并在任务需要点击、登录或渲染后的页面时，让 omp 操作真正的浏览器。
 
 omp 通过三种方式访问 Web。网页搜索用于查找你尚不知道的来源。URL 读取用于获取你能提供地址的页面。浏览器自动化则会打开真正的浏览器标签页，并像人一样在其中操作。

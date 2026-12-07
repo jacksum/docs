@@ -4,10 +4,6 @@ description: "在 Tern 中运行 omp，即可获得实时智能体卡片、计�
 
 # Tern
 
-<!-- translation-source -->
-> 非官方简体中文翻译。[阅读官网原文](https://omp.sh/docs/tern) · [翻译说明与许可证](./translation.md)
-<!-- /translation-source -->
-
 > 在 Tern 中运行 omp，即可获得实时智能体卡片、计划评论、麦克风按钮，以及会话旁的浏览器标签页。
 
 Tern 是 Stencil 推出的原生终端。在大多数终端中，omp 使用文本绘制界面。在 Tern 中，omp 将界面交给终端，由 Tern 使用原生控件绘制：可点击的卡片、带按钮的输入框、带搜索字段的选择器，以及窗口内的网页。

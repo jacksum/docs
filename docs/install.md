@@ -6,10 +6,6 @@ description: "在 macOS、Linux 或 Windows 上安装 omp，保持更新，并�
 
 # 安装与更新
 
-<!-- translation-source -->
-> 非官方简体中文翻译。[阅读官网原文](https://omp.sh/docs/install) · [翻译说明与许可证](./translation.md)
-<!-- /translation-source -->
-
 > 在 macOS、Linux 或 Windows 上安装 omp，保持更新，并将其彻底卸载。
 
 omp 以独立预构建二进制文件的形式分发，也可通过 Homebrew、Bun、Nix 和 mise 安装。独立二进制文件是默认安装方式，因为它会使用 SHA-256 校验和验证下载内容，并通过二进制增量补丁进行自我更新。

@@ -6,10 +6,6 @@ description: "在 AGENTS.md 中编写一次项目规则，让 omp 在每个会�
 
 # 上下文文件
 
-<!-- translation-source -->
-> 非官方简体中文翻译。[阅读官网原文](https://omp.sh/docs/context-files) · [翻译说明与许可证](./translation.md)
-<!-- /translation-source -->
-
 > 在 AGENTS.md 中编写一次项目规则，让 omp 在每个会话中遵循这些规则。
 
 上下文文件是包含长期有效指令的 Markdown 文件。omp 会在会话开始时查找它，并在每次请求时将其发送给模型，因此你不必在每条提示词中重复构建命令或约定。

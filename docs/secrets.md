@@ -6,10 +6,6 @@ description: "了解 omp 如何存储和加密凭据、确定优先级、加载 
 
 # 凭据与密钥
 
-<!-- translation-source -->
-> 非官方简体中文翻译。[阅读官网原文](https://omp.sh/docs/secrets) · [翻译说明与许可证](./translation.md)
-<!-- /translation-source -->
-
 > 了解 omp 如何存储和加密凭据、确定优先级、加载 .env 文件，以及跨机器共享身份验证。
 
 本页介绍 omp 如何存储、加密、选择、传输和代理**提供商凭据**（OAuth 登录和 API 密钥）。如果你想在提示词和工具结果发送到模型提供商之前隐去其中的密钥，请参阅[哪些数据会离开你的机器](./privacy.md#redact-secrets-before-they-leave-your-machine)。

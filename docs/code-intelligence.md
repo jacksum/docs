@@ -6,10 +6,6 @@ description: "让 omp 使用项目已有的语言服务器和调试器，以便�
 
 # 代码智能与调试
 
-<!-- translation-source -->
-> 非官方简体中文翻译。[阅读官网原文](https://omp.sh/docs/code-intelligence) · [翻译说明与许可证](./translation.md)
-<!-- /translation-source -->
-
 > 让 omp 使用项目已有的语言服务器和调试器，以便安全地重命名、发现类型错误，以及检查运行中的程序。
 
 omp 可以与两类开发工具通信：

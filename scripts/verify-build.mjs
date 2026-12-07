@@ -58,7 +58,6 @@ for (const page of [...manifest.pages, { slug: 'translation' }]) {
   assert.deepEqual(html.get(path).metaDescriptions, [description], `${page.slug}: rendered description does not match frontmatter`);
   if (page.url) {
     assert.deepEqual(html.get(path).descriptions, ['p'], `${page.slug}: page description must render as a paragraph, not a quotation`);
-    assert.ok(html.get(path).links.includes(page.url), `${page.slug}: original source link missing in HTML`);
     for (const { id } of headings(await readFile(resolve(root, page.file), 'utf8'))) {
       assert.ok(html.get(path).ids.has(id), `${page.slug}: upstream anchor #${id} missing from rendered HTML`);
     }

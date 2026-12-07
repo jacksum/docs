@@ -6,10 +6,6 @@ description: "查找用于执行某项任务的会话内命令及其准确输入
 
 # 斜杠命令
 
-<!-- translation-source -->
-> 非官方简体中文翻译。[阅读官网原文](https://omp.sh/docs/slash) · [翻译说明与许可证](./translation.md)
-<!-- /translation-source -->
-
 > 查找用于执行某项任务的会话内命令及其准确输入形式。
 
 斜杠命令用于控制正在运行的会话：切换模型、压缩上下文、启动模式、分享对话记录。它们不同于 [CLI](./cli.md)，后者是在会话开始前或会话之外从 shell 中运行的。

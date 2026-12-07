@@ -1,10 +1,10 @@
 ---
-description: "本站是 omp 官网文档的非官方简体中文翻译，与 omp 项目及其维护者没有官方隶属关系。使用命令、配置或 API 时如有歧义，请核对各页顶部的官网原文。"
+description: "OMP 官网文档的非官方简体中文翻译说明，包含翻译范围、术语约定、原文快照与来源清单，以及 MIT 许可证和官方图标来源。译文由 AI 辅助生成，使用时如有歧义请以官网原文为准。"
 ---
 
 # 翻译说明与许可证
 
-本站是 [omp 官网文档](https://omp.sh/docs)的非官方简体中文翻译，与 omp 项目及其维护者没有官方隶属关系。使用命令、配置或 API 时如有歧义，请核对各页顶部的官网原文。
+本站是 [omp 官网文档](https://omp.sh/docs)的非官方简体中文翻译，与 omp 项目及其维护者没有官方隶属关系。使用命令、配置或 API 时如有歧义，请以官网原文为准。
 
 ## 翻译范围与来源
 
@@ -42,6 +42,8 @@ description: "本站是 omp 官网文档的非官方简体中文翻译，与 omp
 ## 许可证与署名
 
 omp 上游项目采用 [MIT 许可证](https://github.com/can1357/oh-my-pi/blob/5499cf379e5db359deb901200e3e24c4e6ee1137/LICENSE)。本站保留其版权声明与许可文本，见[许可证全文](https://github.com/jacksum/docs/blob/main/LICENSE)。译文作为衍生文档同样按 MIT 许可证分发。
+
+站点图标使用 [OMP 官网的官方图标](https://omp.sh/favicon.svg)。
 
 上游版权声明：
 

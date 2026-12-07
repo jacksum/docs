@@ -6,10 +6,6 @@ description: "了解 omp 如何更改你的文件、如何审查每项更改，�
 
 # 编辑代码
 
-<!-- translation-source -->
-> 非官方简体中文翻译。[阅读官网原文](https://omp.sh/docs/editing) · [翻译说明与许可证](./translation.md)
-<!-- /translation-source -->
-
 > 了解 omp 如何更改你的文件、如何审查每项更改，以及如何撤销更改。
 
 omp 直接在你的工作树中编辑文件。没有暂存区，也没有影子副本：当编辑卡片显示差异时，更改已经写入磁盘。除非你提出要求，否则 omp 绝不会创建 git 提交。

@@ -6,10 +6,6 @@ description: "只提交 omp 更改的内容，在 git 视图中手动审查和�
 
 # 提交与 git
 
-<!-- translation-source -->
-> 非官方简体中文翻译。[阅读官网原文](https://omp.sh/docs/commit) · [翻译说明与许可证](./translation.md)
-<!-- /translation-source -->
-
 > 只提交 omp 更改的内容，在 git 视图中手动审查和暂存，并将有风险的工作移入工作树。
 
 omp 从不自行提交。需要提交时，请选择适合的工具：
