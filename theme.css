@@ -23,6 +23,12 @@
   overflow-wrap: break-word;
 }
 
+.rp-doc .omp-page-description {
+  color: var(--rp-c-text-2);
+  font-size: 1.06rem;
+  line-height: 1.85;
+}
+
 .rp-doc h1 {
   letter-spacing: -0.035em;
 }

@@ -33,9 +33,10 @@ for (const path of files.filter((file) => file.endsWith('.html'))) {
   const document = await readFile(path, 'utf8');
   assert.ok(document.includes(license), `${relative(output, path)}: missing upstream copyright and license`);
   assert.ok(!document.includes('翻译文档已下线'), `${path}: obsolete notice`);
-  const ids = new Set(), links = [];
+  const ids = new Set(), links = [], descriptions = [];
   visit(parse(document), (node) => {
     const attrs = Object.fromEntries((node.attrs ?? []).map(({ name, value }) => [name, value]));
+    if (attrs.class?.split(/\s+/).includes('omp-page-description')) descriptions.push(node.tagName);
     if (attrs.id) {
       assert.ok(!ids.has(attrs.id), `${relative(output, path)}: duplicate id ${attrs.id}`);
       ids.add(attrs.id);
@@ -44,13 +45,14 @@ for (const path of files.filter((file) => file.endsWith('.html'))) {
     if (node.tagName === 'link' && attrs.href) links.push(attrs.href);
     if ((node.tagName === 'script' || node.tagName === 'img') && attrs.src) links.push(attrs.src);
   });
-  html.set(path, { ids, links, document });
+  html.set(path, { ids, links, document, descriptions });
 }
 for (const page of [...manifest.pages, { slug: 'translation' }]) {
   const path = resolve(output, `${page.slug}.html`);
   assert.ok(html.has(path), `${page.slug}: missing prerendered page`);
   assert.match(html.get(path).document, /lang="zh/);
   if (page.url) {
+    assert.deepEqual(html.get(path).descriptions, ['p'], `${page.slug}: page description must render as a paragraph, not a quotation`);
     assert.ok(html.get(path).links.includes(page.url), `${page.slug}: original source link missing in HTML`);
     for (const { id } of headings(await readFile(resolve(root, page.file), 'utf8'))) {
       assert.ok(html.get(path).ids.has(id), `${page.slug}: upstream anchor #${id} missing from rendered HTML`);

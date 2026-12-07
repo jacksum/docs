@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { defineConfig } from '@rspress/core';
 import manifest from './source-manifest.json';
+import remarkPageDescription from './scripts/remark-page-description.mjs';
 
 const groupTitles: Record<string, string> = {
   'Get started': '开始使用',
@@ -40,7 +41,10 @@ export default defineConfig({
   globalStyles: resolve('theme.css'),
   route: { cleanUrls: false },
   // Rspress's heading-only checker cannot see HTML aliases. Both verify scripts check them.
-  markdown: { link: { checkDeadLinks: true, checkAnchors: false } },
+  markdown: {
+    link: { checkDeadLinks: true, checkAnchors: false },
+    remarkPlugins: [[remarkPageDescription, { slugs: manifest.pages.map(({ slug }) => slug) }]],
+  },
   search: { searchHooks: resolve('search-hooks.mjs') },
   themeConfig: {
     nav: [
