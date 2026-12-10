@@ -21,6 +21,7 @@ export function navigationData(manifest) {
   assert.deepEqual(manifest.groups.flatMap(({ pages }) => pages), manifest.pages.map(({ slug }) => slug), 'Official page order and navigation groups disagree');
   return {
     '_meta.json': [
+      { type: 'file', name: 'translation' },
       ...manifest.groups.flatMap((group) => {
         assert.ok(groupTitles[group.title], `Add a Chinese navigation title for official group: ${group.title}`);
         return [
@@ -28,8 +29,6 @@ export function navigationData(manifest) {
           ...group.pages.map((slug) => ({ type: 'file', name: slug })),
         ];
       }),
-      { type: 'divider' },
-      { type: 'file', name: 'translation' },
     ],
     // Page-aware links are rendered by theme/index.tsx for desktop and mobile.
     '_nav.json': [],

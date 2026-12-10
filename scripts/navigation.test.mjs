@@ -8,12 +8,12 @@ const manifest = JSON.parse(await readFile(new URL('../source-manifest.json', im
 test('native sidebar uses section headings and flat files in official order', () => {
   const meta = navigationData(manifest)['_meta.json'];
   assert.equal(meta.filter(({ type }) => type === 'section-header').length, manifest.groups.length);
-  assert.deepEqual(meta.filter(({ type }) => type === 'file').map(({ name }) => name), [...manifest.pages.map(({ slug }) => slug), 'translation']);
+  assert.deepEqual(meta.filter(({ type }) => type === 'file').map(({ name }) => name), ['translation', ...manifest.pages.map(({ slug }) => slug)]);
   assert.ok(meta.every((item) => !('items' in item) && !('collapsed' in item)), 'Do not introduce nested collapsible groups');
-  assert.deepEqual(meta.at(-1), { type: 'file', name: 'translation' });
+  assert.deepEqual(meta[0], { type: 'file', name: 'translation' });
 });
 
-test('translation information has one appendix entry, not another top-level notice link', () => {
+test('translation information has one leading sidebar entry, not another top-level notice link', () => {
   const files = navigationData(manifest);
   assert.equal(files['_meta.json'].filter((item) => item.name === 'translation').length, 1);
   assert.ok(!files['_nav.json'].some((item) => item.link === '/translation'));

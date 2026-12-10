@@ -1,5 +1,9 @@
 [
   {
+    "type": "file",
+    "name": "translation"
+  },
+  {
     "type": "section-header",
     "label": "开始使用"
   },
@@ -274,12 +278,5 @@
   {
     "type": "file",
     "name": "troubleshooting"
-  },
-  {
-    "type": "divider"
-  },
-  {
-    "type": "file",
-    "name": "translation"
   }
 ]
