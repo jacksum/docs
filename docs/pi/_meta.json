@@ -40,6 +40,7 @@
   "environment-variables",
   "keybindings",
   "providers",
+  "subscriptions",
   "session-format",
   "compaction",
   "json",

@@ -144,7 +144,7 @@ process.stdin.close()
 process.wait()
 ```
 
-需要有维护的 TypeScript 客户端时，可参考经过检查的 [RPC 客户端示例](https://github.com/earendil-works/pi/blob/v1.6.0/packages/coding-agent/examples/rpc-client.ts)。仓库中的示例指向 `dist/cli.js`，因此需要先构建 Pi CLI。
+需要有维护的 TypeScript 客户端时，可参考经过检查的 [RPC 客户端示例](https://github.com/earendil-works/pi/blob/v1.9.0/packages/coding-agent/examples/rpc-client.ts)。仓库中的示例指向 `dist/cli.js`，因此需要先构建 Pi CLI。
 
 ## 参考资料 \{#reference}
 
@@ -153,8 +153,8 @@ process.wait()
 - [RPC 扩展界面](./rpc-extension-ui.md)：对话框、通知、响应和限制。
 - [消息类型](./message-types.md)：响应和事件使用的消息及内容块。
 - [会话文件格式](./session-format.md)：会话命令返回的条目。
-- [`rpc-types.ts`](https://github.com/earendil-works/pi/blob/v1.6.0/packages/coding-agent/src/modes/rpc/rpc-types.ts)：导出的 TypeScript 协议定义。
-- [`RpcClient`](https://github.com/earendil-works/pi/blob/v1.6.0/packages/coding-agent/src/modes/rpc/rpc-client.ts)：子进程客户端实现。
+- [`rpc-types.ts`](https://github.com/earendil-works/pi/blob/v1.9.0/packages/coding-agent/src/modes/rpc/rpc-types.ts)：导出的 TypeScript 协议定义。
+- [`RpcClient`](https://github.com/earendil-works/pi/blob/v1.9.0/packages/coding-agent/src/modes/rpc/rpc-client.ts)：子进程客户端实现。
 
 ## 参考链接兼容锚点 \{#moved-reference-anchors}
 

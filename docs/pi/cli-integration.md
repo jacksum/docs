@@ -75,7 +75,7 @@ RPC 命令可以更换模型、检查状态、管理会话、运行 shell 命令
 
 在 Node.js 或 TypeScript 中集成时，优先使用 `@earendil-works/pi-coding-agent` 的 `RpcClient`。它会启动 Pi RPC 子进程、关联请求、提供带类型的命令方法，并把会话事件传递给监听器。
 
-[RPC 客户端示例](https://github.com/earendil-works/pi/blob/v1.6.0/packages/coding-agent/examples/rpc-client.ts)会发送一条提示词，流式读取文本与工具活动，等待 `agent_settled`，然后关闭子进程。该示例包含在仓库的 TypeScript 检查范围内。
+[RPC 客户端示例](https://github.com/earendil-works/pi/blob/v1.9.0/packages/coding-agent/examples/rpc-client.ts)会发送一条提示词，流式读取文本与工具活动，等待 `agent_settled`，然后关闭子进程。该示例包含在仓库的 TypeScript 检查范围内。
 
 `RpcClient.promptAndWait()` 会在发送提示词前注册事件监听器，以免错过很快完成的运行。如果分开执行这些操作，请先订阅事件，再调用 `prompt()`；只在运行仍处于活动状态时调用 `waitForIdle()`。
 
@@ -100,11 +100,11 @@ RPC 命令可以更换模型、检查状态、管理会话、运行 shell 命令
 
 ## 示例和参考资料 \{#examples-and-references}
 
-- [RPC 客户端](https://github.com/earendil-works/pi/blob/v1.6.0/packages/coding-agent/examples/rpc-client.ts)：带类型的 Node.js 集成。
-- [RPC 扩展界面示例](https://github.com/earendil-works/pi/blob/v1.6.0/packages/coding-agent/examples/rpc-extension-ui.ts)：带扩展对话框的自定义终端客户端。
+- [RPC 客户端](https://github.com/earendil-works/pi/blob/v1.9.0/packages/coding-agent/examples/rpc-client.ts)：带类型的 Node.js 集成。
+- [RPC 扩展界面示例](https://github.com/earendil-works/pi/blob/v1.9.0/packages/coding-agent/examples/rpc-extension-ui.ts)：带扩展对话框的自定义终端客户端。
 - [命令行](./cli.md)：启动选项和模式选择。
 - [JSON 事件流](./json.md)：JSON 事件参考。
 - [RPC 协议](./rpc.md)：RPC 生命周期、记录边界、错误和关闭。
 - [RPC 命令](./rpc-commands.md)：命令和响应参考。
 - [RPC 扩展界面](./rpc-extension-ui.md)：扩展交互子协议。
-- [SDK 示例](https://github.com/earendil-works/pi/tree/v1.6.0/packages/coding-agent/examples/sdk/)：进程内 TypeScript 集成。
+- [SDK 示例](https://github.com/earendil-works/pi/tree/v1.9.0/packages/coding-agent/examples/sdk/)：进程内 TypeScript 集成。

@@ -19,6 +19,7 @@ Pi 使用扩展按键协议，使终端能够区分单按 `Enter` 和 `Shift+Ent
 | 未检测到内嵌图片或颜色支持 | [手动指定终端能力](#override-detected-capabilities) |
 | 输入法候选窗口的位置不正确 | [WezTerm](#wezterm) 或 [IntelliJ IDEA](#intellij-idea-integrated-terminal) |
 | 带修饰键的组合键只在 tmux 内失效 | [在 tmux 中运行 Pi](./tmux.md) |
+| Pi 退出后，移动鼠标或输入内容时，Shell 提示符出现 `[<35;12;5M`、`[;;;129:3u` 等文本 | [Pi 被强制终止后的终端恢复](#recover-the-terminal-after-pi-was-killed) |
 
 运行 `/hotkeys` 查看 Pi 当前生效的快捷键。更改方法见[按键绑定](./keybindings.md)。
 
@@ -222,7 +223,33 @@ Pi 会自动检测终端是否支持 OSC 8 超链接、内嵌图片协议和真�
 
 设置优先于环境变量。不设置值或将值设为 `auto`，会保留自动检测行为。
 
+GNU screen 仅在 `~/.screenrc` 中设置 `truecolor on` 时转发真彩色（需要 screen 4.7 或更高版本），因此当 `TERM` 以 `screen` 开头时，Pi 使用 256 色。如果已启用真彩色，请设置 `PI_TRUE_COLOR=1`。
+
 只有终端通信链路上的所有环节都支持某项能力时，才应强制启用。终端不支持的转义序列可能导致渲染异常。取值的正式定义见[环境变量](./environment-variables.md#pi-process-configuration)和[设置](./settings.md)。
+
+## Pi 被强制终止后的终端恢复 \{#recover-the-terminal-after-pi-was-killed}
+
+Pi 运行时会启用按键、鼠标和粘贴报告，全屏模式下还会启用备用屏幕，退出时将它们关闭。如果 Pi 被强制终止（`kill -9`、任务管理器或内存不足），这些功能会保持启用，Shell 会将报告内容写入提示符。
+
+应查明导致 Pi 终止的原因并解决。检查终端是否出现 `JavaScript heap out of memory`，或是否有脚本、IDE 结束该进程，然后携带发现的信息[提交 issue](https://github.com/earendil-works/pi/issues)。
+
+在受影响的窗格中运行以下命令可重置终端。仅重新启动并退出 Pi 不足以恢复。
+
+bash 或 zsh：
+
+```bash
+printf '\e[<16u\e[=0;1u\e[>4;0m\e[?2004;1000;1002;1003;1004;1006l\e[?7;25h'
+```
+
+PowerShell：
+
+```powershell
+$e = [char]27; [Console]::Write("$e[<16u$e[=0;1u$e[>4;0m$e[?2004;1000;1002;1003;1004;1006l$e[?7;25h")
+```
+
+如果提示符仍显示 Pi 最后的屏幕，还需运行 `printf '\e[?1049l'` 或 `[Console]::Write("$([char]27)[?1049l")`。仅在这种情况下执行，否则会扰乱 Shell 的行编辑器。
+
+如果无法在该窗格输入内容，可以在另一个标签页启动 Pi，并让它执行：“使用 Pi 的 terminal-setup 文档中的重置序列，重置我的另一个终端标签页。”然后在修复后的标签页按 `Ctrl+C` 清空当前行。
 
 ## 程序状态 \{#program-status}
 
@@ -237,3 +264,31 @@ Pi 通过[程序状态协议（OSC 7501）](https://www.superlogical.com/rex/doc
 | `idle` | Pi 已启动，或你取消了当前运行。 |
 
 报告不包含提示词或模型输出。只有终端回应了协议支持查询，Pi 才会发送报告。tmux 和 screen 不会转发这些报告。将 `PI_PROGRAM_STATUS=1` 设为环境变量，可跳过查询直接发送报告；将其设为 `PI_PROGRAM_STATUS=0` 可关闭报告。
+
+## 程序恢复 \{#program-resume}
+
+Pi 通过[程序恢复协议（OSC 7577）](https://www.superlogical.com/rex/docs/build/program-resume)告知终端如何在重启后恢复会话。支持此协议的终端会在环境中设置 `OSC7577_TOKEN`；Pi 仅在该变量已设置时报告。
+
+由于终端不会携带 Pi 的环境运行恢复命令，命令会包含恢复会话所需的全部信息：会话 ID（从会话目录之外打开的会话则使用文件路径）、目录非默认时的 `--agent-dir` 与 `--session-dir`，以及启动 Pi 时原样输入的限制和资源选项（工具、扩展、技能、提示词模板、主题、上下文文件、系统提示词、项目信任和 `--models`）。例如 `pi --session <id> -t read,grep`。终端在会话目录运行它。模型、思考等级和名称由会话保留，所以其他选项被省略。退出时 Pi 打印的命令与此相同，但不含这些重复选项。
+
+Pi 在启动、恢复、派生会话，以及新会话产生首条消息后更新该命令。新会话尚无消息时、退出时（`Ctrl+D`、连续两次 `Ctrl+C`、`/quit`），以及带选项启动 Pi 后打开其他目录的会话时，Pi 会移除命令，后一种情况是因为选项中的相对路径会指向别处。终端关闭或重启并结束 Pi 时，Pi 保留命令，供终端恢复。
+
+终端仅在规则信任命令时恢复它。Rex 中带有 `flags` 表的规则尚不适用于 Pi（Node 会覆盖 Rex 用于检查的命令行），因此请按实际输入的选项顺序，为每种组合添加一条规则。在 Rex 的 `init.lua` 中：
+
+```lua
+-- One rule per command: the words after `pi`, as Pi reports them.
+local function trust_pi(name, ...)
+	rex.set("resume.trust.pi_" .. name, { command = { "pi", ... } })
+end
+
+local id = rex.match.uuid
+trust_pi("plain", "--session", id)
+trust_pi("readonly", "--session", id, "-t", "read,grep,find,ls")
+trust_pi("readonly_noext", "--session", id, "-t", "read,grep,find,ls", "--no-extensions")
+-- A separate profile set with PI_CODING_AGENT_DIR and PI_CODING_AGENT_SESSION_DIR: absolute paths, before --session
+trust_pi("work", "--agent-dir", "/home/you/.pi/work/agent", "--session-dir", "/home/you/.pi/work/agent/sessions", "--session", id)
+```
+
+如果启动 Pi 时使用的选项组合未被任何规则列出，终端会恢复为普通 Shell，不会丢弃选项后启动 Pi。
+
+Pi 启动时从自身环境移除 `OSC7577_TOKEN`，因此其启动的 Shell、编辑器及扩展进程无法替换恢复命令或注册自己的命令。是否恢复及何时恢复由终端决定。

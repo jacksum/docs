@@ -2,7 +2,7 @@ export const projects = [
   {
     id: 'pi',
     label: 'Pi 中文文档',
-    description: '可扩展的终端智能体 · v1.6.0',
+    description: '可扩展的终端智能体 · v1.9.0',
     link: '/pi/',
     icon: '/pi-icon.svg',
     quickstart: '/pi/quickstart.html',

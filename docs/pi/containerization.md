@@ -184,4 +184,4 @@ pi -e ~/.pi/agent/extensions/gondolin
 
 扩展将宿主机工作目录挂载到虚拟机内的 `/workspace`，并覆盖 `read`、`write`、`edit`、`bash`、`grep`、`find` 和 `ls`。在 `/workspace` 下所做的文件更改会写入宿主机。
 
-其他扩展工具仍在宿主机上运行，除非它们显式委托执行自己的操作。添加可能绕过虚拟机隔离的工具前，请先查看 [Gondolin 示例](https://github.com/earendil-works/pi/tree/v1.6.0/packages/coding-agent/examples/extensions/gondolin)。
+其他扩展工具仍在宿主机上运行，除非它们显式委托执行自己的操作。添加可能绕过虚拟机隔离的工具前，请先查看 [Gondolin 示例](https://github.com/earendil-works/pi/tree/v1.9.0/packages/coding-agent/examples/extensions/gondolin)。

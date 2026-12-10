@@ -3,7 +3,7 @@
 本站收录 Pi 和 Oh My Pi 的非官方简体中文文档：
 
 - [OMP 文档](./docs/index.md)：[omp.sh/docs](https://omp.sh/docs) 官网文档的全量翻译，范围、来源与许可证见[OMP 翻译说明](./docs/translation.md)。
-- [Pi 文档](./docs/pi/index.md)：v1.6.0 文档快照，发布路径为 `/docs/pi/`，来源与许可证见[Pi 翻译说明](./docs/pi/translation.md)。
+- [Pi 文档](./docs/pi/index.md)：v1.9.0 文档快照，发布路径为 `/docs/pi/`，来源与许可证见[Pi 翻译说明](./docs/pi/translation.md)。
 
 ## 本地开发
 
@@ -30,7 +30,7 @@ npm run preview
 | 目录 | 用途 |
 |---|---|
 | `docs/` | OMP 中文文档、Pi 版本快照与站点静态资源 |
-| `upstream/` | 官网 Markdown 原文、文档目录和站点地图快照 |
+| `upstream/` | OMP 官网与 Pi 版本文档原文、文档目录和站点地图快照 |
 | `scripts/` | 原文同步、译文导入、导航生成和校验工具 |
 | `shared/` | 文档切换组件与项目入口配置 |
 | `theme/` | 按当前文档显示标题、图标和顶部链接的 Rspress 主题 |
@@ -63,6 +63,12 @@ node scripts/import-translations.mjs <译文目录> install
 省略页面名可导入全部页面。导入工具先校验所有输入，再写入文档和翻译版本清单。官网删除页面时，需确认范围并移除对应译文。发布前运行测试、构建和产物检查。
 
 `npm run verify` 核对来源清单、翻译覆盖、原文哈希、Markdown 结构、代码原样保留和内部锚点。它不能代替语义审校。原文发生变更而译文版本未同步时，构建会失败。
+
+## Pi 版本同步
+
+Pi 的版本依据集中在 `pi-source-manifest.json`，记录上游发行版、提交 ID、页面路径和原文 SHA-256。对应原文及官方目录保存在 `upstream/pi/`，译文保存在 `docs/pi/`。
+
+升级时，对比目标发行版的 `packages/coding-agent/docs/`，翻译变更页面并补齐新增页面，再同步原文快照、来源清单、Pi 导航、翻译说明和切换框版本。保留原文锚点与代码；本站补充示例的差异及校验值记录在来源清单的 `codeAdaptation` 中。运行测试、构建和产物检查后发布。
 
 ## 导航组织
 

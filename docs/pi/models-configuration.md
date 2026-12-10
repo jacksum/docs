@@ -4,7 +4,7 @@ description: "本参考列出了 models.json 的字段。示例见配置兼容�
 
 # 模型配置 \{#models-configuration}
 
-<!-- 上游文件由 TypeScript 源码生成。不要手动编辑上游文件；请运行 npm run generate:references。 -->
+<!-- This file is generated from TypeScript source. Do not edit it manually; run npm run generate:references. -->
 
 本参考列出了 `models.json` 的字段。示例见[配置兼容端点](./models.md#configure-a-compatible-endpoint)，文件位置见[配置](./configuration.md#agent-directory)。
 
@@ -38,7 +38,7 @@ description: "本参考列出了 models.json 的字段。示例见配置兼容�
 | `api` | string |  | 覆盖模型提供方的 `api`。 |
 | `baseUrl` | string |  | 覆盖模型提供方的 `baseUrl`。 |
 | `reasoning` | boolean | `false` | 模型是否支持思考。 |
-| `thinkingLevelMap` | object |  | 为各思考级别指定发送给模型提供方的值。`null` 表示不支持该级别。对模型未映射的级别，`high` 及以下使用模型提供方的默认值，`xhigh` 和 `max` 不受支持。 |
+| `thinkingLevelMap` | object |  | 各思考等级发送给提供方的值。字符串会发给提供方，null 隐藏该等级。未列出的 off 到 high 等级使用提供方默认值；xhigh 和 max 需显式启用，只有映射为字符串时才提供。 |
 | `input` | `("text" \| "image")[]` | `["text"]` |  |
 | `inputLimits` | [object](#input-limits) |  |  |
 | `cost` | object |  |  |
@@ -46,6 +46,7 @@ description: "本参考列出了 models.json 的字段。示例见配置兼容�
 | `cost.output` | number |  | 必填。每百万 token 的输出费用，单位为美元。 |
 | `cost.cacheRead` | number |  | 必填。每百万 token 的缓存读取费用，单位为美元。 |
 | `cost.cacheWrite` | number |  | 必填。每百万 token 的缓存写入费用，单位为美元。 |
+| `cost.imageOutput` | number |  | 生成图片的模型每百万图片输出 token 的美元费用。图片输出 token 使用此费率，其余输出（文本和推理）使用 `output`。未设置时，图片 token 使用 `output` 费率。 |
 | `cost.tiers` | `object[]` |  | 按整个请求计价的阶梯。满足条件的最高输入阈值适用于整个请求。 |
 | `cost.tiers[].inputTokensAbove` | number |  | 必填。整个请求的输入超过此 token 数量时，使用此计价阶梯。 |
 | `cost.tiers[].input` | number |  | 必填。每百万 token 的输入费用，单位为美元。 |
@@ -68,7 +69,7 @@ description: "本参考列出了 models.json 的字段。示例见配置兼容�
 |---|---|---|---|
 | `name` | string |  | 显示名称，也参与 `--model` 的模式匹配。 |
 | `reasoning` | boolean |  | 模型是否支持思考。 |
-| `thinkingLevelMap` | object |  | 为各思考级别指定发送给模型提供方的值。`null` 表示不支持该级别。对模型未映射的级别，`high` 及以下使用模型提供方的默认值，`xhigh` 和 `max` 不受支持。 |
+| `thinkingLevelMap` | object |  | 各思考等级发送给提供方的值。字符串会发给提供方，null 隐藏该等级。未列出的 off 到 high 等级使用提供方默认值；xhigh 和 max 需显式启用，只有映射为字符串时才提供。 |
 | `input` | `("text" \| "image")[]` |  |  |
 | `inputLimits` | [object](#input-limits) |  |  |
 | `cost` | object |  |  |
@@ -76,6 +77,7 @@ description: "本参考列出了 models.json 的字段。示例见配置兼容�
 | `cost.output` | number |  | 每百万 token 的输出费用，单位为美元。 |
 | `cost.cacheRead` | number |  | 每百万 token 的缓存读取费用，单位为美元。 |
 | `cost.cacheWrite` | number |  | 每百万 token 的缓存写入费用，单位为美元。 |
+| `cost.imageOutput` | number |  | 生成图片的模型每百万图片输出 token 的美元费用。图片输出 token 使用此费率，其余输出（文本和推理）使用 `output`。未设置时，图片 token 使用 `output` 费率。 |
 | `cost.tiers` | `object[]` |  | 按整个请求计价的阶梯。满足条件的最高输入阈值适用于整个请求。 |
 | `cost.tiers[].inputTokensAbove` | number |  | 必填。整个请求的输入超过此 token 数量时，使用此计价阶梯。 |
 | `cost.tiers[].input` | number |  | 必填。每百万 token 的输入费用，单位为美元。 |
@@ -126,7 +128,7 @@ description: "本参考列出了 models.json 的字段。示例见配置兼容�
 | `requiresToolsWithToolHistory` | boolean |  | 当对话中包含工具调用或工具结果时，不提供工具的请求是否必须发送 `"tools": []`。一些部署在 Anthropic 前端的代理需要此字段，例如旧版 LiteLLM。默认为 `false`，此时省略该字段。 |
 | `requiresThinkingAsText` | boolean |  | 是否必须将思考块转换为使用 `<thinking>` 分隔符的文本块。默认根据 URL 自动检测。 |
 | `requiresReasoningContentOnAssistantMessages` | boolean |  | 启用推理时，重放的所有助手消息是否必须包含空的 `reasoning_content` 字段。默认根据 URL 自动检测。 |
-| `thinkingFormat` | `"openai" \| "openrouter" \| "deepseek" \| "together" \| "baseten" \| "zai" \| "qwen" \| "chat-template" \| "qwen-chat-template" \| "string-thinking" \| "ant-ling"` |  | 推理或思考参数的格式。省略时，Pi 根据模型提供方的 URL 自动检测。`"openai"` 使用 `reasoning_effort`；`"openrouter"` 使用 `reasoning.effort`；`"deepseek"` 使用 `thinking.type`，支持时还使用 `reasoning_effort`；`"together"` 使用 `reasoning.enabled`，支持时还使用 `reasoning_effort`；`"baseten"` 使用可配置的 `chat_template_args`，支持时还使用 `reasoning_effort`；`"zai"` 使用 `thinking.type`；`"qwen"` 使用顶层字段 `enable_thinking`；`"qwen-chat-template"` 使用 `chat_template_kwargs.enable_thinking` 和 `preserve_thinking`；`"chat-template"` 使用可配置的 `chat_template_kwargs`；`"string-thinking"` 使用顶层字段 `thinking`；`"ant-ling"` 仅在映射得到的思考强度不为 `null` 时使用 `reasoning.effort`。 |
+| `thinkingFormat` | `"openai" \| "openrouter" \| "deepseek" \| "ant-ling" \| "together" \| "baseten" \| "zai" \| "qwen" \| "chat-template" \| "qwen-chat-template" \| "string-thinking"` |  | 推理或思考参数格式。省略时，Pi 根据提供方 URL 自动检测。"openai" 使用 reasoning_effort；"openrouter" 使用 reasoning.effort；"deepseek"（已弃用的别名："ant-ling"）使用 thinking.type，并在支持时使用 reasoning_effort；"together" 使用 reasoning.enabled，并在支持时使用 reasoning_effort；"baseten" 使用可配置的 chat_template_args，并在支持时使用 reasoning_effort；"zai" 使用 thinking.type；"qwen" 使用顶层 enable_thinking；"qwen-chat-template" 使用 chat_template_kwargs.enable_thinking 和 preserve_thinking；"chat-template" 使用可配置的 chat_template_kwargs；"string-thinking" 使用顶层 thinking。 |
 | `chatTemplateKwargs` | object |  | 当 `thinkingFormat` 为 `"chat-template"` 时，作为 `chat_template_kwargs` 发送的关键字参数。对于由 Pi 控制的值，将 `$var` 与 `"thinking.enabled"`、`"thinking.effort"` 或 `"thinking.budget"` 一同使用。 |
 | `chatTemplateArgs` | object |  | 当 `thinkingFormat` 为 `"baseten"` 时，作为 `chat_template_args` 发送的参数。对于由 Pi 控制的值，将 `$var` 与 `"thinking.enabled"`、`"thinking.effort"` 或 `"thinking.budget"` 一同使用。 |
 | `openRouterRouting` | object |  | OpenRouter 的模型提供方路由偏好。控制 OpenRouter 将请求转发给哪些上游模型提供方，作为 OpenRouter API 请求体中的 `provider` 字段发送。参阅 <https://openrouter.ai/docs/guides/routing/provider-selection>。 |
@@ -188,6 +190,7 @@ description: "本参考列出了 models.json 的字段。示例见配置兼容�
 | 字段 | 类型 | 默认值 | 说明 |
 |---|---|---|---|
 | `supportsStrictMode` | boolean | `false` | 模型是否支持 Bedrock 的严格工具 schema。 |
+| `supportsReasoningReplay` | boolean | `true` | 模型是否接受先前助手消息中的推理块。为 false 时，不重新发送之前的推理。生成的模型目录为 Kimi K3 禁用此项，因为发送这些内容会导致 Converse 请求失败。 |
 
 ### `mistral-conversations` \{#mistral-conversations}
 
@@ -195,6 +198,14 @@ description: "本参考列出了 models.json 的字段。示例见配置兼容�
 |---|---|---|---|
 | `supportsMidConvoSystemMessages` | boolean | `false` | 该模型是否在对话开始后仍接受系统消息。设为 `false` 时，后续系统消息会并入开头的系统消息。 |
 | `supportsStrictMode` | boolean | `false` | 模型是否支持严格遵循 schema 约束的函数工具。 |
+
+### `google-generative-ai` \{#google-generative-ai}
+
+也适用于 `google-vertex`。
+
+| 字段 | 类型 | 默认值 | 说明 |
+|---|---|---|---|
+| `supportsStrictMode` | boolean |  | 是否通过 Gemini 的 VALIDATED 函数调用模式强制执行严格工具模式。默认值：模型 ID 包含 gemini-3 或更高版本（例如 gemini-3-pro、vendor-gemini-4-argon）时为 true，否则为 false。对于使用不含版本号的 ID 提供服务的 Gemini 3+ 模型，可设置为 true。 |
 
 ### `typesafe-system-one` \{#typesafe-system-one}
 

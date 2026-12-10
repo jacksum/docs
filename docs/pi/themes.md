@@ -62,7 +62,7 @@ pi --use-theme light/dark
 
 ## 创建自定义主题 \{#create-a-custom-theme}
 
-复制一个[内置主题](https://github.com/earendil-works/pi/tree/v1.6.0/packages/coding-agent/src/modes/interactive/theme)，或创建符合[主题 JSON Schema](https://pi.dev/schemas/theme.schema.json)的 JSON 文件。内置主题使用 OKHSL 颜色，并通过变量在多个界面角色之间复用颜色，因此你可以直接调整色相、饱和度或明度。
+复制一个[内置主题](https://github.com/earendil-works/pi/tree/v1.9.0/packages/coding-agent/src/modes/interactive/theme)，或创建符合[主题 JSON Schema](https://pi.dev/schemas/theme.schema.json)的 JSON 文件。内置主题使用 OKHSL 颜色，并通过变量在多个界面角色之间复用颜色，因此你可以直接调整色相、饱和度或明度。
 
 1. 将文件保存为 `<agent-dir>/themes/my-theme.json`。代理目录默认为 `~/.pi/agent`。
 2. 将 `name` 设为 `my-theme`。

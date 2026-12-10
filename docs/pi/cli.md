@@ -101,6 +101,8 @@ pi --continue
   按文件路径、完整 ID 或部分 ID 选择一个会话，在当前目录中从它创建一个新会话。
 - `--session-dir <dir>`<br>
   覆盖会话的存储和查找位置。其优先级高于 `PI_CODING_AGENT_SESSION_DIR` 和 `sessionDir` 设置。
+- `--agent-dir <dir>`<br>
+  使用 `<dir>` 作为配置目录（设置、认证、模型、资源和默认会话存储），替代 `~/.pi/agent`。它优先于 `PI_CODING_AGENT_DIR`，并会传递给 Pi 启动的进程。子命令也支持此选项，例如 `pi --agent-dir <dir> install <source>`。
 - `--no-session`<br>
   使用仅保存在内存中、不持久化的会话。
 - `-n`、`--name <name>`<br>
@@ -177,7 +179,7 @@ MCP 资源工具（`list_mcp_resources`、`list_mcp_resource_templates`、`read_
 pi --tools +codemode
 ```
 
-即使不使用 MCP，也可以通过 codemode 脚本并行调用多个工具，在大量输出传给模型前进行筛选，通过 `models.classify()` 调用 TypeSafe 的 Jev 等分类模型（参阅[分类模型](./models.md#use-classifier-models)），以及通过 `models.generateImages()` 生成图片（参阅[图像模型](./models.md#use-image-models)）。
+即使不使用 MCP，Codemode 也有用：脚本可以并行执行多次工具调用，在结果交给模型前过滤大量输出，通过 `models.classify()` 调用 TypeSafe 的 Jev 等决策模型（见[使用决策模型](models.md#use-decision-models)），以及通过 `models.generateImages()` 生成图片（见[使用图片模型](models.md#use-image-models)）。
 
 ### codemode 的工作机制 \{#how-codemode-works}
 

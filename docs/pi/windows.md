@@ -25,7 +25,8 @@ Pi 按以下顺序查找 Bash：
 1. `~/.pi/agent/settings.json` 中的 `shellPath`
 2. `%ProgramFiles%\Git\bin\bash.exe` 中的 Git Bash
 3. `%ProgramFiles(x86)%\Git\bin\bash.exe` 中的 Git Bash
-4. `PATH` 中的 `bash.exe`，包括 Cygwin、MSYS2 或旧版 WSL 提供的 Bash
+4. `PATH` 中 `git.exe` 所属 Git for Windows 安装中的 Git Bash，无论其安装位置在哪里（需要 Git 2.47 或更高版本）
+5. `PATH` 中的 `bash.exe`，包括 Cygwin、MSYS2 或旧版 WSL 提供的 Bash
 
 启动 Pi 并输入以下命令，验证 Shell 是否可用：
 

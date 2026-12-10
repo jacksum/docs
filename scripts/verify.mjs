@@ -6,6 +6,7 @@ import { canonicalLink, headings, parse, resolveOfficialLink, sha256, stripTrans
 import { navigationChanged, parseOfficialDirectory } from './upstream-directory.mjs';
 import { pageMetadata } from './page-metadata.mjs';
 import { verifyNavigation } from './navigation.mjs';
+import { verifyPi } from './verify-pi.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const read = (path) => readFile(resolve(root, path), 'utf8');
@@ -77,4 +78,5 @@ for (const [slug, text] of contents) {
   });
 }
 assert.match(await read('LICENSE'), /^MIT License\n/);
+await verifyPi();
 console.log(`Translation verified: ${known.size}/${manifest.pages.length} official pages, ${codeBlocks} verbatim code blocks, ${tableRows} table rows; structure, revisions and internal anchors match`);

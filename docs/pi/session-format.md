@@ -35,12 +35,12 @@ Pi 加载已有会话时，会自动将其迁移到当前版本（v3）。
 
 ## 源文件 \{#source-files}
 
-GitHub 上的 [Pi v1.6.0 源码](https://github.com/earendil-works/pi/tree/v1.6.0)及相关参考：
-- [`packages/coding-agent/src/core/session-manager.ts`](https://github.com/earendil-works/pi/blob/v1.6.0/packages/coding-agent/src/core/session-manager.ts)：会话条目类型和 SessionManager
+GitHub 上的 [Pi v1.9.0 源码](https://github.com/earendil-works/pi/tree/v1.9.0)及相关参考：
+- [`packages/coding-agent/src/core/session-manager.ts`](https://github.com/earendil-works/pi/blob/v1.9.0/packages/coding-agent/src/core/session-manager.ts)：会话条目类型和 SessionManager
 - [消息类型](./message-types.md)：通用消息和内容块参考
-- [`packages/coding-agent/src/core/messages.ts`](https://github.com/earendil-works/pi/blob/v1.6.0/packages/coding-agent/src/core/messages.ts)：扩展的消息类型
-- [`packages/ai/src/types.ts`](https://github.com/earendil-works/pi/blob/v1.6.0/packages/ai/src/types.ts)：基础消息和内容块类型
-- [`packages/agent/src/types.ts`](https://github.com/earendil-works/pi/blob/v1.6.0/packages/agent/src/types.ts)：可扩展的 `AgentMessage` 联合类型
+- [`packages/coding-agent/src/core/messages.ts`](https://github.com/earendil-works/pi/blob/v1.9.0/packages/coding-agent/src/core/messages.ts)：扩展的消息类型
+- [`packages/ai/src/types.ts`](https://github.com/earendil-works/pi/blob/v1.9.0/packages/ai/src/types.ts)：基础消息和内容块类型
+- [`packages/agent/src/types.ts`](https://github.com/earendil-works/pi/blob/v1.9.0/packages/agent/src/types.ts)：可扩展的 `AgentMessage` 联合类型
 
 如需查阅项目中的 TypeScript 定义，请查看 `node_modules/@earendil-works/pi-coding-agent/dist/` 和 `node_modules/@earendil-works/pi-ai/dist/`。
 
@@ -116,7 +116,7 @@ interface SessionEntryBase {
 
 ### UsageEntry \{#usageentry}
 
-记录归属于模型、但不属于助手消息的用量。此条目不进入大语言模型的上下文。`kind` 是标识操作的任意字符串，例如缓存预热使用 `"cache_warm"`。
+记录不属于助手消息、也不参与 LLM 上下文的模型用量。`kind` 是标识操作的任意字符串，例如缓存保温使用 `"cache_warm"`。扩展通过 [`pi.appendUsage()`](extensions.md#piappendusagerecord) 写入用量条目。
 
 ```json
 {"type":"usage","id":"f6g7h8i9","parentId":"e5f6g7h8","timestamp":"2024-12-03T14:08:00.000Z","kind":"cache_warm","provider":"anthropic","model":"claude-sonnet-4-5","usage":{"input":0,"output":0,"cacheRead":50000,"cacheWrite":0,"totalTokens":50000,"cost":{"input":0,"output":0,"cacheRead":0.015,"cacheWrite":0,"total":0.015}}}

@@ -478,7 +478,7 @@ description: "本参考列出 RPC 模式通过标准输入接收的命令。每�
 }
 ```
 
-如果输出被截断，响应会包含 `fullOutputPath`：
+如果输出被截断，结果包含 `fullOutputPath`；若无法保存完整输出（例如临时目录已满），则包含说明原因的 `fullOutputError`：
 ```json
 {
   "type": "response",

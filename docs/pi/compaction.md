@@ -8,11 +8,11 @@ description: "本页介绍自动压缩、分支摘要、持久化条目和扩展
 
 [Pi 仓库](https://github.com/earendil-works/pi)中的源码：
 
-- [`packages/coding-agent/src/core/compaction/compaction.ts`](https://github.com/earendil-works/pi/blob/v1.6.0/packages/coding-agent/src/core/compaction/compaction.ts)：自动压缩逻辑。
-- [`packages/coding-agent/src/core/compaction/branch-summarization.ts`](https://github.com/earendil-works/pi/blob/v1.6.0/packages/coding-agent/src/core/compaction/branch-summarization.ts)：分支摘要。
-- [`packages/coding-agent/src/core/compaction/utils.ts`](https://github.com/earendil-works/pi/blob/v1.6.0/packages/coding-agent/src/core/compaction/utils.ts)：通用函数，包括文件跟踪与序列化。
-- [`packages/coding-agent/src/core/session-manager.ts`](https://github.com/earendil-works/pi/blob/v1.6.0/packages/coding-agent/src/core/session-manager.ts)：条目类型（`CompactionEntry`、`BranchSummaryEntry`）。
-- [`packages/coding-agent/src/core/extensions/types.ts`](https://github.com/earendil-works/pi/blob/v1.6.0/packages/coding-agent/src/core/extensions/types.ts)：扩展事件类型。
+- [`packages/coding-agent/src/core/compaction/compaction.ts`](https://github.com/earendil-works/pi/blob/v1.9.0/packages/coding-agent/src/core/compaction/compaction.ts)：自动压缩逻辑。
+- [`packages/coding-agent/src/core/compaction/branch-summarization.ts`](https://github.com/earendil-works/pi/blob/v1.9.0/packages/coding-agent/src/core/compaction/branch-summarization.ts)：分支摘要。
+- [`packages/coding-agent/src/core/compaction/utils.ts`](https://github.com/earendil-works/pi/blob/v1.9.0/packages/coding-agent/src/core/compaction/utils.ts)：通用函数，包括文件跟踪与序列化。
+- [`packages/coding-agent/src/core/session-manager.ts`](https://github.com/earendil-works/pi/blob/v1.9.0/packages/coding-agent/src/core/session-manager.ts)：条目类型（`CompactionEntry`、`BranchSummaryEntry`）。
+- [`packages/coding-agent/src/core/extensions/types.ts`](https://github.com/earendil-works/pi/blob/v1.9.0/packages/coding-agent/src/core/extensions/types.ts)：扩展事件类型。
 
 项目内的 TypeScript 类型定义见 `node_modules/@earendil-works/pi-coding-agent/dist/`。
 
@@ -146,7 +146,7 @@ Pi 对分割后的用户消息范围生成两份摘要，再将它们合并：
 
 ### CompactionEntry 的结构 \{#compactionentry-structure}
 
-定义在 [`session-manager.ts`](https://github.com/earendil-works/pi/blob/v1.6.0/packages/coding-agent/src/core/session-manager.ts)：
+定义在 [`session-manager.ts`](https://github.com/earendil-works/pi/blob/v1.9.0/packages/coding-agent/src/core/session-manager.ts)：
 
 ```typescript
 interface CompactionEntry<T = unknown> {
@@ -171,7 +171,7 @@ interface CompactionDetails {
 
 扩展可以在 `details` 中保存任意可序列化为 JSON 的数据。默认压缩会跟踪文件操作，扩展的自定义实现可以使用自己的结构。自动生成和扩展提供的摘要在能够取得大语言模型 `usage` 时会保存该值，使会话用量合计包含生成摘要的开销。
 
-实现见 [`prepareCompaction()`](https://github.com/earendil-works/pi/blob/v1.6.0/packages/coding-agent/src/core/compaction/compaction.ts) 和 [`compact()`](https://github.com/earendil-works/pi/blob/v1.6.0/packages/coding-agent/src/core/compaction/compaction.ts)。直接从程序生成摘要时，`generateSummary()` 返回摘要文本，`generateSummaryWithUsage()` 返回 `{ text, usage }`。
+实现见 [`prepareCompaction()`](https://github.com/earendil-works/pi/blob/v1.9.0/packages/coding-agent/src/core/compaction/compaction.ts) 和 [`compact()`](https://github.com/earendil-works/pi/blob/v1.9.0/packages/coding-agent/src/core/compaction/compaction.ts)。直接从程序生成摘要时，`generateSummary()` 返回摘要文本，`generateSummaryWithUsage()` 返回 `{ text, usage }`。
 
 ## 分支摘要 \{#branch-summarization}
 
@@ -212,7 +212,7 @@ After navigation with summary:
 
 ### BranchSummaryEntry 结构 \{#branchsummaryentry-structure}
 
-定义见 [`session-manager.ts`](https://github.com/earendil-works/pi/blob/v1.6.0/packages/coding-agent/src/core/session-manager.ts)：
+定义见 [`session-manager.ts`](https://github.com/earendil-works/pi/blob/v1.9.0/packages/coding-agent/src/core/session-manager.ts)：
 
 ```typescript
 interface BranchSummaryEntry<T = unknown> {
@@ -236,7 +236,7 @@ interface BranchSummaryDetails {
 
 与上下文压缩一样，扩展可以在 `details` 中存储自定义数据。
 
-实现见 [`collectEntriesForBranchSummary()`](https://github.com/earendil-works/pi/blob/v1.6.0/packages/coding-agent/src/core/compaction/branch-summarization.ts)、[`prepareBranchEntries()`](https://github.com/earendil-works/pi/blob/v1.6.0/packages/coding-agent/src/core/compaction/branch-summarization.ts)和 [`generateBranchSummary()`](https://github.com/earendil-works/pi/blob/v1.6.0/packages/coding-agent/src/core/compaction/branch-summarization.ts)。
+实现见 [`collectEntriesForBranchSummary()`](https://github.com/earendil-works/pi/blob/v1.9.0/packages/coding-agent/src/core/compaction/branch-summarization.ts)、[`prepareBranchEntries()`](https://github.com/earendil-works/pi/blob/v1.9.0/packages/coding-agent/src/core/compaction/branch-summarization.ts)和 [`generateBranchSummary()`](https://github.com/earendil-works/pi/blob/v1.9.0/packages/coding-agent/src/core/compaction/branch-summarization.ts)。
 
 ## 摘要格式 \{#summary-format}
 
@@ -282,7 +282,7 @@ path/to/changed.ts
 
 ### 消息序列化 \{#message-serialization}
 
-生成摘要前，Pi 通过 [`serializeConversation()`](https://github.com/earendil-works/pi/blob/v1.6.0/packages/coding-agent/src/core/compaction/utils.ts) 将消息序列化为文本：
+生成摘要前，Pi 通过 [`serializeConversation()`](https://github.com/earendil-works/pi/blob/v1.9.0/packages/coding-agent/src/core/compaction/utils.ts) 将消息序列化为文本：
 
 ```
 [User]: What they said
@@ -299,7 +299,7 @@ path/to/changed.ts
 
 ## 通过扩展自定义摘要 \{#custom-summarization-via-extensions}
 
-扩展可以拦截并自定义上下文压缩和分支摘要。事件类型定义见 [`extensions/types.ts`](https://github.com/earendil-works/pi/blob/v1.6.0/packages/coding-agent/src/core/extensions/types.ts)。
+扩展可以拦截并自定义上下文压缩和分支摘要。事件类型定义见 [`extensions/types.ts`](https://github.com/earendil-works/pi/blob/v1.9.0/packages/coding-agent/src/core/extensions/types.ts)。
 
 ### session_before_compact \{#session_before_compact}
 
@@ -372,7 +372,7 @@ pi.on("session_before_compact", async (event, ctx) => {
 });
 ```
 
-使用其他模型的完整示例见 [custom-compaction.ts](https://github.com/earendil-works/pi/blob/v1.6.0/packages/coding-agent/examples/extensions/custom-compaction.ts)。
+使用其他模型的完整示例见 [custom-compaction.ts](https://github.com/earendil-works/pi/blob/v1.9.0/packages/coding-agent/examples/extensions/custom-compaction.ts)。
 
 ### session_compact_failed \{#session_compact_failed}
 

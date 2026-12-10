@@ -11,6 +11,8 @@ description: "使用 /login [provider] 查看某个模型提供方支持的认�
 
 使用 `/login [provider]` 查看某个模型提供方支持的认证方式。Amazon Bedrock 和 Google Vertex AI 也可以使用运行环境中可用的云凭据。
 
+要使用已付费的方案，见[订阅](subscriptions.md)。
+
 ## 交互式认证 \{#authenticate-interactively}
 
 运行 `/login` 并选择模型提供方。Pi 会引导你完成 OAuth 认证或输入 API 密钥，并将获得的凭据保存在 [`auth.json`](./configuration.md#agent-directory) 中。
@@ -51,7 +53,7 @@ pi
 | ZAI Coding Plan（中国） | `ZAI_CODING_CN_API_KEY` |
 | OpenCode Zen 和 Go | `OPENCODE_API_KEY` |
 | Radius | `RADIUS_API_KEY` |
-| TypeSafe（[分类模型](./models.md#use-classifier-models)） | `TYPESAFE_API_KEY` |
+| TypeSafe（[决策模型](models.md#use-decision-models)） | `TYPESAFE_API_KEY` |
 | Hugging Face | `HF_TOKEN` |
 | Fireworks | `FIREWORKS_API_KEY` |
 | Together AI | `TOGETHER_API_KEY` |
@@ -87,7 +89,7 @@ Anthropic 也接受 `ANTHROPIC_OAUTH_TOKEN` 作为 API 凭据，并支持使用 
 }
 ```
 
-Pi 首次需要密钥时会执行命令，并在整个进程生命周期内缓存其标准输出。若输出为空、命令超时或以非零状态退出，Pi 将无法取得密钥，直到重启才会再尝试。
+Pi 首次需要密钥时运行命令，并在进程存活期间缓存其标准输出。空输出、超时或非零退出码会导致密钥无法解析，`/login` 将该提供方显示为 `stored key did not resolve`。如需重试（例如登录密钥管理器之后），在 `/login` 中重新输入相同的 `!command`，或重启 Pi。
 
 ## 各模型提供方的配置 \{#provider-specific-config}
 
@@ -123,7 +125,7 @@ Radius 认证使用其网关的目录，并缓存刷新后的模型元数据，�
 
 使用 `/login openrouter` 或 `OPENROUTER_API_KEY` 进行认证。
 
-使用密钥时，Pi 只列出该密钥可用的 OpenRouter 对话模型，并显示该密钥对应的上下文大小、最大输出和价格。这些信息来自 OpenRouter 的 `/models/user` 端点，并反映 OpenRouter 中配置的护栏和模型提供方限制。图像模型和分类模型不受此筛选影响。
+使用密钥时，Pi 仅列出该密钥可用的 OpenRouter 聊天模型，以及该密钥对应的上下文大小、最大输出和价格。这些信息来自 OpenRouter 的 `/models/user` 端点，反映 OpenRouter 中设置的防护规则与提供方限制。图片模型和决策模型不进行此筛选。
 
 交互模式启动时、打开 `/model` 时、运行 `/login` 后，以及运行 `pi update --models` 时，Pi 会在后台刷新列表。Pi 会保存最近一次获取的列表，供离线、`pi -p` 和 RPC 模式使用。如果不通过 `/login` 更换密钥，Pi 会继续使用旧密钥对应的列表，直到下次刷新。
 

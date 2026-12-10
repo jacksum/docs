@@ -10,9 +10,9 @@ Pi 在 SDK 状态、生命周期事件、RPC 响应和持久化的会话消息�
 
 源码定义：
 
-- [`packages/ai/src/types.ts`](https://github.com/earendil-works/pi/blob/v1.6.0/packages/ai/src/types.ts) 定义面向模型提供方的消息和内容块。
-- [`packages/agent/src/types.ts`](https://github.com/earendil-works/pi/blob/v1.6.0/packages/agent/src/types.ts) 定义可扩展的 `AgentMessage` 联合类型。
-- [`packages/coding-agent/src/core/messages.ts`](https://github.com/earendil-works/pi/blob/v1.6.0/packages/coding-agent/src/core/messages.ts) 添加 coding-agent 的消息角色。
+- [`packages/ai/src/types.ts`](https://github.com/earendil-works/pi/blob/v1.9.0/packages/ai/src/types.ts) 定义面向模型提供方的消息和内容块。
+- [`packages/agent/src/types.ts`](https://github.com/earendil-works/pi/blob/v1.9.0/packages/agent/src/types.ts) 定义可扩展的 `AgentMessage` 联合类型。
+- [`packages/coding-agent/src/core/messages.ts`](https://github.com/earendil-works/pi/blob/v1.9.0/packages/coding-agent/src/core/messages.ts) 添加 coding-agent 的消息角色。
 
 ## 内容块 \{#content-blocks}
 
@@ -214,6 +214,7 @@ interface BashExecutionMessage {
   cancelled: boolean;
   truncated: boolean;
   fullOutputPath?: string;
+  fullOutputError?: string; // why the full output could not be saved, when truncated
   excludeFromContext?: boolean;
   timestamp: number;
 }

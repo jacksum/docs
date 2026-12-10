@@ -17,7 +17,7 @@ Pi 为每条 Bash 命令启动一个独立的非交互式 shell 进程。非交�
 | 模型调用可选的 `powershell` 工具 | PowerShell 7（`pwsh.exe`）或 Windows PowerShell |
 | 扩展提供或替换 shell 工具 | 由该扩展实现的操作 |
 
-Pi 通常使用 `bash -c` 调用 Bash。在 Unix 系统上，它先使用 `/bin/bash`，再查找 `PATH` 上的 `bash`；没有 Bash 时，退回 `sh`。在原生 Windows 上，它先检查配置的路径，再检查 Git Bash，最后查找 `PATH` 上的 `bash.exe`。
+Pi 通常通过 `bash -c` 调用 Bash。在 Unix 系统上，依次使用 `/bin/bash`、`PATH` 中的 `bash`，Bash 不可用时回退到 `sh`。原生 Windows 依次检查配置的路径、Program Files 下的 Git Bash、`PATH` 中 `git.exe` 所属安装的 Git Bash，最后检查 `PATH` 中的 `bash.exe`。
 
 ## 选择 Bash 可执行文件 \{#choose-a-bash-executable}
 

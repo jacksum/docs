@@ -75,8 +75,8 @@ Pi 提供 `app.session.new` 等可绑定快捷键的命名操作。你可以在 
 
 | 快捷键 ID | 默认值 | 说明 |
 |---|---|---|
-| `tui.editor.deleteCharBackward` | `backspace` | 删除光标前的字符 |
-| `tui.editor.deleteCharForward` | `delete`, `ctrl+d` | 删除光标后的字符 |
+| `tui.editor.deleteCharBackward` | `backspace`, `shift+backspace` | 向后删除字符 |
+| `tui.editor.deleteCharForward` | `delete`, `shift+delete`, `ctrl+d` | 向前删除字符 |
 | `tui.editor.deleteWordBackward` | `ctrl+w`, `alt+backspace` | 删除光标前的一个词 |
 | `tui.editor.deleteWordForward` | `alt+d`, `alt+delete` | 删除光标后的一个词 |
 | `tui.editor.deleteToLineStart` | `ctrl+u` | 从光标位置删除至行首 |

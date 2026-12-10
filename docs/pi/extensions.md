@@ -33,7 +33,7 @@ description: "扩展是用来扩充 Pi 功能的 TypeScript 模块。扩展可�
 - 外部集成（文件监听器、Webhook、CI 触发器）
 - 等待时玩游戏（见 `snake.ts` 示例）
 
-可运行的实现见 [examples/extensions/](https://github.com/earendil-works/pi/tree/v1.6.0/packages/coding-agent/examples/extensions/)。
+可运行的实现见 [examples/extensions/](https://github.com/earendil-works/pi/tree/v1.9.0/packages/coding-agent/examples/extensions/)。
 
 ## 目录 \{#table-of-contents}
 
@@ -359,7 +359,7 @@ flowchart TD
 2. `context_with_system`（可以修改完整的对话记录）
 3. `before_provider_headers`（可以修改请求头）
 4. `before_provider_request`（可以检查或替换请求载荷）
-5. `after_provider_response`（在读取响应流之前提供状态和响应头）
+5. `after_provider_response`（每个 HTTP 响应的状态及响应头，包括错误响应和重试响应；成功响应在读取流之前触发）
 6. `provider_stream_event`（解析后的原始流事件），以及助手消息的 `message_start` / `message_update` / `message_end`
 
 实际执行的工具调用按以下顺序触发钩子：
@@ -886,7 +886,7 @@ pi.on("before_provider_request", (event, ctx) => {
 
 #### after_provider_response \{#after_provider_response}
 
-接收到 HTTP 响应之后、读取流式响应体之前触发。处理器按扩展加载顺序运行。
+提供方收到的每个 HTTP 响应都会触发，包括错误响应（4xx/5xx）和重试请求的响应，因此一次请求可能触发多次。成功响应在读取流式响应体之前触发。处理器按扩展加载顺序运行。
 
 ```typescript
 pi.on("after_provider_response", (event, ctx) => {
@@ -898,7 +898,7 @@ pi.on("after_provider_response", (event, ctx) => {
 });
 ```
 
-是否可读取响应头取决于模型提供方和传输方式。对 HTTP 响应进行抽象封装的模型提供方可能不提供响应头。
+覆盖范围取决于提供方和传输方式。某些提供方返回空响应头，或仅报告部分响应。已开始的 SSE 流内部出现错误时不会触发；WebSocket 传输也不会触发，包括 WebSocket 连接建立失败的情况。
 
 #### provider_stream_event \{#provider_stream_event}
 
@@ -911,7 +911,7 @@ pi.on("provider_stream_event", (event, ctx) => {
 });
 ```
 
-`event.data` 不一定是原始 HTTP 字节或 SSE 帧。请将其视为只读数据，因为修改可能影响规范化结果。Pi 按流中事件的顺序等待处理器执行完毕，因此执行缓慢的处理器会延迟读取流。Pi 会报告处理器错误，但不会更改模型提供方的响应。参阅 [`debug-provider.ts`](https://github.com/earendil-works/pi/blob/v1.6.0/packages/coding-agent/examples/extensions/debug-provider.ts)，其中提供了可按需启用的查看器，按助手消息对原始事件分组。
+`event.data` 不一定是原始 HTTP 字节或 SSE 帧。请将其视为只读数据，因为修改可能影响规范化结果。Pi 按流中事件的顺序等待处理器执行完毕，因此执行缓慢的处理器会延迟读取流。Pi 会报告处理器错误，但不会更改模型提供方的响应。参阅 [`debug-provider.ts`](https://github.com/earendil-works/pi/blob/v1.9.0/packages/coding-agent/examples/extensions/debug-provider.ts)，其中提供了可按需启用的查看器，按助手消息对原始事件分组。
 
 #### cache_warming_decision \{#cache_warming_decision}
 
@@ -1160,7 +1160,7 @@ pi.on("input", async (event, ctx) => {
 - `transform`：修改文本、图片或两者，然后继续执行展开步骤。
 - `handled`：完全跳过智能体处理；以第一个返回此结果的处理器为准。
 
-转换会在处理器之间依次传递。根据 `streamingBehavior` 进行路由的示例见 [input-transform.ts](https://github.com/earendil-works/pi/blob/v1.6.0/packages/coding-agent/examples/extensions/input-transform.ts) 和 [input-transform-streaming.ts](https://github.com/earendil-works/pi/blob/v1.6.0/packages/coding-agent/examples/extensions/input-transform-streaming.ts)。
+转换会在处理器之间依次传递。根据 `streamingBehavior` 进行路由的示例见 [input-transform.ts](https://github.com/earendil-works/pi/blob/v1.9.0/packages/coding-agent/examples/extensions/input-transform.ts) 和 [input-transform-streaming.ts](https://github.com/earendil-works/pi/blob/v1.9.0/packages/coding-agent/examples/extensions/input-transform-streaming.ts)。
 
 <a id="use-extension-context"></a>
 
@@ -1229,7 +1229,7 @@ ctx.sessionManager.getLeafId()              // Current leaf entry ID
 
 `streamSimple()` 返回 `AssistantMessageEventStream`。迭代该流可获取响应事件，等待 `.result()` 可获取最终消息。初始化失败时会产生错误事件，并返回错误结果。
 
-对于非对话模型，可以使用 `findOfType()`、`getModelsOfType()`、`getAvailableOfType()` 和 `getModelOfType()` 查找图像模型和分类模型，并使用 `classify()` 和 `generateImages()` 调用它们。参阅[使用分类模型](./models.md#use-classifier-models)和[使用图像模型](./models.md#use-image-models)。
+对于非聊天模型，`findOfType()`、`getModelsOfType()`、`getAvailableOfType()` 和 `getModelOfType()` 用于查找图片模型和决策模型（`"classifier"`），`classify()` 与 `generateImages()` 用于调用它们。见[使用决策模型](models.md#use-decision-models)和[使用图片模型](models.md#use-image-models)。
 
 ### ctx.signal \{#ctxsignal}
 
@@ -1566,7 +1566,7 @@ pi.on("agent_settled", () => {
 });
 ```
 
-`expandPromptTemplates: true` 会将文本作为命令分发。未设置该选项，或通过 `deliverAs` 将文本排入队列时，模型收到的是普通用户消息。参阅[重载运行时示例（`reload-runtime.ts`）](https://github.com/earendil-works/pi/blob/v1.6.0/packages/coding-agent/examples/extensions/reload-runtime.ts)。
+`expandPromptTemplates: true` 会将文本作为命令分发。未设置该选项，或通过 `deliverAs` 将文本排入队列时，模型收到的是普通用户消息。参阅[重载运行时示例（`reload-runtime.ts`）](https://github.com/earendil-works/pi/blob/v1.9.0/packages/coding-agent/examples/extensions/reload-runtime.ts)。
 
 ## ExtensionAPI 方法 \{#extensionapi-methods}
 
@@ -1595,7 +1595,7 @@ const unsubscribe = pi.on("agent_end", async (event) => {
 
 **工具规则必须写明工具名称。** Pi 会将 `promptGuidelines` 的各条规则直接追加到 `<rules>` 部分，不会加上工具名称作为前缀。请写“在……时使用 my_tool”，因为 LLM 无法从“在……时使用此工具”判断指的是哪个工具。
 
-完整示例见[动态注册工具（`dynamic-tools.ts`）](https://github.com/earendil-works/pi/blob/v1.6.0/packages/coding-agent/examples/extensions/dynamic-tools.ts)。
+完整示例见[动态注册工具（`dynamic-tools.ts`）](https://github.com/earendil-works/pi/blob/v1.9.0/packages/coding-agent/examples/extensions/dynamic-tools.ts)。
 
 ```typescript
 import { Type } from "typebox";
@@ -1682,7 +1682,7 @@ pi.sendUserMessage("/review src/index.ts", { expandPromptTemplates: true });
 
 未进行流式输出时，Pi 会立即发送消息并启动新轮次。流式输出期间如果没有提供 `deliverAs`，Pi 会拒绝该消息并报告扩展错误。
 
-完整示例见[发送用户消息（`send-user-message.ts`）](https://github.com/earendil-works/pi/blob/v1.6.0/packages/coding-agent/examples/extensions/send-user-message.ts)。
+完整示例见[发送用户消息（`send-user-message.ts`）](https://github.com/earendil-works/pi/blob/v1.9.0/packages/coding-agent/examples/extensions/send-user-message.ts)。
 
 ### pi.appendEntry(customType, data?) \{#piappendentrycustomtype-data}
 
@@ -1701,6 +1701,23 @@ pi.on("session_start", async (_event, ctx) => {
   }
 });
 ```
+
+### pi.appendUsage(record) \{#piappendusagerecord}
+
+记录会话自身消息未包含的模型用量，例如在独立会话中运行的子智能体用量。用量条目不参与 LLM 上下文，也不显示在会话记录中，但会计入底部费用、会话统计和 `/session` 的逐模型明细。`kind` 标识来源，可选的 `note` 进一步说明来源。
+
+```typescript
+// After a subagent run, with `message` the child session's final assistant message
+pi.appendUsage({
+  kind: "subagent",
+  provider: message.provider,
+  model: message.model,
+  usage: message.usage,
+  note: "explorer",
+});
+```
+
+存储格式见 [UsageEntry](session-format.md#usageentry)。
 
 ### pi.setSessionName(name) \{#pisetsessionnamename}
 
@@ -1932,7 +1949,7 @@ pi.setActiveTools([...new Set([...active, "my_custom_tool"])]); // Keep current 
 pi.setActiveTools(["read", "bash"]); // Only read and bash
 ```
 
-`pi.getAllTools()` 返回 `name`、`description`、`parameters`、`promptGuidelines`、`exposure` 和 `sourceInfo`。如果设置了 `namespace`、`annotations` 和 `reachesTools`，也会返回这些字段。
+`pi.getAllTools()` 返回 `name`、`description`、`parameters`、`promptGuidelines`、`exposure`、`sourceInfo`，以及已设置的 `outputSchema`、`namespace`、`annotations` 和 `reachesTools`。
 
 常见的 `sourceInfo` 值：
 - `source: "builtin"` 表示 Pi 随附的工具，包括核心工具（`path: "builtin:<tool>"`）和 `builtin:mcp` 等内置扩展注册的工具（`path: "builtin:<extension>"`）
@@ -2290,7 +2307,7 @@ pi.registerTool({
 
 **报告错误：** 要将工具执行标记为失败，可以在 `execute` 中抛出错误，或返回带有 `isError: true` 的结果。两种方式都会向 LLM 报告错误结果。返回结果的方式还会保留 `details` 和 `structuredContent`，供渲染和脚本使用。其他返回值不会设置错误标记。
 
-**提前终止：** 在 `execute()` 中返回 `terminate: true`，表示当前批次的工具执行完毕后，可以跳过自动发起的下一次 LLM 调用。只有该批次中的所有最终工具结果都要求终止时，此设置才生效。参阅[结构化输出示例（`structured-output.ts`）](https://github.com/earendil-works/pi/blob/v1.6.0/packages/coding-agent/examples/extensions/structured-output.ts)，其中的智能体以一次结构化输出工具调用结束运行。
+**提前终止：** 在 `execute()` 中返回 `terminate: true`，表示当前批次的工具执行完毕后，可以跳过自动发起的下一次 LLM 调用。只有该批次中的所有最终工具结果都要求终止时，此设置才生效。参阅[结构化输出示例（`structured-output.ts`）](https://github.com/earendil-works/pi/blob/v1.9.0/packages/coding-agent/examples/extensions/structured-output.ts)，其中的智能体以一次结构化输出工具调用结束运行。
 
 ```typescript
 // Correct: throw to signal an error
@@ -2374,7 +2391,7 @@ pi -e ./tool-override.ts
 pi --no-builtin-tools -e ./my-extension.ts
 ```
 
-参阅[工具覆盖示例（`tool-override.ts`）](https://github.com/earendil-works/pi/blob/v1.6.0/packages/coding-agent/examples/extensions/tool-override.ts)，其中完整展示了如何覆盖 `read` 并添加日志记录和访问控制。
+参阅[工具覆盖示例（`tool-override.ts`）](https://github.com/earendil-works/pi/blob/v1.9.0/packages/coding-agent/examples/extensions/tool-override.ts)，其中完整展示了如何覆盖 `read` 并添加日志记录和访问控制。
 
 **渲染：** 每个槽位独立继承内置渲染器。覆盖执行逻辑与覆盖渲染互不影响。如果覆盖实现省略了 `renderCall`，就使用内置的 `renderCall`；如果省略了 `renderResult`，就使用内置的 `renderResult`。如果两者都省略，Pi 会自动使用内置渲染器，包括语法高亮、差异显示等。这样，在为内置工具添加日志记录或访问控制时，无需重新实现界面。
 
@@ -2383,14 +2400,14 @@ pi --no-builtin-tools -e ./my-extension.ts
 **覆盖实现必须与内置工具的结果结构完全一致**，包括 `details` 的类型。界面和会话逻辑依靠这些结构进行渲染和状态跟踪。
 
 内置工具的实现：
-- [读取工具（`read.ts`）](https://github.com/earendil-works/pi/blob/v1.6.0/packages/coding-agent/src/core/tools/read.ts)：`ReadToolDetails`
-- [Bash 工具（`bash.ts`）](https://github.com/earendil-works/pi/blob/v1.6.0/packages/coding-agent/src/core/tools/bash.ts)：`BashToolDetails`
-- [PowerShell 工具（`powershell.ts`）](https://github.com/earendil-works/pi/blob/v1.6.0/packages/coding-agent/src/core/tools/powershell.ts)：`PowerShellToolDetails`
-- [编辑工具（`edit.ts`）](https://github.com/earendil-works/pi/blob/v1.6.0/packages/coding-agent/src/core/tools/edit.ts)
-- [写入工具（`write.ts`）](https://github.com/earendil-works/pi/blob/v1.6.0/packages/coding-agent/src/core/tools/write.ts)
-- [内容搜索工具（`grep.ts`）](https://github.com/earendil-works/pi/blob/v1.6.0/packages/coding-agent/src/core/tools/grep.ts)：`GrepToolDetails`
-- [文件查找工具（`find.ts`）](https://github.com/earendil-works/pi/blob/v1.6.0/packages/coding-agent/src/core/tools/find.ts)：`FindToolDetails`
-- [目录列表工具（`ls.ts`）](https://github.com/earendil-works/pi/blob/v1.6.0/packages/coding-agent/src/core/tools/ls.ts)：`LsToolDetails`
+- [读取工具（`read.ts`）](https://github.com/earendil-works/pi/blob/v1.9.0/packages/coding-agent/src/core/tools/read.ts)：`ReadToolDetails`
+- [Bash 工具（`bash.ts`）](https://github.com/earendil-works/pi/blob/v1.9.0/packages/coding-agent/src/core/tools/bash.ts)：`BashToolDetails`
+- [PowerShell 工具（`powershell.ts`）](https://github.com/earendil-works/pi/blob/v1.9.0/packages/coding-agent/src/core/tools/powershell.ts)：`PowerShellToolDetails`
+- [编辑工具（`edit.ts`）](https://github.com/earendil-works/pi/blob/v1.9.0/packages/coding-agent/src/core/tools/edit.ts)
+- [写入工具（`write.ts`）](https://github.com/earendil-works/pi/blob/v1.9.0/packages/coding-agent/src/core/tools/write.ts)
+- [内容搜索工具（`grep.ts`）](https://github.com/earendil-works/pi/blob/v1.9.0/packages/coding-agent/src/core/tools/grep.ts)：`GrepToolDetails`
+- [文件查找工具（`find.ts`）](https://github.com/earendil-works/pi/blob/v1.9.0/packages/coding-agent/src/core/tools/find.ts)：`FindToolDetails`
+- [目录列表工具（`ls.ts`）](https://github.com/earendil-works/pi/blob/v1.9.0/packages/coding-agent/src/core/tools/ls.ts)：`LsToolDetails`
 
 ### 远程执行 \{#remote-execution}
 
@@ -2424,7 +2441,7 @@ pi.registerTool({
 
 **操作接口：** `ReadOperations`、`WriteOperations`、`EditOperations`、`BashOperations`、`PowerShellOperations`、`LsOperations`、`GrepOperations`、`FindOperations`
 
-`GrepOperations` 只负责目录检查：`grep` 始终运行本地的 `rg`。要搜索远程系统，请覆盖 `grep` 的 `execute()`，参阅 [Gondolin 示例](https://github.com/earendil-works/pi/blob/v1.6.0/packages/coding-agent/examples/extensions/gondolin/index.ts)。
+`GrepOperations` 只负责目录检查：`grep` 始终运行本地的 `rg`。要搜索远程系统，请覆盖 `grep` 的 `execute()`，参阅 [Gondolin 示例](https://github.com/earendil-works/pi/blob/v1.9.0/packages/coding-agent/examples/extensions/gondolin/index.ts)。
 
 对于 `user_bash`，扩展可以通过 `createLocalBashOperations()`（或 `createLocalPowerShellOperations()`）复用 Pi 的本地 shell 后端，无需重新实现本地进程启动、shell 解析和进程树终止。
 
@@ -2450,7 +2467,7 @@ const bashTool = createBashTool(cwd, {
 });
 ```
 
-变量含义见 [Shell 工具的会话环境变量](./environment-variables.md#shell-tool-session-environment)。参阅[带 `--ssh` 标志的完整 SSH 示例（`ssh.ts`）](https://github.com/earendil-works/pi/blob/v1.6.0/packages/coding-agent/examples/extensions/ssh.ts)。
+变量含义见 [Shell 工具的会话环境变量](./environment-variables.md#shell-tool-session-environment)。参阅[带 `--ssh` 标志的完整 SSH 示例（`ssh.ts`）](https://github.com/earendil-works/pi/blob/v1.9.0/packages/coding-agent/examples/extensions/ssh.ts)。
 
 ### 输出截断 \{#output-truncation}
 
@@ -2496,13 +2513,13 @@ async execute(toolCallId, params, signal, onUpdate, ctx) {
 }
 ```
 
-**截断规则：**
+**实现要点：**
 - 开头内容更重要时（如搜索结果、文件读取结果），使用 `truncateHead`
 - 末尾内容更重要时（如日志、命令输出），使用 `truncateTail`
 - 输出截断时，始终告知 LLM 已发生截断以及从何处获取完整输出
 - 在工具描述中说明截断限制
 
-参阅[工具输出截断示例（`truncated-tool.ts`）](https://github.com/earendil-works/pi/blob/v1.6.0/packages/coding-agent/examples/extensions/truncated-tool.ts)，其中完整展示了如何封装 `rg`（ripgrep）并截断输出。
+参阅[工具输出截断示例（`truncated-tool.ts`）](https://github.com/earendil-works/pi/blob/v1.9.0/packages/coding-agent/examples/extensions/truncated-tool.ts)，其中完整展示了如何封装 `rg`（ripgrep）并截断输出。
 
 ### 多工具注册 \{#multiple-tools}
 
@@ -2526,7 +2543,7 @@ export default function (pi: ExtensionAPI) {
 
 ### 自定义渲染 \{#custom-rendering}
 
-工具可以提供 `renderCall` 和 `renderResult` 来自定义 TUI 显示。完整的组件 API 见[终端界面](./tui.md)，工具行的组成方式见[工具执行组件（`tool-execution.ts`）](https://github.com/earendil-works/pi/blob/v1.6.0/packages/coding-agent/src/modes/interactive/components/tool-execution.ts)。
+工具可以提供 `renderCall` 和 `renderResult` 来自定义 TUI 显示。完整的组件 API 见[终端界面](./tui.md)，工具行的组成方式见[工具执行组件（`tool-execution.ts`）](https://github.com/earendil-works/pi/blob/v1.9.0/packages/coding-agent/src/modes/interactive/components/tool-execution.ts)。
 
 默认情况下，工具输出由一个 `Box` 包裹，负责背景和 `outputPad` 设置指定的水平内边距。HTML 导出也会使用工具渲染器。如果定义了 `renderCall` 或 `renderResult`，它必须返回 `Component`。如果某个槽位没有定义渲染器，`tool-execution.ts` 会对该槽位使用回退渲染。
 
@@ -2765,11 +2782,11 @@ export default function (pi: ExtensionAPI) {
 
 - `direct`（默认）：工具启用时会向模型声明，也可由其他工具调用。
 - `model-only`：工具启用时会向模型声明，但始终不能由其他工具调用。适合协调其他工具或向用户提问的工具。
-- `codemode`：工具注册后即可由其他工具调用，并由 `codemode` 工具列出。只有显式启用后才会向模型声明。
-- `deferred`：类似 `codemode`，但 codemode 工具不会列出它；`tool_search` 可以查找并启用它。
+- `codemode`：注册后即可调用，并列在 `codemode` 提示词节中。除非显式激活，否则不向模型声明。
+- `deferred`：类似 `codemode`，但 `codemode` 节仅列出其命名空间；`tool_search` 可以查找并激活它。
 - `hidden`：工具已注册，但无法访问。工具无法取消注册，若要撤下工具，请用 `exposure: "hidden"` 重新注册。
 
-`namespace: { name, aliases, description, instructions }` 将相关工具归组，方式与 MCP 服务器相同。Codemode 工具将一个命名空间下的工具归在同一个标题下，并显示其 `description`。`instructions` 保存更详细的用法，不会出现在列表中；codemode 脚本可通过 `describeNamespace(name)` 读取。`aliases` 是脚本可用来查找该命名空间的其他名称，例如 `mcp__docs` 对应的服务器名 `docs`。名称及其脚本标识符形式（如 `my-docs` 和 `my_docs`）都能匹配同一个命名空间。
+`namespace: { name, aliases, description, instructions }` 将相关工具分组，MCP 服务器也使用此方式。Codemode 将命名空间及其 `description` 列在一行。`instructions` 包含更长的使用指南，不会直接列出；codemode 脚本通过 `api(name)`（内容较短时）和 `describeNamespace(name)` 查看它。`aliases` 是脚本查找命名空间时可用的其他名称，例如用服务器名 `docs` 查找 `mcp__docs`；原名称和作为脚本标识符的形式（`my-docs`、`my_docs`）均可匹配。
 
 注册 `direct` 或 `model-only` 工具时，除非设了 `defaultActive: false`，否则 Pi 会启用该工具。其他暴露方式的工具在注册时不会启用。已启用的工具集（`pi.getActiveTools()`、`pi.setActiveTools()`）就是向模型声明的工具集，但不包括由 `prepareLoadout` 隐藏声明的已启用工具。`pi.getAllTools()` 会报告每个工具的 `exposure`、`namespace`、`annotations` 和 `reachesTools`。
 
@@ -2890,7 +2907,17 @@ if (confirmed) {
 }
 ```
 
-完整示例见 [examples/extensions/timed-confirm.ts](https://github.com/earendil-works/pi/blob/v1.6.0/packages/coding-agent/examples/extensions/timed-confirm.ts)。
+完整示例见 [examples/extensions/timed-confirm.ts](https://github.com/earendil-works/pi/blob/v1.9.0/packages/coding-agent/examples/extensions/timed-confirm.ts)。
+
+#### 程序状态类别 \{#program-status-kind}
+
+对话框等待期间，支持[程序状态](terminal-setup.md#program-status)的终端会将 Pi 显示为阻塞状态，并以标题首行作为消息。`confirm()` 报告 `"permission"`，`select()` 和 `input()` 报告 `"question"`。如果对话框请求的是其他操作，可传入 `blockedKind`，例如用选择框批准某项操作：
+
+```typescript
+const choice = await ctx.ui.select("Deploy to production?", ["Deploy", "Deploy and tag", "Cancel"], {
+  blockedKind: "permission", // "permission" | "question" | "auth"
+});
+```
 
 ### 小部件、状态和页脚 \{#widgets-status-and-footer}
 
@@ -3047,7 +3074,7 @@ pi.on("session_start", (_event, ctx) => {
 });
 ```
 
-完整示例见 [github-issue-autocomplete.ts](https://github.com/earendil-works/pi/blob/v1.6.0/packages/coding-agent/examples/extensions/github-issue-autocomplete.ts)。它使用 `gh issue list` 预加载 GitHub 上最近的未关闭议题，并在本地筛选，以便快速补全 `#...`。此示例需要 GitHub CLI（`gh`）和已检出到本地的 GitHub 仓库。
+完整示例见 [github-issue-autocomplete.ts](https://github.com/earendil-works/pi/blob/v1.9.0/packages/coding-agent/examples/extensions/github-issue-autocomplete.ts)。它使用 `gh issue list` 预加载 GitHub 上最近的未关闭议题，并在本地筛选，以便快速补全 `#...`。此示例需要 GitHub CLI（`gh`）和已检出到本地的 GitHub 仓库。
 
 ### 自定义组件 \{#custom-components}
 
@@ -3113,7 +3140,7 @@ const result = await ctx.ui.custom<string | null>(
 
 临时的非浮层自定义界面关闭后，仍然可见且拥有焦点的浮层可以重新接收输入。如果希望浮层保持可见，但让另一个组件继续接收输入，请调用 `handle.unfocus({ target })`。传入 `{ target: null }` 会让浮层放弃焦点，同时不会让其他组件获得焦点。
 
-完整 API 见 [`OverlayOptions` 和 `OverlayHandle`](https://github.com/earendil-works/pi/blob/v1.6.0/packages/tui/src/tui.ts)，示例见 [overlay-qa-tests.ts](https://github.com/earendil-works/pi/blob/v1.6.0/packages/coding-agent/examples/extensions/overlay-qa-tests.ts)。
+完整 API 见 [`OverlayOptions` 和 `OverlayHandle`](https://github.com/earendil-works/pi/blob/v1.9.0/packages/tui/src/tui.ts)，示例见 [overlay-qa-tests.ts](https://github.com/earendil-works/pi/blob/v1.9.0/packages/coding-agent/examples/extensions/overlay-qa-tests.ts)。
 
 ### 自定义编辑器 \{#custom-editor}
 
@@ -3165,7 +3192,7 @@ ctx.ui.setEditorComponent((tui, theme, keybindings) =>
 );
 ```
 
-包含模式指示器的完整示例见 [modal-editor.ts](https://github.com/earendil-works/pi/blob/v1.6.0/packages/coding-agent/examples/extensions/modal-editor.ts)。
+包含模式指示器的完整示例见 [modal-editor.ts](https://github.com/earendil-works/pi/blob/v1.9.0/packages/coding-agent/examples/extensions/modal-editor.ts)。
 
 ### 渲染消息和条目 \{#message-and-entry-rendering}
 
@@ -3276,7 +3303,7 @@ const highlighted = highlightCode(code, lang);
 
 ## 示例参考 \{#examples-reference}
 
-所有示例均位于 [examples/extensions/](https://github.com/earendil-works/pi/tree/v1.6.0/packages/coding-agent/examples/extensions/)。
+所有示例均位于 [examples/extensions/](https://github.com/earendil-works/pi/tree/v1.9.0/packages/coding-agent/examples/extensions/)。
 
 | 示例 | 说明 | 主要 API |
 |---------|-------------|----------|

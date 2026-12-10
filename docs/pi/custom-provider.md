@@ -125,7 +125,7 @@ pi.registerProvider("media-tools", {
 
 扩展完成初次加载后，注册调用会立即生效。调用 `pi.unregisterProvider()` 可以移除动态注册的模型提供方，恢复它所替换的内置行为。
 
-[GitLab Duo 模型提供方](https://github.com/earendil-works/pi/tree/v1.6.0/packages/coding-agent/examples/extensions/custom-provider-gitlab-duo)是经过验证的完整注册示例，它使用内置 API 实现处理流式传输。
+[GitLab Duo 模型提供方](https://github.com/earendil-works/pi/tree/v1.9.0/packages/coding-agent/examples/extensions/custom-provider-gitlab-duo)是经过验证的完整注册示例，它使用内置 API 实现处理流式传输。
 
 ## 提供认证 \{#provide-authentication}
 
@@ -152,6 +152,10 @@ OAuth 回调不依赖特定界面。它们可以打开授权 URL、显示设备�
 
 如果需要 Pi 在空闲期间保持提示词缓存有效，请将 `promptCache.short` 或 `promptCache.long` 设为模型提供方尽力维持该缓存的时长，单位为秒。对应字段未设置时，Pi 不会为该保留级别预热缓存。
 
+如果目录中同一模型出现多次，或包含用户很少需要的条目，可设置 `rank` 和 `label`。`/model` 与 `/scoped-models` 会在模型 ID 旁展示 `label`，模型搜索也会匹配该标签。`rank` 越大（默认 0），模型在相似搜索结果中越靠后，但明显更匹配的结果仍然优先。`--list-models` 在每个提供方内按 rank 排序；模糊 `--model` 模式匹配多个模型时，优先选取 rank 最低者。例如，Pi 的 llama.cpp 提供方将条目标记为 `preset` 和 `hf cache`，并将预设模型文件的缓存副本排在预设之后。
+
+`rank` 是跨所有提供方的统一尺度：搜索和 `--model` 会比较不同提供方模型的 rank。rank 为 1 的模型会排在所有未设置 `rank` 的提供方的相似结果之后；不带提供方前缀的模糊 `--model` 模式只有在没有匹配到更低 rank 的模型时才选取它。仅为对所有用户都属于次选的条目设置 rank，例如重复条目和辅助模型。
+
 兼容性标志用于描述已确认的、与受支持 API 标准行为的差异。不要仅凭端点声称兼容就启用这些标志。
 
 以实际服务器为准，确认请求字段和响应行为。
@@ -177,7 +181,7 @@ OAuth 回调不依赖特定界面。它们可以打开授权 URL、显示设备�
 
 ## 实现自定义流式传输 \{#implement-custom-streaming}
 
-只有现有 API 实现均无法适配该服务时，才实现 `streamSimple`。请先阅读 [`packages/ai/src/api`](https://github.com/earendil-works/pi/tree/v1.6.0/packages/ai/src/api) 下的实现。
+只有现有 API 实现均无法适配该服务时，才实现 `streamSimple`。请先阅读 [`packages/ai/src/api`](https://github.com/earendil-works/pi/tree/v1.9.0/packages/ai/src/api) 下的实现。
 
 流式实现接收规范化的 `TranscriptContext`。系统提示词和工具声明保存在对话记录的系统消息中，应分别用 `getCurrentSystemPrompt(context.messages)` 和 `getCurrentTools(context.messages)` 读取，不要依赖 `context.systemPrompt` 或 `context.tools`。如果模型支持对话中途出现的系统消息，可以原样传入；否则，调用 `collapseSystemMessages(context)` 将后续的系统消息合并到开头的系统消息中。
 
@@ -226,6 +230,6 @@ Pi 可以在识别到上下文溢出错误后压缩上下文并重试。如果�
 - 会话在不同模型提供方之间切换
 - 认证刷新和取消
 
-[`packages/ai/test`](https://github.com/earendil-works/pi/tree/v1.6.0/packages/ai/test) 下的模型提供方测试定义了内置模型提供方的预期行为。请改用适合该集成的测试套件，不要仅靠手动发送提示词来验证。
+[`packages/ai/test`](https://github.com/earendil-works/pi/tree/v1.9.0/packages/ai/test) 下的模型提供方测试定义了内置模型提供方的预期行为。请改用适合该集成的测试套件，不要仅靠手动发送提示词来验证。
 
 开发时直接运行扩展，之后将其移到 Pi 能自动发现的位置，或通过 [Pi 包](./packages.md)分发。在活动会话中修改了自动发现的模型提供方扩展后，运行 `/reload`。

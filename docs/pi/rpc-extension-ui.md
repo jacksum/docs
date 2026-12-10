@@ -199,6 +199,6 @@ description: "扩展可以通过 ctx.ui 请求用户交互。在 RPC 模式下�
 
 ## 示例 \{#example}
 
-参见经过检查的 [RPC 扩展界面客户端](https://github.com/earendil-works/pi/blob/v1.6.0/packages/coding-agent/examples/rpc-extension-ui.ts)及其[演示扩展](https://github.com/earendil-works/pi/blob/v1.6.0/packages/coding-agent/examples/extensions/rpc-demo.ts)。
+参见经过检查的 [RPC 扩展界面客户端](https://github.com/earendil-works/pi/blob/v1.9.0/packages/coding-agent/examples/rpc-extension-ui.ts)及其[演示扩展](https://github.com/earendil-works/pi/blob/v1.9.0/packages/coding-agent/examples/extensions/rpc-demo.ts)。
 
-导出的请求和响应联合类型定义在 [`rpc-types.ts`](https://github.com/earendil-works/pi/blob/v1.6.0/packages/coding-agent/src/modes/rpc/rpc-types.ts) 中。与运行模式无关的扩展指南见[扩展](./extensions.md#ui-and-modes)。
+导出的请求和响应联合类型定义在 [`rpc-types.ts`](https://github.com/earendil-works/pi/blob/v1.9.0/packages/coding-agent/src/modes/rpc/rpc-types.ts) 中。与运行模式无关的扩展指南见[扩展](./extensions.md#ui-and-modes)。

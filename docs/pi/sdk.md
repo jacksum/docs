@@ -23,7 +23,7 @@ try {
 
 此示例使用工作目录、发现的资源、保存的设置和已配置的凭据。运行结束时，`prompt()` 的 Promise 完成。
 
-[完整的最小示例](https://github.com/earendil-works/pi/blob/v1.6.0/packages/coding-agent/examples/sdk/01-minimal.ts)还会流式传输文本事件。所有 [SDK 示例](https://github.com/earendil-works/pi/tree/v1.6.0/packages/coding-agent/examples/sdk/)都随仓库一起接受类型检查。
+[完整的最小示例](https://github.com/earendil-works/pi/blob/v1.9.0/packages/coding-agent/examples/sdk/01-minimal.ts)还会流式传输文本事件。所有 [SDK 示例](https://github.com/earendil-works/pi/tree/v1.9.0/packages/coding-agent/examples/sdk/)都随仓库一起接受类型检查。
 
 <a id="session-management"></a>
 
@@ -53,7 +53,7 @@ const { session } = await createAgentSession({
 });
 ```
 
-[会话示例](https://github.com/earendil-works/pi/blob/v1.6.0/packages/coding-agent/examples/sdk/11-sessions.ts)展示了创建、打开、继续、列出和派生会话的方法。[会话文件格式](./session-format.md)定义持久化 JSONL 的约定，[消息类型](./message-types.md)定义会话记录中的消息值。具体方法及签名以导出的 TypeScript 声明或 [`session-manager.ts`](https://github.com/earendil-works/pi/blob/v1.6.0/packages/coding-agent/src/core/session-manager.ts) 为准。
+[会话示例](https://github.com/earendil-works/pi/blob/v1.9.0/packages/coding-agent/examples/sdk/11-sessions.ts)展示了创建、打开、继续、列出和派生会话的方法。[会话文件格式](./session-format.md)定义持久化 JSONL 的约定，[消息类型](./message-types.md)定义会话记录中的消息值。具体方法及签名以导出的 TypeScript 声明或 [`session-manager.ts`](https://github.com/earendil-works/pi/blob/v1.9.0/packages/coding-agent/src/core/session-manager.ts) 为准。
 
 `cwd` 选择工作区，该工作区用于查找项目资源和上下文文件、归类会话，以及解析内置工具使用的路径。如果目标目录不同于 `process.cwd()`，请显式传入 `cwd`。
 
@@ -61,13 +61,13 @@ const { session } = await createAgentSession({
 
 `AgentSessionRuntime` 新增 `newSession()`、`switchSession()`、`fork()` 和 `importFromJsonl()`。每项操作都会替换当前 `AgentSession`，并为目标工作目录重新创建服务。
 
-替换运行时后，订阅仍属于旧 `AgentSession`，须重新绑定。参阅[会话运行时示例](https://github.com/earendil-works/pi/blob/v1.6.0/packages/coding-agent/examples/sdk/13-session-runtime.ts)。
+替换运行时后，订阅仍属于旧 `AgentSession`，须重新绑定。参阅[会话运行时示例](https://github.com/earendil-works/pi/blob/v1.9.0/packages/coding-agent/examples/sdk/13-session-runtime.ts)。
 
 ## 发送提示词 \{#prompting}
 
 `prompt()` 会先处理扩展命令并展开基于文件的提示词模板，再将普通用户消息交给智能体。智能体接受并开始运行后，`prompt()` 会等到本次运行结束，包括所有自动重试，然后完成。
 
-如果会话已经在流式输出，发送提示词时必须明确它是引导当前运行，还是等运行结束后再处理。没有指定时，`prompt()` 会拒绝该调用，不会自行选择。
+会话正在流式输出时，发送提示词必须明确是引导当前运行，还是在其后处理。未指定时，`prompt()` 会拒绝调用，不会自行猜测。这也适用于会话空闲时发出的提示词：如果它运行 `input` 处理器或认证检查期间，另一个提示词启动了运行（例如同一个 tick 中调用两次 `prompt()`），该提示词同样会被加入该运行的队列，或被拒绝。
 
 引导消息在当前助手轮次及其工具调用结束后进入智能体。后续消息在当前运行完成待处理工作后进入。`steer()` 和 `followUp()` 直接提供这两种行为。如果输入已加入队列（包括经扩展转换后入队），返回 `"queued"`；如果扩展已处理该输入，返回 `"handled"`。
 
@@ -119,28 +119,28 @@ try {
 
 <a id="codemode-mcp"></a>
 
-CLI 将 `codemode`、`tool_search` 和 MCP 作为内置扩展加载，SDK 会话不自动加载它们。请将 `createCodemodeExtension()`、`createToolSearchExtension()` 和 `createMcpExtension()` 加入 `DefaultResourceLoader` 的 `extensionFactories`。注册时，`codemode` 和 `tool_search` 都未启用。可通过 `defaultTools` 设置启用它们（`["+codemode", "+tool_search"]` 保留其他默认工具），或让 MCP 扩展根据服务器的工具暴露方式启用：`codemode` 对应 `codemode`，`deferred` 对应 `tool_search`。MCP 扩展会在 `session_start` 时连接服务器，因此请调用 `session.bindExtensions()`。参阅 [Codemode 和 MCP 示例](https://github.com/earendil-works/pi/blob/v1.6.0/packages/coding-agent/examples/sdk/14-codemode-mcp.ts)。
+CLI 将 `codemode`、`tool_search` 和 MCP 作为内置扩展加载，SDK 会话不自动加载它们。请将 `createCodemodeExtension()`、`createToolSearchExtension()` 和 `createMcpExtension()` 加入 `DefaultResourceLoader` 的 `extensionFactories`。注册时，`codemode` 和 `tool_search` 都未启用。可通过 `defaultTools` 设置启用它们（`["+codemode", "+tool_search"]` 保留其他默认工具），或让 MCP 扩展根据服务器的工具暴露方式启用：`codemode` 对应 `codemode`，`deferred` 对应 `tool_search`。MCP 扩展会在 `session_start` 时连接服务器，因此请调用 `session.bindExtensions()`。参阅 [Codemode 和 MCP 示例](https://github.com/earendil-works/pi/blob/v1.9.0/packages/coding-agent/examples/sdk/14-codemode-mcp.ts)。
 
-另见[模型](https://github.com/earendil-works/pi/blob/v1.6.0/packages/coding-agent/examples/sdk/02-custom-model.ts)、[工具](https://github.com/earendil-works/pi/blob/v1.6.0/packages/coding-agent/examples/sdk/05-tools.ts)、[扩展](https://github.com/earendil-works/pi/blob/v1.6.0/packages/coding-agent/examples/sdk/06-extensions.ts)和[完全控制](https://github.com/earendil-works/pi/blob/v1.6.0/packages/coding-agent/examples/sdk/12-full-control.ts)的专项示例。
+另见[模型](https://github.com/earendil-works/pi/blob/v1.9.0/packages/coding-agent/examples/sdk/02-custom-model.ts)、[工具](https://github.com/earendil-works/pi/blob/v1.9.0/packages/coding-agent/examples/sdk/05-tools.ts)、[扩展](https://github.com/earendil-works/pi/blob/v1.9.0/packages/coding-agent/examples/sdk/06-extensions.ts)和[完全控制](https://github.com/earendil-works/pi/blob/v1.9.0/packages/coding-agent/examples/sdk/12-full-control.ts)的专项示例。
 
 ## 示例 \{#examples}
 
 | 示例 | 用途 |
 |---|---|
-| [最小示例](https://github.com/earendil-works/pi/blob/v1.6.0/packages/coding-agent/examples/sdk/01-minimal.ts) | 创建会话、发送提示词、观察会话并释放资源。 |
-| [自定义模型](https://github.com/earendil-works/pi/blob/v1.6.0/packages/coding-agent/examples/sdk/02-custom-model.ts) | 选择模型和思考级别。 |
-| [系统提示词](https://github.com/earendil-works/pi/blob/v1.6.0/packages/coding-agent/examples/sdk/03-custom-prompt.ts) | 替换系统提示词或在其末尾追加内容。 |
-| [技能](https://github.com/earendil-works/pi/blob/v1.6.0/packages/coding-agent/examples/sdk/04-skills.ts) | 发现、筛选和添加技能。 |
-| [工具](https://github.com/earendil-works/pi/blob/v1.6.0/packages/coding-agent/examples/sdk/05-tools.ts) | 选择内置工具及其工作目录。 |
-| [扩展](https://github.com/earendil-works/pi/blob/v1.6.0/packages/coding-agent/examples/sdk/06-extensions.ts) | 加载基于文件的扩展和内联扩展。 |
-| [上下文文件](https://github.com/earendil-works/pi/blob/v1.6.0/packages/coding-agent/examples/sdk/07-context-files.ts) | 添加或替换项目指令。 |
-| [提示词模板](https://github.com/earendil-works/pi/blob/v1.6.0/packages/coding-agent/examples/sdk/08-prompt-templates.ts) | 添加基于文件的提示词模板。 |
-| [凭据](https://github.com/earendil-works/pi/blob/v1.6.0/packages/coding-agent/examples/sdk/09-api-keys-and-oauth.ts) | 配置凭据与模型存储。 |
-| [设置](https://github.com/earendil-works/pi/blob/v1.6.0/packages/coding-agent/examples/sdk/10-settings.ts) | 提供以文件为后端的设置或内存设置。 |
-| [会话](https://github.com/earendil-works/pi/blob/v1.6.0/packages/coding-agent/examples/sdk/11-sessions.ts) | 控制会话的持久化和恢复。 |
-| [完全控制](https://github.com/earendil-works/pi/blob/v1.6.0/packages/coding-agent/examples/sdk/12-full-control.ts) | 替换默认的发现和状态服务。 |
-| [会话运行时](https://github.com/earendil-works/pi/blob/v1.6.0/packages/coding-agent/examples/sdk/13-session-runtime.ts) | 安全替换当前会话。 |
-| [Codemode 和 MCP](https://github.com/earendil-works/pi/blob/v1.6.0/packages/coding-agent/examples/sdk/14-codemode-mcp.ts) | 添加 `codemode`、`tool_search` 和 MCP 扩展。 |
+| [最小示例](https://github.com/earendil-works/pi/blob/v1.9.0/packages/coding-agent/examples/sdk/01-minimal.ts) | 创建会话、发送提示词、观察会话并释放资源。 |
+| [自定义模型](https://github.com/earendil-works/pi/blob/v1.9.0/packages/coding-agent/examples/sdk/02-custom-model.ts) | 选择模型和思考级别。 |
+| [系统提示词](https://github.com/earendil-works/pi/blob/v1.9.0/packages/coding-agent/examples/sdk/03-custom-prompt.ts) | 替换系统提示词或在其末尾追加内容。 |
+| [技能](https://github.com/earendil-works/pi/blob/v1.9.0/packages/coding-agent/examples/sdk/04-skills.ts) | 发现、筛选和添加技能。 |
+| [工具](https://github.com/earendil-works/pi/blob/v1.9.0/packages/coding-agent/examples/sdk/05-tools.ts) | 选择内置工具及其工作目录。 |
+| [扩展](https://github.com/earendil-works/pi/blob/v1.9.0/packages/coding-agent/examples/sdk/06-extensions.ts) | 加载基于文件的扩展和内联扩展。 |
+| [上下文文件](https://github.com/earendil-works/pi/blob/v1.9.0/packages/coding-agent/examples/sdk/07-context-files.ts) | 添加或替换项目指令。 |
+| [提示词模板](https://github.com/earendil-works/pi/blob/v1.9.0/packages/coding-agent/examples/sdk/08-prompt-templates.ts) | 添加基于文件的提示词模板。 |
+| [凭据](https://github.com/earendil-works/pi/blob/v1.9.0/packages/coding-agent/examples/sdk/09-api-keys-and-oauth.ts) | 配置凭据与模型存储。 |
+| [设置](https://github.com/earendil-works/pi/blob/v1.9.0/packages/coding-agent/examples/sdk/10-settings.ts) | 提供以文件为后端的设置或内存设置。 |
+| [会话](https://github.com/earendil-works/pi/blob/v1.9.0/packages/coding-agent/examples/sdk/11-sessions.ts) | 控制会话的持久化和恢复。 |
+| [完全控制](https://github.com/earendil-works/pi/blob/v1.9.0/packages/coding-agent/examples/sdk/12-full-control.ts) | 替换默认的发现和状态服务。 |
+| [会话运行时](https://github.com/earendil-works/pi/blob/v1.9.0/packages/coding-agent/examples/sdk/13-session-runtime.ts) | 安全替换当前会话。 |
+| [Codemode 和 MCP](https://github.com/earendil-works/pi/blob/v1.9.0/packages/coding-agent/examples/sdk/14-codemode-mcp.ts) | 添加 `codemode`、`tool_search` 和 MCP 扩展。 |
 
 <a id="exports"></a>
 

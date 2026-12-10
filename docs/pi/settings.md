@@ -21,7 +21,10 @@ description: "本参考列出用户可配置的设置，以及各项设置的类
 | `thinkingBudgets` | object | 内置预算 | `minimal`、`low`、`medium` 和 `high` 思考级别的 token 预算。 |
 | `enabledModels` | `string[]` | 所有可用模型 | 启动时选择模型和循环切换模型所用的匹配模式。格式与 `--models` 相同。 |
 | `hideThinkingBlock` | boolean | `false` | 在会话记录中隐藏思考内容块。 |
-| `showCacheMissNotices` | boolean | `false` | 在发生影响较大的缓存未命中、缓存预热成功、使用上下文压缩或模型提供方服务恢复时显示提示。 |
+| `notices.cacheMisses` | boolean | `false` | 响应对提示词缓存中较大部分重新计费时显示通知，例如模型切换或空闲间隔之后。 |
+| `notices.cacheWarming` | boolean | `false` | 显示缓存保温请求的费用。 |
+| `notices.compactionCosts` | boolean | `false` | 显示上下文压缩和分支摘要的费用。 |
+| `notices.reasoningDrops` | boolean | `false` | 提供方从请求中丢弃推理条目时显示通知，例如前缀不匹配后丢弃 OpenAI 推理条目，或恢复时丢弃 Anthropic 思考块。 |
 | `cacheWarming` | `"off" \| "streaming" \| "idle"` | `"idle"` | 在运行期间让符合条件的模型提供方提示词缓存保持有效。选用 `"idle"` 时，两次运行之间最多维持 30 分钟；`"streaming"` 只在运行期间预热缓存。仅可全局设置。 |
 
 只有当模型声明了缓存有效期，且 Pi 估计预热可节省至少 0.05 美元的缓存未命中费用时，才会预热缓存。刷新缓存的用量计入会话总用量，但不会进入模型上下文。`/session` 显示下一次预热决策；扩展可通过 `cache_warming_decision` 覆盖该决策。参阅[提示词缓存有效期](./models.md#prompt-cache-lifetimes)。
@@ -44,8 +47,8 @@ description: "本参考列出用户可配置的设置，以及各项设置的类
 | 设置项 | 类型 | 默认值 | 说明 |
 |---|---|---|---|
 | `defaultTools` | `string[]` | `read`、`bash`、`edit`、`write` | 启动时启用的工具。直接列出工具名会替换默认工具；`+name` 添加工具，`-name` 移除工具。空数组会禁用所有内置工具，扩展工具和 SDK 工具不受影响。 |
-| `codemode.mode` | `"on"` \| `"only"` | `"on"` | `codemode` 工具启用时呈现工具的方式。`on`：已声明工具的说明末尾会附上如何从脚本调用它的提示，`codemode` 只列出未声明的工具。`only`：`codemode` 列出脚本可调用的所有工具；已启用的内置工具和扩展工具对模型隐藏，模型通过 `codemode` 调用它们。 |
-| `codemode.inlineBudget` | number | `3000` | `codemode` 工具的说明中可用于工具声明的估算 token 数（字符数除以 4）。超出预算的工具不列出，可通过 `searchTools()` 查找。设为 `0` 时只列出命名空间。 |
+| `codemode.mode` | `"on"` \| `"only"` | `"on"` | `codemode` 启用时的工具呈现方式。`on`：已声明工具的描述附加脚本调用说明，`codemode` 提示词节仅列出未声明的工具。`only`：该节还列出已激活的内置工具、扩展工具及其声明，并对模型隐藏它们，使模型通过 `codemode` 调用。 |
+| `codemode.inlineBudget` | number | `0` | `codemode` 提示词节用于工具声明的估算 token 预算（字符数 / 4）。超出预算的工具仅列名称，或仅列其命名空间；脚本通过 `api()` 查找其 API。 |
 
 可用的内置工具有 `read`、`bash`、`powershell`、`edit`、`write`、`grep`、`find` 和 `ls`。`defaultTools` 也可指定内置扩展注册为未启用的 `codemode` 和 `tool_search`，以及其他注册为未启用的扩展工具。
 
@@ -167,11 +170,10 @@ description: "本参考列出用户可配置的设置，以及各项设置的类
 
 内置扩展在 `extensions` 中的名称为 `builtin:mcp`、`builtin:llama.cpp`、`builtin:codemode` 和 `builtin:tool-search`。这些扩展默认加载；例如，`-builtin:mcp` 可禁用其中对应的扩展。项目设置中的 `+builtin:<name>` 或 `-builtin:<name>` 项会覆盖用户设置。`pi config` 在 Built-in 分类中列出这些扩展。`--no-extensions` 也会禁用它们，`-e builtin:<name>` 则可显式加载其中一个。
 
-## 更新、遥测和警告 \{#updates-telemetry-and-warnings}
+## 更新与警告 \{#updates-and-warnings}
 
 | 设置项 | 类型 | 默认值 | 说明 |
 |---|---|---|---|
 | `collapseChangelog` | boolean | `false` | 更新后显示简要的更新日志。扩展包的更新日志也会缩减为每个包一行。 |
-| `enableInstallTelemetry` | boolean | `true` | 启用匿名安装和更新报告，以及部分模型提供方的归因请求头。不影响更新检查。 |
 | `enableAnalytics` | boolean | `false` | 选择共享分析数据。目前仅用于实验性的首次运行设置。 |
 | `warnings.anthropicExtraUsage` | boolean | `true` | 当通过 Anthropic 订阅进行身份验证可能产生付费的额外用量时发出警告。 |

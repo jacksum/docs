@@ -10,7 +10,7 @@ description: "如果使用 Pi 内置的模型提供方，先运行 /login，再�
 
 | 已有资源 | 推荐配置 |
 |---|---|
-| Pi 支持的订阅 | 通过 `/login` 登录 |
+| 支持的[订阅](subscriptions.md) | 通过 `/login` 登录 |
 | 模型提供方的 API 密钥 | 通过 `/login` 保存密钥，或设置对应的环境变量 |
 | 本地 GGUF 模型 | 将 Pi 连接到 llama.cpp 路由器 |
 | 兼容 OpenAI、Anthropic 或 Google 的端点 | 将端点添加到 `models.json` |
@@ -115,6 +115,20 @@ Pi 直接集成了 llama.cpp 路由器。路由器会查找 GGUF 文件并按需
 
 如果模型提供方公布了时长范围，请选择较保守的一端。如果模型未声明当前保留级别的缓存时长，Pi 不会为它预热缓存。`modelOverrides` 条目可为内置模型或由扩展提供的模型设置 `inputLimits` 或 `promptCache`，也适用于通过已验证的代理访问的模型。参阅 [`cacheWarming`](./settings.md#model-and-thinking)。
 
+### 映射思考等级 \{#map-thinking-levels}
+
+使用 `thinkingLevelMap` 选择 `/thinking` 提供哪些思考等级，以及 Pi 为各等级发送给提供方的值：
+
+```json
+{
+  "id": "reasoning-model",
+  "reasoning": true,
+  "thinkingLevelMap": { "minimal": null, "xhigh": "xhigh", "max": "max" }
+}
+```
+
+字符串会作为 effort 值发送给提供方，`null` 会隐藏该等级。未列出的 `off` 到 `high` 等级使用提供方默认值。`xhigh` 和 `max` 需要显式启用：只有映射中为其指定提供方接受的字符串值时，Pi 才提供它们。应在 `models.json` 的自定义模型或内置模型的 `modelOverrides` 条目中设置映射，不在 `settings.json` 中设置。
+
 ### 按思考级别配置采样参数 \{#configure-sampling-by-thinking-level}
 
 兼容 OpenAI 的 API 支持自由指定 `samplingParams` 作为模型的默认采样参数，并通过 `samplingParamsByThinkingLevel` 按思考级别覆盖这些参数。后者使用 Pi 的思考级别键（`off`、`minimal`、`low`、`medium`、`high`、`xhigh` 和 `max`），不使用 `thinkingLevelMap` 中的模型提供方值：
@@ -143,9 +157,11 @@ Pi 首先将不受支持的思考级别限制在模型支持的范围内，然�
 
 兼容性设置应反映已经验证过的端点请求或响应行为差异。不要仅凭端点宣称兼容 OpenAI 或 Anthropic 就启用这些设置。
 
-## 使用分类模型 \{#use-classifier-models}
+<a id="use-classifier-models"></a>
 
-分类模型不参与对话。它们根据 JSON 状态回答指定类型的问题：从多个选项中选一个、回答是或否，或给出分数。每种答案都附带概率。Pi 支持通过多家模型提供方使用 TypeSafe 的 Jev，也支持通过 Workers AI 和 OpenRouter 使用 Cloudflare 的 Clef、Clef Flash 和 Clef Omni，通过 [Decisions API](https://developers.openai.com/api/docs/guides/decisions) 使用 OpenAI 的 GPT-6 Luna，以及通过 GitHub Copilot 使用 Microsoft-Decision-1：
+## 使用决策模型 \{#use-decision-models}
+
+决策模型（在 Pi API 中列为 `classifier` 模型类型）不进行聊天。它们回答关于 JSON 状态的类型化问题：从多个选项中选择、回答是或否、给出评分，并为答案提供概率。Pi 提供以下服务商的 TypeSafe Jev 模型、Workers AI 和 OpenRouter 的 Cloudflare Clef、Clef Flash、Clef Omni，通过 [Decisions API](https://developers.openai.com/api/docs/guides/decisions) 提供的 OpenAI GPT-6 Luna、GitHub Copilot 的 GPT-6 Luna Decisions 和 Microsoft-Decision-1、OpenCode Zen 和 Go 的 Gemini Decision 1 及 GPT-6 Luna Decision，以及 Baseten 的 bison-1、groundhog-1、elephant-1、mammoth-1 和 joey-1：
 
 | 模型提供方 | 模型 ID | 认证方式 |
 |---|---|---|
@@ -153,15 +169,19 @@ Pi 首先将不受支持的思考级别限制在模型支持的范围内，然�
 | `openrouter` | `typesafe/jev-1.13`, `typesafe/jev-1.14`, `~typesafe/jev-latest`, `cloudflare/clef`, `cloudflare/clef-flash`, `cloudflare/clef-omni` | `OPENROUTER_API_KEY` 或 `/login` |
 | `cloudflare-workers-ai` | `typesafe/jev`, `typesafe/jev-1.14.0`, `@cf/cloudflare/clef`, `@cf/cloudflare/clef-flash`, `@cf/cloudflare/clef-omni` | `CLOUDFLARE_API_KEY` 和 `CLOUDFLARE_ACCOUNT_ID` |
 | `vercel-ai-gateway` | `typesafe-ai/jev` | `AI_GATEWAY_API_KEY` |
-| `opencode` | `jev-1.13`, `jev-1.13-free` | `OPENCODE_API_KEY` |
+| `opencode` | `jev-1.13`, `jev-1.13-free`, `jev-1.14`, `gemini-decision-1`, `gpt-6-luna-decision` | `OPENCODE_API_KEY` |
+| `opencode-go` | `jev-1.14`, `gemini-decision-1`, `gpt-6-luna-decision` | `OPENCODE_API_KEY` |
 | `openai` | `gpt-6-luna` | `OPENAI_API_KEY` |
-| `github-copilot` | `microsoft-decision-1` | `COPILOT_GITHUB_TOKEN` 或 `/login` |
+| `baseten` | `decision-models/baseten-bison-latest`, `decision-models/baseten-groundhog-latest`, `decision-models/baseten-elephant-9b-latest`, `decision-models/baseten-mammoth-27b-latest`, `decision-models/baseten-joey-2b-latest` | `BASETEN_API_KEY` |
+| `github-copilot` | `gpt-6-luna-decisions`, `microsoft-decision-1` | `COPILOT_GITHUB_TOKEN` 或 `/login` |
 
-[llama.cpp 路由器](./llama-cpp.md#classification)上的对话模型也会列为分类模型。
+[llama.cpp 路由器](llama-cpp.md#classification)上的聊天模型也列在 `classifier` 模型类型下。
 
 OpenAI 的 Decisions API 需要 API 密钥，不支持 ChatGPT 登录凭据。因此，通过 `/login` 登录 `openai` 后，即使设置了 `OPENAI_API_KEY`，`gpt-6-luna` 也不会出现在可用模型列表中。退出 `openai` 登录才能使用该密钥。API 会拒绝超过 922K token 的输入，但处理时间超过约五秒的请求会因网关超时而失败，目前这通常对应输入超过约 600K token 的请求。
 
-分类模型不会出现在 `/model` 中。模型通过 [`codemode`](./cli.md#enable-codemode) 工具访问这些分类模型。除非 MCP 服务器启用了该工具，否则它默认关闭。可在[设置](./settings.md#tools)中使用 `"defaultTools": ["+codemode"]` 启用它。随后，脚本可以通过 `models.getAvailableOfType("classifier")` 列出分类模型，并调用 `models.classify(model, { state, questions })`：
+GitHub Copilot 账户可用的决策模型取决于订阅方案：Microsoft-Decision-1 仅限 Business 和 Enterprise，组织也可以禁用模型。使用 `/login` 时，Pi 仅列出账户 Copilot 模型目录中的决策模型；使用 `COPILOT_GITHUB_TOKEN` 时则列出两者。
+
+决策模型不出现在 `/model` 中。模型通过 [`codemode`](cli.md#enable-codemode) 工具调用它们；除非 MCP 服务器启用该工具，否则默认关闭。在[设置](settings.md#tools)中添加 `"defaultTools": ["+codemode"]` 可启用它。脚本随后通过 `models.getAvailableOfType("classifier")` 列出决策模型，并用 `models.classify(model, { state, questions })` 调用：
 
 ```js
 const jev = await models.getModelOfType("classifier", "typesafe", "jev-latest");
@@ -180,25 +200,27 @@ return result.answers;
 
 [Codemode](./codemode.md#classify) 说明了问题和答案的类型。
 
-如果分类模型的 `input` 包含 `"image"`，它也会判断通过 `images` 传入的图片；其他分类模型收到图片时会报错。支持图片输入的模型包括 GPT-6 Luna、`typesafe` 和 `cloudflare-workers-ai` 提供的 Jev、`cloudflare-workers-ai` 提供的 Clef，以及 OpenRouter 目录中标明支持图片输入的模型。Jev 接受 PNG 和 JPEG 图片，图片输入在 TypeSafe 自有 API 上属于实验功能。Clef 接受 PNG、JPEG 和 WebP 图片，每次请求最多四张。`vercel-ai-gateway` 和 `opencode` 提供的 Jev 仅接受文本。
+`input` 包含 `"image"` 的决策模型也可判断通过 `images` 传入的图片；其他决策模型会对此返回错误。GPT-6 Luna、来自 `typesafe` 和 `cloudflare-workers-ai` 的 Jev、来自 `cloudflare-workers-ai` 的 Clef、Baseten 模型，以及目录中声明支持图片输入的 OpenRouter 模型均支持图片输入。Jev 接受 PNG 和 JPEG，TypeSafe 自有 API 的图片输入仍为实验性功能。Clef 接受 PNG、JPEG 和 WebP，每次请求最多四张。来自 `vercel-ai-gateway` 和 `opencode` 的 Jev 仅接受文本。
 
-各 System One 服务接收图片的请求格式各不相同，由模型的 `compat.imageInput` 指定。内置模型已设置此属性，因此覆盖模型提供方的 `baseUrl` 不会改变它。如果自定义模型提供方代理其他服务的分类模型，应在 `models.json` 的模型提供方级 `compat` 中设置此属性（见 [System One 兼容性](./models-configuration.md#typesafe-system-one)）。具体来说，OpenRouter 收到 TypeSafe 格式的请求时不会报错，但会丢弃图片。
+各 System One 服务的图片请求格式不同，由模型的 `compat.imageInput` 指定。内置模型已设置此项，因此覆盖提供方的 `baseUrl` 时会保留它。代理其他服务决策模型的自定义提供方，应在 `models.json` 的提供方级 `compat` 中设置它（见 [System One 兼容性](models-configuration.md#typesafe-system-one)）。尤其是 OpenRouter，虽然会接受 TypeSafe 格式的请求且不报错，但会丢弃其中的图片。
 
-如果服务报告 token 数量（所有 System One 服务都会报告），`result.usage` 会包含 token 数量和对应费用。Pi 会将脚本调用分类模型的用量计入 `codemode` 工具结果，因此也会计入界面底部和 `/session` 中显示的会话费用。费用按模型目录中的价格计算；未标价的模型（如 TypeSafe 直接提供的 `jev-latest`）会报告 token 数量，费用记为零。
+服务报告 token 数量时（所有 System One 服务都会报告），`result.usage` 包含数量与费用。Pi 将脚本中 `classify()` 调用的用量加入 `codemode` 工具结果，因此会计入底部和 `/session` 的会话费用。费用使用模型目录中的价格；没有价格的模型（例如 TypeSafe 直连的 `jev-latest`）仅报告 token 数，不计费用。
 
-扩展可以直接调用 `ctx.modelRegistry.classify()` 使用分类模型，无需 codemode。[虚拟模型](./virtual-models.md#route-requests)可借助分类模型为请求选择路由，参见 `jev-router.ts` 示例。
+扩展可通过 `ctx.modelRegistry.classify()` 调用决策模型，无需 codemode。[虚拟模型](virtual-models.md#route-requests)可使用它们路由请求，见 `jev-router.ts` 示例。
 
 ## 使用图像模型 \{#use-image-models}
 
-图像模型根据提示词和可选的输入图片生成图片。Pi 将 OpenRouter 的图像模型（如 `google/gemini-2.5-flash-image` 和 `black-forest-labs/flux.2-pro`）列在 `openrouter` 模型提供方下。它们与其对话模型共用 `OPENROUTER_API_KEY` 或 `/login` 凭据。
+图片模型根据提示词和可选的输入图片生成图片。Pi 列出 OpenRouter 的图片模型（例如 `google/gemini-2.5-flash-image`、`black-forest-labs/flux.2-pro`）以及 Radius 的图片模型（需组织启用）；各自使用与聊天模型相同的 API 密钥或 `/login` 凭据。
 
-和分类模型一样，图像模型不会出现在 `/model` 中；模型通过 [`codemode`](./cli.md#enable-codemode) 工具访问它们。脚本通过 `models.getAvailableOfType("image")` 列出图像模型，并调用 `models.generateImages(model, { input })`。结果的 `output` 包含 base64 图片块，`image()` 会将这些块附加到 `codemode` 的结果中，供模型查看：
+与决策模型一样，图片模型不出现在 `/model` 中，模型通过 [`codemode`](cli.md#enable-codemode) 工具调用它们。脚本使用 `models.getAvailableOfType("image")` 列出模型，再调用 `models.generateImages(model, { input }, options?)`。结果的 `output` 包含 base64 图片块，`image()` 将其附加到 `codemode` 结果，让模型看到图片：
 
 ```js
 const painter = await models.getModelOfType("image", "openrouter", "google/gemini-2.5-flash-image");
-const result = await models.generateImages(painter, {
-  input: [{ type: "text", text: "A red fox in the snow, watercolor" }],
-});
+const result = await models.generateImages(
+  painter,
+  { input: [{ type: "text", text: "A red fox in the snow, watercolor" }] },
+  { aspectRatio: "16:9", size: "2K" },
+);
 if (result.stopReason !== "stop") return result.errorMessage;
 for (const block of result.output) if (block.type === "image") image(block);
 ```

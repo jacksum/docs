@@ -4,6 +4,9 @@ import { readFile, readdir } from 'node:fs/promises';
 import { pageMetadata } from './page-metadata.mjs';
 import { projects, projectForPath, projectNavigation } from '../shared/projects.mjs';
 import { documentationSidebar } from './sidebar.mjs';
+import { verifyPi } from './verify-pi.mjs';
+
+const manifest = JSON.parse(await readFile(new URL('../pi-source-manifest.json', import.meta.url), 'utf8'));
 
 const root = new URL('../docs/pi/', import.meta.url);
 
@@ -13,7 +16,7 @@ test('Pi snapshot keeps every page in its own flat sidebar', async () => {
   const entries = meta.filter((item) => typeof item === 'string' || item.type === 'file')
     .map((item) => `${typeof item === 'string' ? item : item.name}.md`).sort();
   assert.deepEqual(files, entries);
-  assert.equal(files.length, 43, 'Keep the complete v1.6.0 snapshot');
+  assert.equal(files.length, manifest.pages.length + 1, 'Keep the complete release snapshot and translation notice');
   for (const name of files) {
     const markdown = await readFile(new URL(name, root), 'utf8');
     const { description } = pageMetadata(markdown);
@@ -24,17 +27,22 @@ test('Pi snapshot keeps every page in its own flat sidebar', async () => {
 test('Pi sidebar routes stay within the Pi documentation', async () => {
   const sidebar = documentationSidebar('pi');
   const pages = sidebar.filter(({ link }) => link);
-  assert.equal(pages.length, 43);
+  assert.equal(pages.length, manifest.pages.length + 1);
   assert.ok(pages.every(({ link }) => link.startsWith('/pi/')));
   assert.ok(pages.some(({ text, link }) => text === '快速上手' && link === '/pi/quickstart.html'));
 });
 
 test('Pi retains the pinned upstream provenance and its separate copyright', async () => {
   const notice = await readFile(new URL('translation.md', root), 'utf8');
-  assert.match(notice, /faac585884ae2c013a6b1400f3e9e77f10b34bac/);
-  assert.match(notice, /v1\.6\.0/);
+  assert.ok(notice.includes(manifest.commit));
+  assert.ok(notice.includes(manifest.version));
   assert.match(notice, /MIT License/);
+  assert.match(notice, /Copyright \(c\) 2026 Earendil Inc\./);
   assert.match(notice, /Copyright \(c\) 2025 Mario Zechner/);
+});
+
+test('Pi translations match the pinned release source and documented examples', async () => {
+  await verifyPi();
 });
 
 test('document switcher keeps both entry points and page-specific navigation', () => {

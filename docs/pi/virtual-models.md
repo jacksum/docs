@@ -115,4 +115,4 @@ pi.registerVirtualModel<{ phase: "plan" | "build" }>({
 
 路由器可以通过 `ctx.modelRegistry` 调用其他模型。例如，可以用 `ctx.modelRegistry.findOfType("classifier", provider, id)` 查找分类模型，再通过 `ctx.modelRegistry.classify()` 调用该模型。这会增加该轮首个 token 出现前的延迟。
 
-完整的路由器示例见 [`jev-router.ts`](https://github.com/earendil-works/pi/blob/v1.6.0/packages/coding-agent/examples/extensions/jev-router.ts)。它先让 Jev 分类器选定一个能力较强的 OpenAI Codex 模型，由该模型制定计划并完成首次编辑，再切换一次，改用费用较低的模型。这次切换会导致一次提示词缓存未命中。路由器将当前阶段保存在状态中。
+完整的路由器示例见 [`jev-router.ts`](https://github.com/earendil-works/pi/blob/v1.9.0/packages/coding-agent/examples/extensions/jev-router.ts)。它先让 Jev 分类器选定一个能力较强的 OpenAI Codex 模型，由该模型制定计划并完成首次编辑，再切换一次，改用费用较低的模型。这次切换会导致一次提示词缓存未命中。路由器将当前阶段保存在状态中。

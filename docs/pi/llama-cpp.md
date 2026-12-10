@@ -8,7 +8,10 @@ Pi 支持 [llama.cpp](https://llama.app) 的路由服务器。路由服务器可
 
 ## 安装 llama.cpp \{#install-llamacpp}
 
-使用[官方安装程序](https://llama.app/docs/installation)安装 llama.cpp：
+可以在电脑上安装 llama.cpp：
+
+- **Mac 和 Windows**：安装 [Llama 应用](https://llama.app)，这是驻留系统托盘的简洁桌面应用
+- **Linux（或仅需命令行时）**：使用一行安装命令：
 
 ```bash
 curl -LsSf https://llama.app/install.sh | sh
@@ -20,40 +23,46 @@ curl -LsSf https://llama.app/install.sh | sh
 llama --version
 ```
 
-使用包管理器、从源码构建等其他安装方式见 [llama.app](https://llama.app)。
+其他安装方法（包括包管理器和源码构建）见[官方安装页](https://llama.app/docs/installation)。
 
 ## 启动路由服务器 \{#start-the-router}
 
-运行 `llama serve` 时不要传入 `--model`、`-m` 或 `-hf`。指定模型会启动单模型模式，而不是路由模式。路由配置见 [llama.cpp 服务器指南](https://llama.app/docs/serve#serving-multiple-models-router-mode)。
+如果安装了桌面应用，`llama serve` 已经在运行。可访问 [localhost:9931](http://localhost:9931/v1/models) 查看模型列表进行确认。
+
+否则，启动 `llama serve` 时不要传入 `--model`、`-m` 或 `-hf`。传入模型会启动单模型模式，而非路由模式。路由配置见 [llama.cpp 服务器指南](https://llama.app/docs/serve#serving-multiple-models-router-mode)。
+
+可以选择两种加载方式：
+- 自动加载：默认按需加载模型。
+- 手动加载：添加 `--no-models-autoload`，然后在选择模型前使用 `/llama` 加载它。
+
+使用自动加载时，只需启动：
 
 ```bash
-llama serve \
-  --no-models-autoload \
-  -ngl all \
-  -c 32768
+llama serve
 ```
 
-主要选项：
+大多数情况下，默认值已经合适，无需额外选项。高级用法中可能用到以下选项：
 
-- `--no-models-autoload` 禁用自动加载，需通过 `/llama` 手动加载模型。
 - `-ngl all` 将所有层交给 GPU 处理。省略该选项时，会自动决定哪些层交给 GPU 处理。
 - `-c 32768` 以 token 为单位设置上下文大小。用 `-c 0` 可使用模型的完整上下文窗口，但可能需要多得多的内存。服务器的并行请求槽共享上下文容量。
+- `--models-dir ~/models` 从自定义本地目录发现 GGUF 文件。
+- `--models-max 0` 控制可同时加载到内存中的模型数量。
 
-单文件模型可以直接放在模型目录中。请将每个多模态模型和多分片模型分别放入独立的子目录：
+默认情况下，模型存放在标准的 Hugging Face 本地缓存目录。多模态和多分片模型无需额外配置即可使用：
 
 ```text
-~/models/
-├── llama-3.2-1b-Q4_K_M.gguf
-├── gemma-3-4b-it-Q4_K_M/
-│   ├── gemma-3-4b-it-Q4_K_M.gguf
-│   └── mmproj-F16.gguf
-└── large-model-Q4_K_M/
-    ├── large-model-Q4_K_M-00001-of-00003.gguf
-    ├── large-model-Q4_K_M-00002-of-00003.gguf
-    └── large-model-Q4_K_M-00003-of-00003.gguf
+~/.cache/huggingface/hub/
+├── models--google--gemma-4-E2B-it-qat-q4_0-gguf/
+│   └── snapshots/<rev>/
+│       ├── gemma-4-E2B_q4_0-it.gguf
+│       └── gemma-4-E2B-it-mmproj.gguf
+└── models--ggml-org--Inkling-2-Mini-GGUF/
+    └── snapshots/<rev>/Inkling-2-Mini-IQ4_NL.gguf
 ```
 
-手动添加文件后，重启路由服务器。路由服务器也支持已缓存的模型，以及通过 `--models-preset` 指定的预设文件。详见[服务器指南](https://llama.app/docs/serve#serving-multiple-models-router-mode)。
+路由器也支持通过 `--models-preset` 使用预设文件，见[服务器指南](https://llama.app/docs/serve#serving-multiple-models-router-mode)。
+
+如果希望手动加载，在 `llama serve` 命令中添加 `--no-models-autoload`，然后使用 Pi 的 `/llama` 命令加载或卸载模型。
 
 ## 配置 Pi \{#configure-pi}
 
@@ -65,7 +74,7 @@ llama serve \
 
 输入路由服务器的 URL。还可以输入 API 密钥。默认 URL 为 `http://127.0.0.1:9931`。
 
-如果启动路由服务器时使用了 `--no-models-autoload`，`/login llama.cpp` 只会保存连接信息。运行 `/llama` 加载模型，再用 `/model` 为当前会话选择已加载的模型。
+使用 `/model` 选择当前会话的模型。如果关闭了自动加载，请先用 `/llama` 加载。
 
 也可以用环境变量设置相同的值，无需运行 `/login`：
 
@@ -94,16 +103,20 @@ pi
 
 如果还加载了其他模型，Pi 会询问你要先卸载它们，还是让它们保持加载。Pi 不会擅自卸载模型，也不会删除模型文件。路由服务器可能由多个客户端共享，因此 `/llama` 始终显示路由服务器的当前状态。
 
-已加载和休眠中的模型都会出现在 `/model` 中。选中休眠模型后，它会自动唤醒。路由服务器启用自动加载时，尚未加载的预设模型也会显示，并在选中后加载。使用 `--no-models-autoload` 时，请先通过 `/llama` 加载模型，再选择该模型。
+已加载和休眠的模型会出现在 `/model` 中。休眠模型在选中后自动唤醒。启用路由器自动加载时，尚未加载的模型也会显示，并按需加载。
+
+`/model` 和 `/llama` 会标记模型来源：`preset`、`models-dir`，或表示 Hugging Face 缓存下载的 `hf cache`。预设通过 `hf-repo` 或 `hf-repo-draft` 加载文件时，路由器会再次列出这些下载项。Pi 将它们标记为 `same repo as <preset>` 和 `draft for <preset>`，并排在最后，因为直接选择它们会跳过预设设置，且草稿模型只用于加速主模型。两个列表都先显示已加载模型，再依次显示预设和 `--models-dir` 模型、其他下载、预设的重复条目及草稿模型，每组按 ID 排序。搜索结果匹配程度相近时保留此顺序。
+
+要隐藏这些重复条目，在预设文件中设置 `dedup-cache-models = true`；若要应用到所有预设，则放在 `[*]` 节中。路由器随后会省略文件已由预设加载的缓存条目。
 
 如果路由服务器断开连接，`/llama` 会显示 **Retry** 和 **Close**。选择 Retry 会重新连接并刷新模型状态，不会重新执行中断的操作。
 
 ## 分类 \{#classification}
 
-与 TypeSafe 的 Jev 模型类似，分类器模型可针对 JSON 状态回答 `choice`、`bool` 和 `score` 这三类问题。模型可以通过 [`codemode`](./cli.md#enable-codemode) 脚本调用分类器，扩展则可以通过 `ctx.modelRegistry.classify()` 调用。参阅[分类器模型](./models.md#use-classifier-models)。Pi 以两种方式将 llama.cpp 模型列为分类器：
+决策模型回答关于 JSON 状态的类型化问题，包括 `choice`、`bool` 和 `score`，例如 TypeSafe 的 Jev 模型。模型从 [`codemode`](cli.md#enable-codemode) 脚本调用它们，扩展则通过 `ctx.modelRegistry.classify()` 调用；见[使用决策模型](models.md#use-decision-models)。Pi 通过两种方式将 llama.cpp 模型列入 `classifier` 模型类型：
 
-- [Julia-1、Laya、Kev、lev 和 OpenJev](https://huggingface.co/collections/ggml-org/decision-models-6abf80cca3c83f127060a769) 等**决策模型**通过 llama.cpp 的 `/v1/systemone` 端点原生回答问题。它们只作为使用 `typesafe-system-one` API 的分类器出现，不会出现在 `/model` 中。
-- **聊天模型**也可以作为分类器列出，使用相同的 ID 和 `llama-cpp-classify` API。该 API 根据下一个 token 的概率读取答案，如下文所述。
+- **决策模型**，例如 [Julia-1、Laya、Kev、lev 和 OpenJev](https://huggingface.co/collections/ggml-org/decision-models-6abf80cca3c83f127060a769)，通过 llama.cpp 的 `/v1/systemone` 端点原生回答。它们仅列在 `classifier` 模型类型下，使用 `typesafe-system-one` API，不出现在 `/model` 中。
+- **聊天模型**也会以相同 ID 列在 `classifier` 模型类型下，使用 `llama-cpp-classify` API，按下文方式从下一 token 的概率中读取答案。
 
 从 llama.cpp 0.6.0 起，路由服务器会在模型列表中报告决策模型，它们的 `architecture.output_modalities` 包含 `decisions`。路由服务器直接从 GGUF 元数据读取这项信息，无需加载模型，因此 Pi 也能识别尚未加载或处于休眠状态的决策模型。较早版本的 llama.cpp 不报告这项信息，Pi 会将这些版本提供的决策模型列为聊天模型。
 
@@ -125,7 +138,7 @@ curl http://127.0.0.1:9931/health
 curl http://127.0.0.1:9931/models
 ```
 
-- **`/llama` 中没有模型：** 检查 `--models-dir` 和目录结构，然后重启路由服务器。
+- **`/llama` 中没有模型：** 检查 `--models-dir` 或本地 Hugging Face 缓存、目录结构，并重启路由器。确认服务器 URL（[http://127.0.0.1:9931](http://127.0.0.1:9931)）和可选的 API 密钥正确。
 - **使用 `--no-models-autoload` 时，`/model` 中找不到模型：** 先使用 `/llama` 加载模型。
 - **加载失败或内存占用过高：** 减小 `-c` 或卸载其他模型。
 - **服务器未处于路由模式：** 启动时不要传入 `--model`、`-m` 或 `-hf`。

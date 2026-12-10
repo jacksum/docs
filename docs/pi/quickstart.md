@@ -10,7 +10,7 @@ Pi 在终端中运行，可以处理你电脑上的文件。使用前，你需�
 
 ## 1. 安装 Pi \{#1-install-pi}
 
-下面的默认安装命令不会把 Pi 固定在本文对应的 v1.6.0。
+下面的默认安装命令不会把 Pi 固定在本文对应的 v1.9.0。
 
 在 macOS 或 Linux 上，运行安装脚本：
 
@@ -34,10 +34,10 @@ npm install -g --ignore-scripts @earendil-works/pi-coding-agent
 
 通过 npm 正常安装 Pi 时，不需要运行依赖包的生命周期脚本。
 
-如需安装本文对应的版本，请在 npm 包名后指定 `@1.6.0`：
+如需安装本文对应的版本，请在 npm 包名后指定 `@1.9.0`：
 
 ```bash
-npm install -g --ignore-scripts @earendil-works/pi-coding-agent@1.6.0
+npm install -g --ignore-scripts @earendil-works/pi-coding-agent@1.9.0
 ```
 
 如果你在 macOS 或 Linux 上使用 Nix，可以从 Pi 的 flake 安装最新发行版。Nix 会从源码构建 Pi：
@@ -54,7 +54,7 @@ nix profile add github:earendil-works/pi/stable
 pi --version
 ```
 
-如果指定了 `@1.6.0`，输出应为 `1.6.0`。
+如果指定了 `@1.9.0`，输出应为 `1.9.0`。
 
 ## 2. 启动 Pi \{#2-start-pi}
 

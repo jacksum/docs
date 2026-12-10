@@ -219,7 +219,7 @@ type JsonAgentSessionEvent =
     };
 ```
 
-使用 `@earendil-works/pi-coding-agent` 导出的 `JsonAgentSessionEvent` 类型。具体实现见 [`json-event.ts`](https://github.com/earendil-works/pi/blob/v1.6.0/packages/coding-agent/src/modes/json-event.ts)。
+使用 `@earendil-works/pi-coding-agent` 导出的 `JsonAgentSessionEvent` 类型。具体实现见 [`json-event.ts`](https://github.com/earendil-works/pi/blob/v1.9.0/packages/coding-agent/src/modes/json-event.ts)。
 
 ## 示例 \{#example}
 

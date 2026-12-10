@@ -5,13 +5,18 @@ description: Pi 中文译文的来源版本与上游许可证。
 
 # 翻译说明
 
-本站译自 [Pi 官方仓库 v1.6.0 的文档](https://github.com/earendil-works/pi/tree/faac585884ae2c013a6b1400f3e9e77f10b34bac/packages/coding-agent/docs)。译文以该版本原文为准，与[官方最新文档](https://docs.pi.dev/latest/)可能不同。
+本站译自 [Pi v1.9.0](https://github.com/earendil-works/pi/releases/tag/v1.9.0) 的官方文档，原文固定到[上游提交 `1a6ac0bd`](https://github.com/earendil-works/pi/tree/1a6ac0bd5f435e21e35f1f9314ac24765664820d/packages/coding-agent/docs)。译文以该版本原文为准，与[官方最新文档](https://docs.pi.dev/latest/)可能不同。
+
+[原文快照和校验清单](https://github.com/jacksum/docs/blob/main/pi-source-manifest.json)记录版本、完整提交 ID、页面路径和原文 SHA-256。译文由 AI 辅助翻译，并核对结构、代码和链接；这些检查不能代替逐句人工审校。快速上手页保留了固定版本安装说明与中文任务示例，RPC 页的 Python 示例补充了命令确认处理。其余代码示例保留原样。如有歧义，请以该版本官方原文为准。
 
 ## 上游许可证
+
+许可证以[该版本上游文件](https://github.com/earendil-works/pi/blob/1a6ac0bd5f435e21e35f1f9314ac24765664820d/LICENSE)为准，同时保留已有译文中的早期上游版权声明。
 
 ```text
 MIT License
 
+Copyright (c) 2026 Earendil Inc.
 Copyright (c) 2025 Mario Zechner
 
 Permission is hereby granted, free of charge, to any person obtaining a copy

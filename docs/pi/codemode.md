@@ -1,10 +1,10 @@
 ---
-description: "codemode 工具让模型编写 JavaScript 脚本来调用 Pi 的其他工具，并运行分类器、图像模型等非 LLM 模型。"
+description: "codemode 工具让模型编写 JavaScript 脚本，调用 Pi 的其他工具及决策、图像等非 LLM 模型，并通过 api() 查找工具接口。脚本可并行执行调用，筛选结果后再交给模型。"
 ---
 
 # 代码模式 \{#codemode}
 
-`codemode` 工具让模型编写 JavaScript 脚本来调用 Pi 的其他工具，并运行分类器、图像模型等非 LLM 模型。模型只会收到脚本的输出，因此脚本可以并行发起调用，也可以在模型看到结果之前先筛选大量数据。要开启此功能，请参阅[启用代码模式](./cli.md#enable-codemode)。
+`codemode` 工具允许模型编写 JavaScript 脚本，调用 Pi 的其他工具并运行决策模型、图片模型等非 LLM 模型。只有脚本输出会交给模型，因此脚本可以并行调用工具，在模型看到结果前过滤大量数据。启用方式见[启用 codemode](cli.md#enable-codemode)。
 
 ## 脚本 \{#scripts}
 
@@ -32,7 +32,8 @@ description: "codemode 工具让模型编写 JavaScript 脚本来调用 Pi 的�
 | `return value` | 顶层 `return` 会像 `text()` 一样将值添加到输出中。 |
 | `exit()` | 成功结束脚本。 |
 | `store(key, value)` / `load(key)` | 在多次 `codemode` 调用之间保留少量 JSON 数据。参阅[存储值](#store-values)。 |
-| `ALL_TOOLS` | 列出所有可调用工具，每项为 `{ name, description }`，包括工具说明中未列出的工具。 |
+| `api(...args)` | 查找工具 API，见[查找工具](#find-tools)。 |
+| `ALL_TOOLS` | 所有可调用的工具，格式为 `{ name, description }`，包括提示词中未列出的工具。 |
 | `searchTools(query, { limit?, namespace? })` | 按相关性对可调用工具排序（BM25，默认最多 8 项）。Promise 兑现为 `{ name, description }[]`。 |
 | `describeTool(name)` | Promise 兑现为工具的说明和 TypeScript 声明，或 `undefined`。 |
 | `describeNamespace(name)` | Promise 兑现为命名空间（例如某个 MCP 服务器）的 `{ name, description?, instructions?, tools }`，或 `undefined`。 |
@@ -40,20 +41,32 @@ description: "codemode 工具让模型编写 JavaScript 脚本来调用 Pi 的�
 
 ## 调用工具 \{#call-tools}
 
-会话中可调用的每个工具都对应 `tools` 的一个方法，方法名由工具标识符转换而来。JavaScript 标识符中不允许的字符会替换为 `_`，例如 MCP 工具 `mcp__dev-radius__search` 对应 `tools.mcp__dev_radius__search`。每个方法只接受一个包含工具参数的对象。
+会话可调用的每个工具都是 `tools` 的一个方法，以其标识符命名：JavaScript 标识符不允许的字符会变为 `_`，因此 MCP 工具 `mcp__dev-radius__search` 对应 `tools.mcp__dev_radius__search`。如果某个名称仅在大小写和标点上与唯一一个工具不同，也会调用该工具（`tools.Bash` 就是 `tools.bash`），因为在其他运行框架上训练的模型会使用这类名称。每个方法接收一个包含工具参数的对象。
 
 调用成功时，Promise 兑现的值取决于所调用的工具：
 
-- 有输出模式定义的工具返回结构化值。即使退出码非零，`bash` 也会返回 `{ output, truncated, full_output_path?, exit_code, wall_time_seconds }`。其中 `output` 不受模型所见的 2000 行或 50KB 限制，最多可容纳 1 MiB。输出更长时，`output` 会保留开头和结尾各 512 KiB，中间插入省略标记；此时会设置 `truncated`，`full_output_path` 则指向保存完整输出的文件。
+- 具有输出模式的工具返回结构化值。`bash` 返回 `{ output, truncated, full_output_path?, full_output_error?, exit_code, wall_time_seconds }`，退出码非零时也是如此。其 `output` 不受模型所见的 2000 行或 50KB 限制，最多包含 1 MiB；更长的输出会在省略标记两侧保留开头和结尾各 512 KiB，同时设置 `truncated`，并通过 `full_output_path` 提供完整输出。如果完整输出无法保存（例如临时目录已满），`full_output_error` 会说明原因，`output` 仅包含保留的末尾部分。
 - MCP 工具返回其 `CallToolResult`，包括 `isError` 和 `structuredContent`。
 - `read` 返回文件文本。如果读取的是图像，则返回可由 `image()` 显示的图像块 `{ type: "image", data, mimeType, note }`。`data` 是模型会看到的 Base64 编码图像，`note` 是附带的文本，例如缩放提示。
 - `edit` 和 `write` 等其他工具返回各自的文本输出。
 
 调用失败、被阻止或收到无效参数时，Promise 会以包含工具错误文本的 `Error` 拒绝。使用 `Promise.allSettled()` 可保留成功调用的结果。
 
-`codemode` 的工具说明按命名空间（例如某个 MCP 服务器）列出工具和相应的 TypeScript 声明。采用 `deferred` 暴露方式的工具不在列表中，其中包括使用默认 `codemode` 暴露方式的 MCP 工具。因此，MCP 服务器建立连接时，这份说明不会变化。列出的声明共用 3000 个估算 token 的预算（见[设置](./settings.md#tools)中的 `codemode.inlineBudget`）。脚本可通过 `searchTools()`、`describeTool()`、`describeNamespace()` 或筛选 `ALL_TOOLS` 查找其余工具。
+## 查找工具 \{#find-tools}
 
-启用 `codemode` 后，[设置](./settings.md#tools)中的 `codemode.mode` 决定其他工具如何呈现给模型。使用 `on`（默认值）时，已声明的工具仍保持声明状态，其说明会告诉模型如何从脚本调用它们。使用 `only` 时，这些工具对模型隐藏，改为列在 `codemode` 说明中，供模型通过脚本调用。系统提示词中的规则只涵盖已声明的工具，因此 `codemode` 说明、`describeTool()` 和 `ALL_TOOLS` 中的工具声明都附带相应的提示词指引。
+`codemode` 工具的描述保持不变。工具启用时，系统提示词的 `codemode` 节会列出脚本可调用的工具名称，并逐行列出其命名空间（例如一个 MCP 服务器）。暴露方式为 `deferred` 的工具不会列出名称，但会列出命名空间，其中包括默认使用 `codemode` 暴露方式的 MCP 工具；尚未连接的 MCP 服务器列在 `mcp_servers` 节。Pi 在提示词开始时更新该节，内容变化时将其追加到对话中。工具声明仅在[设置](settings.md#tools)中的 `codemode.inlineBudget` 预算内列出（按估算 token 计，默认 0），但 `only` 模式对模型隐藏的工具不受此限制。
+
+脚本通过 `await api(...)` 查找 API，结果以精简的 TypeScript 表示。每个参数可以是：
+
+- 任意拼写形式的命名空间（`mcp__github`、`github`、`GitHub`）：返回其工具签名；如果签名总长超过约 6,000 字符，则返回工具名称；
+- 工具名称（`mcp__github__get_me`、`github.get_me`，或 `get_me`，后者最多匹配五个同名工具）：返回完整描述和签名；
+- `{ query, namespace?, limit? }`：返回最佳匹配（默认 6 个），前两个展示签名，其余各占一行；如果指定命名空间足够小，可以完整展示，则返回整个命名空间；
+- `{ namespace }`：返回该命名空间；
+- 其他字符串：以该字符串进行搜索。
+
+签名展示描述的首句，后面还有内容时标记 `…`（搜索结果展示最多 600 字符的完整描述），参数说明最多 120 字符；列表中的输出类型展开两层。可以一次查询所需内容：`return await api("github", { query: "latest release" })`。`searchTools()`、`describeTool()`、`describeNamespace()` 和 `ALL_TOOLS` 的返回方式不变。
+
+`codemode` 启用时，[设置](settings.md#tools)中的 `codemode.mode` 决定其他工具的呈现方式。使用 `on`（默认）时，已声明的工具仍保留声明；返回值的工具会在描述中说明脚本如何调用、调用返回什么，返回文本的工具不额外说明，因为文本是默认结果。使用 `only` 时，这些工具对模型隐藏，改为列在 `codemode` 节，模型通过脚本调用它们。`codemode` 节、`api()`、`describeTool()` 和 `ALL_TOOLS` 中的工具声明都包含该工具的提示词使用指南，因为系统提示词规则只覆盖已声明的工具。
 
 ## 存储值 \{#store-values}
 
@@ -63,7 +76,7 @@ description: "codemode 工具让模型编写 JavaScript 脚本来调用 Pi 的�
 
 ## 模型 \{#models}
 
-`models` 可以访问模型目录，并使用当前会话的凭据运行非 LLM 模型。分类器回答关于 JSON 状态的带类型问题，部分分类器也能回答关于图像的问题。图像模型用于生成图像。目录会列出聊天模型，但脚本不能运行它们。可用的分类器和图像模型见[使用分类器模型](./models.md#use-classifier-models)和[使用图像模型](./models.md#use-image-models)。
+`models` 可访问模型目录，并使用会话凭据运行非 LLM 模型：决策模型（类型为 `"classifier"`）回答有关 JSON 状态的类型化问题，部分模型也支持图片；图片模型用于生成图片。聊天模型会列出，但不能从脚本运行。可用的决策模型和图片模型见[使用决策模型](models.md#use-decision-models)及[使用图片模型](models.md#use-image-models)。
 
 ```ts
 type ModelType = "chat" | "image" | "classifier";
@@ -90,7 +103,7 @@ declare const models: {
   /** Answer `context.questions` about `context.state`; answers are in `result.answers` by question ID. */
   classify(model: ModelInfo, context: ClassifierContext): Promise<ClassifierResult>;
   /** Generate images from `context.input` text and image blocks; show `result.output` blocks with image(). Can take minutes. */
-  generateImages(model: ModelInfo, context: ImagesContext): Promise<ImagesResult>;
+  generateImages(model: ModelInfo, context: ImagesContext, options?: ImagesOptions): Promise<ImagesResult>;
 };
 ```
 
@@ -124,6 +137,8 @@ interface ClassifierResult {
   /** Answers by question ID. */
   answers: Record<string, ClassifierAnswer>;
   usage?: ModelUsage;
+  /** Provider-specific response ID when reported, such as OpenRouter's generation ID. */
+  responseId?: string;
   stopReason: "stop" | "error" | "aborted";
   errorMessage?: string;
 }
@@ -169,7 +184,7 @@ return results.map((result, i) =>
 );
 ```
 
-如果分类器的 `input` 包含 `"image"`，它也能判断图像。`tools.read()` 会将图像文件作为图像块返回，`images` 可接受这种图像块。对其他分类器传入非空的 `images` 会得到错误结果。
+`input` 包含 `"image"` 的决策模型也能判断图片。`tools.read()` 将图片文件作为 `images` 可接收的图片块返回。其他决策模型在 `images` 非空时返回错误结果。
 
 ```js
 const luna = await models.getModelOfType("classifier", "openai", "gpt-6-luna");
@@ -195,6 +210,13 @@ interface ImagesContext {
   input: (TextBlock | ImageBlock)[];
 }
 
+interface ImagesOptions {
+  /** Desired aspect ratio, e.g. `"1:1"`, `"16:9"`, `"4:3"`, `"9:16"`. */
+  aspectRatio?: string;
+  /** Desired resolution: `"1K"`, `"2K"` or `"4K"`. Pixel dimensions such as `"1024x1536"` are not supported. */
+  size?: string;
+}
+
 interface ImagesResult {
   provider: string;
   model: string;
@@ -209,6 +231,8 @@ type TextBlock = { type: "text"; text: string };
 /** `data` is base64. */
 type ImageBlock = { type: "image"; data: string; mimeType: string };
 ```
+
+选项会原样传给提供方。哪些值可用取决于模型；提供方可能对不支持的值返回错误结果。其他选项键会引发异常。
 
 使用 `image(block)` 显示生成的图像。不要通过 `text()`、`console` 或 `return` 输出 `data`：数据量很大，模型也无法将其作为文本读取。`image()` 还会将每张图像保存到临时文件，并在结果中给出文件路径，以便在后续轮次复制或移动该文件。
 

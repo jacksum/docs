@@ -151,7 +151,7 @@ export default function (pi: ExtensionAPI) {
 
 调用传给组件工厂的完成回调来结束交互。该回调会兑现 `ctx.ui.custom()` 返回的 Promise，并释放组件。不要对通过 `ctx.ui.custom()` 创建的浮层调用 `OverlayHandle.hide()`。
 
-参阅 [`overlay-qa-tests.ts`](https://github.com/earendil-works/pi/blob/v1.6.0/packages/coding-agent/examples/extensions/overlay-qa-tests.ts)，了解浮层的定位、堆叠、焦点、响应式显隐和动画行为。
+参阅 [`overlay-qa-tests.ts`](https://github.com/earendil-works/pi/blob/v1.9.0/packages/coding-agent/examples/extensions/overlay-qa-tests.ts)，了解浮层的定位、堆叠、焦点、响应式显隐和动画行为。
 
 ## 正确应用主题 \{#apply-themes-correctly}
 
@@ -193,11 +193,11 @@ return new Text(
 
 这些经过检查的扩展示例涵盖了主要用法：
 
-- [`preset.ts`](https://github.com/earendil-works/pi/blob/v1.6.0/packages/coding-agent/examples/extensions/preset.ts) 和 [`tools.ts`](https://github.com/earendil-works/pi/blob/v1.6.0/packages/coding-agent/examples/extensions/tools.ts) 使用选择列表和设置列表。
-- [`qna.ts`](https://github.com/earendil-works/pi/blob/v1.6.0/packages/coding-agent/examples/extensions/qna.ts) 使用可取消的异步界面。
-- [`modal-editor.ts`](https://github.com/earendil-works/pi/blob/v1.6.0/packages/coding-agent/examples/extensions/modal-editor.ts) 替换编辑器。
-- [`custom-footer.ts`](https://github.com/earendil-works/pi/blob/v1.6.0/packages/coding-agent/examples/extensions/custom-footer.ts) 替换页脚。
-- [`widget-placement.ts`](https://github.com/earendil-works/pi/blob/v1.6.0/packages/coding-agent/examples/extensions/widget-placement.ts) 在编辑器周围持续显示内容。
-- [`doom-overlay/`](https://github.com/earendil-works/pi/tree/v1.6.0/packages/coding-agent/examples/extensions/doom-overlay/) 演示持续渲染的浮层。
+- [`preset.ts`](https://github.com/earendil-works/pi/blob/v1.9.0/packages/coding-agent/examples/extensions/preset.ts) 和 [`tools.ts`](https://github.com/earendil-works/pi/blob/v1.9.0/packages/coding-agent/examples/extensions/tools.ts) 使用选择列表和设置列表。
+- [`qna.ts`](https://github.com/earendil-works/pi/blob/v1.9.0/packages/coding-agent/examples/extensions/qna.ts) 使用可取消的异步界面。
+- [`modal-editor.ts`](https://github.com/earendil-works/pi/blob/v1.9.0/packages/coding-agent/examples/extensions/modal-editor.ts) 替换编辑器。
+- [`custom-footer.ts`](https://github.com/earendil-works/pi/blob/v1.9.0/packages/coding-agent/examples/extensions/custom-footer.ts) 替换页脚。
+- [`widget-placement.ts`](https://github.com/earendil-works/pi/blob/v1.9.0/packages/coding-agent/examples/extensions/widget-placement.ts) 在编辑器周围持续显示内容。
+- [`doom-overlay/`](https://github.com/earendil-works/pi/tree/v1.9.0/packages/coding-agent/examples/extensions/doom-overlay/) 演示持续渲染的浮层。
 
-公开的导出项定义在 [`packages/tui/src/index.ts`](https://github.com/earendil-works/pi/blob/v1.6.0/packages/tui/src/index.ts) 中。参阅[扩展](./extensions.md)，了解扩展的生命周期、状态、工具、事件和各模式下的行为。
+公开的导出项定义在 [`packages/tui/src/index.ts`](https://github.com/earendil-works/pi/blob/v1.9.0/packages/tui/src/index.ts) 中。参阅[扩展](./extensions.md)，了解扩展的生命周期、状态、工具、事件和各模式下的行为。

@@ -63,13 +63,16 @@ Pi 从 `~/.pi/agent/mcp.json` 读取用户级服务器配置，从 `.pi/mcp.json
 }
 ```
 
+在 `mcp.json` 中添加 `"$schema": "https://pi.dev/schemas/mcp.schema.json"`，即可在编辑器中获得校验与补全。Pi 加载时会保留未知字段，因此字段名拼错可能悄悄改变行为；该 schema 会在编辑器中提示问题。
+
 stdio 服务器使用 `command`、`args`、`env` 和 `cwd`。`cwd` 的相对路径以会话目录为基准解析。`command`、命令参数或 `cwd` 开头的 `~/` 指向用户主目录。
 
-HTTP 服务器使用 `url`、`headers` 和 `oauth`（参阅[使用 OAuth 进行身份验证](#authenticate-with-oauth)）。Pi 不支持旧版 SSE 传输方式。
+HTTP 服务器使用 `url`、`headers`、`oauth`（见[使用 OAuth 认证](#authenticate-with-oauth)）和 `auth`（见[用提供方令牌替代 OAuth](#send-a-provider-token-instead-of-oauth)）。不支持旧版 SSE 传输。
 
 两种服务器都支持以下设置：
 
 - `timeout`：单个请求的超时时间，以秒为单位，默认为 60。收到进度通知时重新计时。
+- `protocol`：设置为 `"2026-07-28"` 时仅使用无状态 MCP 修订版（见[协议版本](#protocol-versions)）。默认为 `"auto"`。
 - `enabled: false`：保留配置条目，但不连接该服务器。
 - `exposure` 和 `toolExposure`：控制模型访问工具的方式（参阅[控制工具暴露方式](#control-tool-exposure)）。
 - `description`：用一句话说明服务器提供的功能。系统提示词用这段描述列出服务器（参阅[控制工具暴露方式](#control-tool-exposure)），工具搜索据此为该服务器的工具排序，codemode 的 `describeNamespace()` 也会返回这段描述。如果未设置，服务器连接后会改用其说明的第一行。
@@ -101,9 +104,19 @@ HTTP 服务器使用 `url`、`headers` 和 `oauth`（参阅[使用 OAuth 进行�
 
 Pi 在启动后会报告一次配置错误、连接失败和待登录的服务器。服务器发送的日志通知会按 `<time> [<server>] <level> <logger>: <message>` 格式追加到 `~/.pi/agent/mcp.log`。文件大小超过 5 MB 后会移至 `mcp.log.1`。
 
-会话启动时，Pi 会在后台连接所有已启用的服务器。服务器连接后，其工具就会出现。`codemode` 的描述不会列出这些工具，因此不会随服务器连接而变化。处理首条提示词时，Pi 只等待提供 `direct` 工具的服务器，最多等待 10 秒。这些工具必须在该提示词对应的请求中声明。其他服务器会按需等待：codemode 脚本会等待脚本中指定的服务器（`mcp__<server>`）；调用 `searchTools()` 或读取 `ALL_TOOLS` 时，则会等待所有服务器。`tool_search` 和资源工具也会等待所有服务器。遇到 HTTP 网络错误或临时状态码（408、429 和 5xx）时，Pi 会重试两次。连接中断时，服务器会显示为已断开，并在下一次调用时重新连接。服务器通知 Pi 工具列表有变更时，Pi 会添加新工具，已撤回的工具则无法再访问。
+会话启动时，Pi 在后台连接所有已启用的服务器。服务器连接后，其工具即可用；服务器连接不会改变 `codemode` 工具的描述。首个提示词仅为具有 `direct` 工具的服务器等待最多 10 秒，因为这些工具必须在请求中声明。其他服务器按需等待：codemode 脚本会等待它所引用的服务器（`mcp__<server>`），调用 `api()`、`searchTools()` 或读取 `ALL_TOOLS` 时则等待所有服务器；`tool_search` 和资源工具也会等待所有服务器。HTTP 网络错误和暂时性状态码（408、429、5xx）会重试两次。连接断开后显示为未连接，并在下次调用时重新连接。服务器通知工具列表变化时，新增工具会被加入，撤回的工具将不可调用。
 
 停止 stdio 服务器时，Pi 会关闭其 stdin，发送 SIGTERM，然后向其进程组发送 SIGKILL。这也会停止通过 `npx` 或 `uvx` 等封装程序启动的服务器。
+
+### 协议版本 \{#protocol-versions}
+
+MCP `2026-07-28` 是无状态修订版，不使用早期版本的 `initialize` 握手。Pi 在每次连接开始时先发送 `initialize`，以兼容早期服务器。同时支持两种修订版的服务器会响应它，并使用早期版本：旧服务器可能因未知请求而失效（mcp 1.9.4 之前的 Python 服务器会停止响应），因此 Pi 不会继续询问它们是否也支持 `2026-07-28`。
+
+如果服务器拒绝 `initialize`，Pi 会通过 `server/discover` 查询，并使用 `2026-07-28` 通信。如果 stdio 服务器在拒绝 `initialize` 后退出，或该进程拒绝 `server/discover`，Pi 会使用 `2026-07-28` 再启动一次。
+
+对于同时支持两种修订版的服务器，可设置 `"protocol": "2026-07-28"` 以使用无状态修订版。
+
+连接 `2026-07-28` 服务器时，Pi 会回答工作区根目录请求；对于请求其他输入（elicitation 或 sampling）的工具调用，由于不支持而使其失败。Pi 通过 `subscriptions/listen` 流跟踪工具列表变化，并在流结束时重新打开它。
 
 ## 从其他客户端迁移配置 \{#migrate-configuration-from-another-client}
 
@@ -134,7 +147,7 @@ Pi 向授权服务器表明身份时，会使用客户端 ID 元数据文档（C
 
 凭据与服务器名称及 URL 绑定。URL 相同但名称不同的服务器需要分别登录，例如为每个账户分别配置一个服务器。不同 `mcp.json` 文件中名称和 URL 都相同的服务器共用一次登录。
 
-OAuth 适用于没有 `Authorization` 标头的 HTTP 服务器。如果服务器不支持动态客户端注册，请配置已注册的客户端：
+OAuth 适用于既未配置 `Authorization` 请求头、也未配置 `auth` 的 HTTP 服务器。如果服务器不支持动态客户端注册，请配置已注册的客户端：
 
 ```json
 {
@@ -192,22 +205,36 @@ Pi 通过 MCP 服务器的受保护资源元数据（RFC 9728）查找授权服�
 
 Pi 会跳过自动发现，直接信任并使用配置的文档，因此只应指向你信任的文档。URL 必须使用 HTTPS，`localhost`、`127.0.0.1` 和 `[::1]` 除外。
 
+### 用提供方令牌替代 OAuth \{#send-a-provider-token-instead-of-oauth}
+
+如果服务器接受 Pi [提供方](providers.md)的凭据（即你通过 `/login` 登录或为其配置密钥的提供方），可以设置 `auth` 替代 OAuth：
+
+```json
+{
+  "mcpServers": {
+    "internal": { "url": "https://mcp.example.com/mcp", "auth": { "provider": "mycompany" } }
+  }
+}
+```
+
+Pi 将提供方的当前凭据作为 bearer `Authorization` 请求头发送，并在每次 MCP 调用时重新查找，因此刷新后的凭据无需重新连接即可生效。服务器返回 401 时，Pi 会提示需要 `/login <provider>`。凭据会发往 `url`，所以 `auth` 仅允许配置在用户级 `mcp.json` 中，防止项目配置将已存储凭据发送到其指定的 URL。除 `localhost`、`127.0.0.1` 和 `[::1]` 外，`url` 必须使用 HTTPS。
+
 ## 控制工具暴露方式 \{#control-tool-exposure}
 
 服务器的每个工具都以 `mcp__<server>__<tool>` 的名称注册。服务器的 `exposure` 决定模型如何访问这些工具：
 
 | 暴露方式 | 行为 | 典型用途 |
 |---|---|---|
-| `codemode`（默认） | [`codemode`](./cli.md#tools) 脚本可以调用该工具。Pi 不向模型声明该工具，也不在 codemode 的说明中列出它。脚本可通过 `searchTools()`、`describeTool()` 或 `ALL_TOOLS` 查找工具。 | 通用 MCP 服务器，尤其适合需要用脚本组合或筛选调用的场景。 |
+| `codemode`（默认） | 可从 [`codemode`](cli.md#tools) 脚本调用，但不向模型声明。脚本通过 `api()` 查找工具。 | 通用 MCP 服务器，尤其适合脚本组合调用或过滤结果。 |
 | `deferred` | 只有在 [`tool_search`](./cli.md#tools) 加载匹配的工具后，才会在下一次模型调用中声明该工具。 | 工具较多的服务器，其工具适合在发现后直接调用。 |
 | `direct` | 像内置工具一样向模型声明，也可由 codemode 脚本调用。 | 数量少、使用频繁的工具集。 |
 | `hidden` | 工具已注册，但无法访问。 | 应保持不可用的服务器或工具。 |
 
 `codemode-deferred` 可作为 `codemode` 的别名。
 
-系统提示词的 `mcp_servers` 部分列出拥有 `codemode` 或 `deferred` 工具的服务器，并说明如何访问这些工具。每个服务器还附有一行说明：优先使用配置中的 `description`，否则在连接后使用服务器说明中的一行。Pi 开始处理提示词时，会先等待拥有 `direct` 工具的服务器，再更新这一部分。这一部分有变动时（例如服务器连接后可获取其摘要），Pi 会把更新后的内容追加到对话中，保持工具声明不变，使较早的消息仍可沿用缓存。`describeNamespace()` 和 `searchTools()` 的 `namespace` 选项接受 `mcp__dev-radius`、`mcp__dev_radius`、`dev-radius` 或 `dev_radius`。
+具有 `codemode` 或 `deferred` 工具的服务器列在系统提示词的 `mcp_servers` 节中，包含工具访问方式，以及配置的 `description`（或连接后服务器说明）中的一行摘要。Pi 在提示词开始时、等待 `direct` 工具所在服务器后更新该节。如果内容变化，例如服务器连接后获得了摘要，Pi 会将新内容追加到对话，而不改变工具声明，使早期消息保持缓存。`codemode` 启用时，已连接的服务器改为以命名空间形式列在 `codemode` 节，使用相同摘要（见[查找工具](codemode.md#find-tools)）。`api()`、`describeNamespace()` 和 `searchTools()` 的 `namespace` 选项均接受 `mcp__dev-radius`、`mcp__dev_radius`、`dev-radius` 或 `dev_radius`。
 
-采用 `codemode` 暴露方式的服务器连接后，Pi 会启用 `codemode`。对采用 `deferred` 暴露方式的服务器，Pi 会启用 `tool_search`。若要让模型无需搜索就能看到某个工具，请通过 `toolExposure` 将该工具的暴露方式设为 `direct`。
+具有 `codemode` 暴露方式的服务器连接时，Pi 激活 `codemode`；具有 `deferred` 暴露方式时，激活 `tool_search`。如需让模型无需搜索即可看到工具，使用 `toolExposure` 为其指定 `direct`。如果 `direct` 工具含有某些提供方不接受的参数名（字母、数字、`_`、`.`、`-` 之外的字符，例如 `$vectorSearch`），Pi 会改为通过 codemode 访问，因为声明它会导致所有请求失败；Pi 会在其他需注意的问题旁说明此情况。
 
 `toolExposure` 可为单个工具覆盖服务器级暴露方式。键可以是准确的服务器工具名称，也可以是匹配模式，其中 `*` 匹配任意字符。准确名称优先于模式；多个模式匹配时，以第一个为准。采用 `hidden` 暴露方式的服务器可以只暴露选定的工具：
 
@@ -237,7 +264,7 @@ Pi 会跳过自动发现，直接信任并使用配置的文档，因此只应�
 
 文本结果超过 20 KB 时，Pi 会省略中间的内容，在截断处加上 `…N chars truncated…` 标记，再发送给模型。Pi 会将完整文本保存到结果所指明的临时文件中。codemode 脚本收到完整结果，可以在向模型返回输出前精简内容。
 
-codemode 脚本收到完整的 MCP `CallToolResult`，其中包含 `content`、`structuredContent` 和 `isError`。`isError` 表示出错时，脚本仍能收到结果；直接调用则会报告错误。`image(result.content[0])` 会转发一个图像块。工具描述不包含服务器说明。脚本可使用 `describeNamespace("mcp__<server>")` 读取说明，该方法还会返回服务器的工具名称。
+Codemode 脚本接收完整的 MCP `CallToolResult`，包括 `content`、`structuredContent` 和 `isError`。带有 `isError` 的结果在脚本内正常返回，但在直接调用时报告为错误。`image(result.content[0])` 可转发图片块。服务器说明不包含在任何工具描述中；说明较短时，`api("<server>")` 会将其与服务器工具一起展示，`describeNamespace("mcp__<server>")` 则返回完整说明及工具名称。
 
 ## 使用资源 \{#use-resources}
 

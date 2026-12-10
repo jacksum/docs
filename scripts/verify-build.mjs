@@ -15,7 +15,8 @@ const origin = 'https://jacksum.github.io';
 const license = (await readFile(resolve(root, 'LICENSE'), 'utf8')).trim();
 const piLicense = (await readFile(resolve(root, 'docs/pi/translation.md'), 'utf8')).match(/```text\r?\n(MIT License[\s\S]*?)\r?\n```/)?.[1];
 assert.ok(piLicense, 'Missing Pi license');
-const piPages = (await readdir(resolve(root, 'docs/pi'))).filter((name) => name.endsWith('.md')).map((name) => ({ slug: `pi/${name.slice(0, -3)}` }));
+const piManifest = JSON.parse(await readFile(resolve(root, 'pi-source-manifest.json'), 'utf8'));
+const piPages = [...piManifest.pages.map(({ slug }) => ({ slug: `pi/${slug}` })), { slug: 'pi/translation' }];
 
 async function filesIn(directory) {
   const files = [];
