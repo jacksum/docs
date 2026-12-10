@@ -12,6 +12,8 @@ const read = (path) => readFile(resolve(root, path), 'utf8');
 const proseContent = (node) => node.type === 'text' ? node.value : ['code', 'inlineCode', 'html'].includes(node.type) ? '' : (node.children ?? []).map(proseContent).join('');
 const manifest = JSON.parse(await read('source-manifest.json'));
 const translations = JSON.parse(await read('translation-manifest.json'));
+const snapshotDate = manifest.fetchedAt.slice(0, 10);
+assert.ok((await read('docs/translation.md')).includes(`**${snapshotDate}（UTC）的 OMP 官网文档快照**`), 'Update the translation notice snapshot date to match source-manifest.json');
 const known = new Set(manifest.pages.map(({ slug }) => slug));
 assert.equal(known.size, manifest.pages.length, 'Duplicate source pages');
 const directory = await read('upstream/llms.txt');
