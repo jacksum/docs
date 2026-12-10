@@ -31,10 +31,8 @@ export function navigationData(manifest) {
       { type: 'divider' },
       { type: 'file', name: 'translation' },
     ],
-    '_nav.json': [
-      { text: '快速入门', link: '/quickstart' },
-      { text: '官网原文', link: 'https://omp.sh/docs' },
-    ],
+    // Page-aware links are rendered by theme/index.tsx for desktop and mobile.
+    '_nav.json': [],
   };
 }
 

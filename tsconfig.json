@@ -10,7 +10,8 @@
     "allowJs": true,
     "checkJs": false,
     "isolatedModules": true,
+    "jsx": "react-jsx",
     "types": ["node"]
   },
-  "include": ["rspress.config.ts"]
+  "include": ["rspress.config.ts", "theme/**/*.tsx", "shared/**/*.tsx", "shared/**/*.d.ts"]
 }

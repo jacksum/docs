@@ -1,6 +1,9 @@
-# OMP 中文文档
+# Pi / OMP 中文文档
 
-[omp.sh/docs](https://omp.sh/docs) 官网文档的非官方简体中文全量翻译。翻译范围、来源与许可证见[翻译说明](./docs/translation.md)。
+本站收录 Pi 和 Oh My Pi 的非官方简体中文文档：
+
+- [OMP 文档](./docs/index.md)：[omp.sh/docs](https://omp.sh/docs) 官网文档的全量翻译，范围、来源与许可证见[OMP 翻译说明](./docs/translation.md)。
+- [Pi 文档](./docs/pi/index.md)：v1.6.0 文档快照，发布路径为 `/docs/pi/`，来源与许可证见[Pi 翻译说明](./docs/pi/translation.md)。
 
 ## 本地开发
 
@@ -26,12 +29,16 @@ npm run preview
 
 | 目录 | 用途 |
 |---|---|
-| `docs/` | 中文文档与站点静态资源 |
+| `docs/` | OMP 中文文档、Pi 版本快照与站点静态资源 |
 | `upstream/` | 官网 Markdown 原文、文档目录和站点地图快照 |
-| `scripts/` | 原文同步、译文导入和校验工具 |
+| `scripts/` | 原文同步、译文导入、导航生成和校验工具 |
+| `shared/` | 文档切换组件与项目入口配置 |
+| `theme/` | 按当前文档显示标题、图标和顶部链接的 Rspress 主题 |
 | `.github/` | GitHub Pages 构建与发布流程 |
 
-## 同步官网
+## 同步 OMP 官网
+
+以下同步、导入和导航生成命令维护 OMP 文档，不覆盖 `docs/pi/` 中的 Pi 快照。
 
 检查官网正文、页面增删及目录分组、顺序、标签和简介是否变化，不修改原文快照：
 
@@ -59,7 +66,7 @@ node scripts/import-translations.mjs <译文目录> install
 
 ## 导航组织
 
-站点使用 Rspress 原生的 `_meta.json` 和 `_nav.json` 组织导航，侧边栏采用分组标题与平级文章。官网分组和文章顺序来自来源清单，文章名称使用各页标题；不在 Rspress 配置中重复维护侧边栏。
+站点侧边栏使用各目录的 `_meta.json` 作为单一来源，采用分组标题与平级文章。构建配置通过 `scripts/sidebar.mjs` 分别生成 OMP 和 Pi 的路由侧边栏。OMP 的分组和文章顺序来自来源清单，文章名称使用各页标题。
 
 同步官网目录后，运行以下命令生成导航；导入译文时也会自动生成：
 
@@ -67,7 +74,9 @@ node scripts/import-translations.mjs <译文目录> install
 npm run navigation
 ```
 
-构建会校验导航是否与来源清单一致。分组中文名和顶部入口在导航生成脚本中维护，生成的 JSON 文件不单独手改。
+构建会校验 OMP 导航是否与来源清单一致。OMP 分组中文名在导航生成脚本中维护，生成的 JSON 文件不单独手改。
+
+顶部「切换文档」下拉框在 Pi 和 OMP 之间切换，标题、图标、侧边栏、「快速入门」和「官网原文」随当前路径显示。项目入口集中配置在 `shared/projects.mjs`；`theme/index.tsx` 为桌面和手机菜单提供对应链接。根 `_nav.json` 保持空数组，避免重复显示静态入口。
 
 ## 页面元数据
 
@@ -87,4 +96,4 @@ npm run metadata
 
 ## 许可
 
-上游版权声明与 MIT 许可文本保存在 [LICENSE](./LICENSE)。
+OMP 上游版权声明与 MIT 许可文本保存在 [LICENSE](./LICENSE)。Pi 上游版权声明与 MIT 许可文本保存在 [Pi 翻译说明](./docs/pi/translation.md)。构建产物按所属文档保留对应的许可文本。
