@@ -53,7 +53,7 @@ projects/<id>/
 
 清单中的文件路径相对于各项目目录。`scripts/prepare-site.mjs` 根据注册信息组装 `.rspress-content/`；`rspress.config.ts` 以它为内容根。正文只有 `projects/<id>/docs/` 一份维护来源。
 
-源码目录与网址独立：OMP 使用 `/docs/omp/`，Pi 使用 `/docs/pi/`，`/docs/` 为文档选择首页。生成内容分别位于 `.rspress-content/omp/` 和 `.rspress-content/pi/`。侧边栏从各项目 `_meta.json` 生成，文档切换组件按当前路径选择标题、图标和链接。桌面端可收起左侧目录或拖动其右边缘调宽，设置保存在浏览器本地；双击边缘恢复默认宽度，聚焦边缘后可用左右方向键调整。手机端沿用菜单展开方式。
+源码目录与网址独立：OMP 使用 `/docs/omp/`，Pi 使用 `/docs/pi/`，`/docs/` 为文档选择首页。生成内容分别位于 `.rspress-content/omp/` 和 `.rspress-content/pi/`。侧边栏从各项目 `_meta.json` 生成，文档切换组件按当前路径选择标题、图标和链接。
 
 新增项目时，建立上述目录并注册独立发布路径。校验通过 `scripts/verify.mjs` 按 `sourceType` 分派到 `scripts/adapters/`。现有适配器分别处理 OMP 官网与 Pi 发行版文档格式；不同来源格式需新增适配器，不能仅改项目名称。站点组装、主题、许可证保留及产物检查共用项目注册信息。
 
