@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { htmlLink, afterSearch } from '../search-hooks.mjs';
+import { htmlLink, afterSearch } from '../theme/search-hooks.mjs';
 
 test('search links address actual HTML files without losing fragments or external URLs', () => {
   assert.equal(htmlLink('/context'), '/context.html');

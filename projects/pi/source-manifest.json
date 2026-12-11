@@ -5,140 +5,140 @@
   "pages": [
     {
       "slug": "cli-integration",
-      "source": "upstream/pi/cli-integration.md",
-      "target": "docs/pi/cli-integration.md",
+      "source": "upstream/cli-integration.md",
+      "target": "docs/cli-integration.md",
       "sha256": "edf8e723a70b4c3c40275db0391219e55d30597936212a9cfdef33963dd37f93"
     },
     {
       "slug": "cli",
-      "source": "upstream/pi/cli.md",
-      "target": "docs/pi/cli.md",
+      "source": "upstream/cli.md",
+      "target": "docs/cli.md",
       "sha256": "e5fdf380a7de0e2ff8e46c2b5704c02d1357f69665df3bfb871594244cf41f14"
     },
     {
       "slug": "codemode",
-      "source": "upstream/pi/codemode.md",
-      "target": "docs/pi/codemode.md",
+      "source": "upstream/codemode.md",
+      "target": "docs/codemode.md",
       "sha256": "1d1e02b12b830477b823ad922191a5b7e89e36979a893f9cb2c5cd8433de1200"
     },
     {
       "slug": "compaction",
-      "source": "upstream/pi/compaction.md",
-      "target": "docs/pi/compaction.md",
+      "source": "upstream/compaction.md",
+      "target": "docs/compaction.md",
       "sha256": "b5b23d10bb86d8ab32b67f80a7e57febd953222c6da6fd422ae91d232ef28faf"
     },
     {
       "slug": "configuration",
-      "source": "upstream/pi/configuration.md",
-      "target": "docs/pi/configuration.md",
+      "source": "upstream/configuration.md",
+      "target": "docs/configuration.md",
       "sha256": "fc48d1ce7d885c5253222415fb7a4b46d75f80e6431eb924174657ff775099eb"
     },
     {
       "slug": "containerization",
-      "source": "upstream/pi/containerization.md",
-      "target": "docs/pi/containerization.md",
+      "source": "upstream/containerization.md",
+      "target": "docs/containerization.md",
       "sha256": "e309fcb9a0a7592c0dba000ef8ee90f2d7ef1e01e6a1ac2f0cd9760dd63dee0c"
     },
     {
       "slug": "custom-provider",
-      "source": "upstream/pi/custom-provider.md",
-      "target": "docs/pi/custom-provider.md",
+      "source": "upstream/custom-provider.md",
+      "target": "docs/custom-provider.md",
       "sha256": "321181b1a08bde19b7f741caa957a2f6b4ff9d3b579c838094bcfa386e912a47"
     },
     {
       "slug": "environment-variables",
-      "source": "upstream/pi/environment-variables.md",
-      "target": "docs/pi/environment-variables.md",
+      "source": "upstream/environment-variables.md",
+      "target": "docs/environment-variables.md",
       "sha256": "f31a9c291a16894350eafb8e9fc963d3361d18adf91ae15593031f060ed94de0"
     },
     {
       "slug": "extensions",
-      "source": "upstream/pi/extensions.md",
-      "target": "docs/pi/extensions.md",
+      "source": "upstream/extensions.md",
+      "target": "docs/extensions.md",
       "sha256": "7b0749f408b350f4583bcacea9defa1128503f011c08a420972b662ac75161db"
     },
     {
       "slug": "how-pi-works",
-      "source": "upstream/pi/how-pi-works.md",
-      "target": "docs/pi/how-pi-works.md",
+      "source": "upstream/how-pi-works.md",
+      "target": "docs/how-pi-works.md",
       "sha256": "7d43ab8e2b886cd1047dcee503588a1c828b92333dd4f177526b89e6db8aaa8b"
     },
     {
       "slug": "index",
-      "source": "upstream/pi/index.md",
-      "target": "docs/pi/index.md",
+      "source": "upstream/index.md",
+      "target": "docs/index.md",
       "sha256": "c107426e88eac570e9ecbea325cb45c2a6b778a324fd6e424bd032380a65614d"
     },
     {
       "slug": "json",
-      "source": "upstream/pi/json.md",
-      "target": "docs/pi/json.md",
+      "source": "upstream/json.md",
+      "target": "docs/json.md",
       "sha256": "f103191816fdcf3627dfc98b89acad8a28eee737697130ddaeb2581131213543"
     },
     {
       "slug": "keybindings",
-      "source": "upstream/pi/keybindings.md",
-      "target": "docs/pi/keybindings.md",
+      "source": "upstream/keybindings.md",
+      "target": "docs/keybindings.md",
       "sha256": "36cdf6bd70b027cd3333fe8254c6ebfb35d81684c7ddfc7d5435ebc16aeb45d2"
     },
     {
       "slug": "llama-cpp",
-      "source": "upstream/pi/llama-cpp.md",
-      "target": "docs/pi/llama-cpp.md",
+      "source": "upstream/llama-cpp.md",
+      "target": "docs/llama-cpp.md",
       "sha256": "882ba245a36ba6655c9955abb48c71ef15ad0e85eef5b00de2c906d8fc315d87"
     },
     {
       "slug": "mcp",
-      "source": "upstream/pi/mcp.md",
-      "target": "docs/pi/mcp.md",
+      "source": "upstream/mcp.md",
+      "target": "docs/mcp.md",
       "sha256": "e47dc4ca9b6eafd405e7dbcb3685d53ac9766d8a9395badcef45438e1a6022d2"
     },
     {
       "slug": "message-types",
-      "source": "upstream/pi/message-types.md",
-      "target": "docs/pi/message-types.md",
+      "source": "upstream/message-types.md",
+      "target": "docs/message-types.md",
       "sha256": "4dc1befb84d59716cfa561a52c3208cd7b9805409258ae296ecf507c3128e7c6"
     },
     {
       "slug": "models-configuration",
-      "source": "upstream/pi/models-configuration.md",
-      "target": "docs/pi/models-configuration.md",
+      "source": "upstream/models-configuration.md",
+      "target": "docs/models-configuration.md",
       "sha256": "cfc99eab9eb60002b1384443ec86cf48f48d1bda09f9811cfd35ca4f305c4cf0"
     },
     {
       "slug": "models",
-      "source": "upstream/pi/models.md",
-      "target": "docs/pi/models.md",
+      "source": "upstream/models.md",
+      "target": "docs/models.md",
       "sha256": "bfe85955c9364268098034d3817e62fb932b0524f98b5cc04cf980818b092e27"
     },
     {
       "slug": "nvidia-rtx-llama-cpp",
-      "source": "upstream/pi/nvidia-rtx-llama-cpp.md",
-      "target": "docs/pi/nvidia-rtx-llama-cpp.md",
+      "source": "upstream/nvidia-rtx-llama-cpp.md",
+      "target": "docs/nvidia-rtx-llama-cpp.md",
       "sha256": "ebb5e1c1441aa27295447f09d566f9a5266be1ac78f3afd4eafc4da96c249843"
     },
     {
       "slug": "packages",
-      "source": "upstream/pi/packages.md",
-      "target": "docs/pi/packages.md",
+      "source": "upstream/packages.md",
+      "target": "docs/packages.md",
       "sha256": "f03ce96224985c1b0daac643cb6edc97a58701c492243c8eda16a7d1633e9dac"
     },
     {
       "slug": "prompt-templates",
-      "source": "upstream/pi/prompt-templates.md",
-      "target": "docs/pi/prompt-templates.md",
+      "source": "upstream/prompt-templates.md",
+      "target": "docs/prompt-templates.md",
       "sha256": "3ca3033678cd7f762d8bf4fff40e52e6c7fce3e5c6f24716105fa7fcbca60267"
     },
     {
       "slug": "providers",
-      "source": "upstream/pi/providers.md",
-      "target": "docs/pi/providers.md",
+      "source": "upstream/providers.md",
+      "target": "docs/providers.md",
       "sha256": "078ce3e4de8b1e2295decdceef9a5ac39c36ed09f1fc52d02340f40e9b9c8b66"
     },
     {
       "slug": "quickstart",
-      "source": "upstream/pi/quickstart.md",
-      "target": "docs/pi/quickstart.md",
+      "source": "upstream/quickstart.md",
+      "target": "docs/quickstart.md",
       "sha256": "d3d2ca438dc2fff747bae69deccf2bb512027825fe1c9b3a7b7f478f3c889850",
       "codeAdaptation": {
         "reason": "中文任务示例及 Windows 重装命令",
@@ -147,20 +147,20 @@
     },
     {
       "slug": "rpc-commands",
-      "source": "upstream/pi/rpc-commands.md",
-      "target": "docs/pi/rpc-commands.md",
+      "source": "upstream/rpc-commands.md",
+      "target": "docs/rpc-commands.md",
       "sha256": "a9b930a96292138e3f06dc9d1346294814eb481b83d77ac705e5047ff7abc2b9"
     },
     {
       "slug": "rpc-extension-ui",
-      "source": "upstream/pi/rpc-extension-ui.md",
-      "target": "docs/pi/rpc-extension-ui.md",
+      "source": "upstream/rpc-extension-ui.md",
+      "target": "docs/rpc-extension-ui.md",
       "sha256": "3c6f2c6edfc8b1ace6642343727aef97a7e9234c85509850921b52d6ff09a48e"
     },
     {
       "slug": "rpc",
-      "source": "upstream/pi/rpc.md",
-      "target": "docs/pi/rpc.md",
+      "source": "upstream/rpc.md",
+      "target": "docs/rpc.md",
       "sha256": "54e29df00e080c962df4fbb516dc441a9ce6805287bea61d45f3c99f92078446",
       "codeAdaptation": {
         "reason": "Python 示例保留命令确认处理",
@@ -169,104 +169,104 @@
     },
     {
       "slug": "sdk",
-      "source": "upstream/pi/sdk.md",
-      "target": "docs/pi/sdk.md",
+      "source": "upstream/sdk.md",
+      "target": "docs/sdk.md",
       "sha256": "30f78a074aee6ba2f60e534efcf1d1a7edd2a48b9e526662fd6aec82d13c5af1"
     },
     {
       "slug": "security",
-      "source": "upstream/pi/security.md",
-      "target": "docs/pi/security.md",
+      "source": "upstream/security.md",
+      "target": "docs/security.md",
       "sha256": "3b1e40a8d28b17c9eb7e496a7ba88fbe04665e3e6ae02873a58b943e325ad504"
     },
     {
       "slug": "session-format",
-      "source": "upstream/pi/session-format.md",
-      "target": "docs/pi/session-format.md",
+      "source": "upstream/session-format.md",
+      "target": "docs/session-format.md",
       "sha256": "c2e26cb0da0d72eab1f875ba19ac29d6c958314bc42302c0921d7c8afe4f8a0a"
     },
     {
       "slug": "sessions",
-      "source": "upstream/pi/sessions.md",
-      "target": "docs/pi/sessions.md",
+      "source": "upstream/sessions.md",
+      "target": "docs/sessions.md",
       "sha256": "9c2f3e11ec9ef40c404686f407aea4d7c60eb22848c3fa3ef26d6f79b2ee62cd"
     },
     {
       "slug": "settings",
-      "source": "upstream/pi/settings.md",
-      "target": "docs/pi/settings.md",
+      "source": "upstream/settings.md",
+      "target": "docs/settings.md",
       "sha256": "53a5508bc3fdf29d042fdc05eb89470d86242d01f3fa3fe227be6a420688f721"
     },
     {
       "slug": "shell-aliases",
-      "source": "upstream/pi/shell-aliases.md",
-      "target": "docs/pi/shell-aliases.md",
+      "source": "upstream/shell-aliases.md",
+      "target": "docs/shell-aliases.md",
       "sha256": "1c848606206e42fdc603d0d3f0bbba19919bd88b2ed5df4242b3c2ff562882e6"
     },
     {
       "slug": "skills",
-      "source": "upstream/pi/skills.md",
-      "target": "docs/pi/skills.md",
+      "source": "upstream/skills.md",
+      "target": "docs/skills.md",
       "sha256": "33ec6c9d030d08e738d94a5273bf0f2f0bee3f6d7cfb776b356a14c0dd04d89f"
     },
     {
       "slug": "slash-commands",
-      "source": "upstream/pi/slash-commands.md",
-      "target": "docs/pi/slash-commands.md",
+      "source": "upstream/slash-commands.md",
+      "target": "docs/slash-commands.md",
       "sha256": "8d44fc21253e7f0cdd468d0484e6a6ed50cc90f3e2b639d9e804a00f1ea93080"
     },
     {
       "slug": "subscriptions",
-      "source": "upstream/pi/subscriptions.md",
-      "target": "docs/pi/subscriptions.md",
+      "source": "upstream/subscriptions.md",
+      "target": "docs/subscriptions.md",
       "sha256": "c21f08937cd4bad43fc40aeffd10366254a970f1f58ec978c037b9d525c83b7b"
     },
     {
       "slug": "terminal-setup",
-      "source": "upstream/pi/terminal-setup.md",
-      "target": "docs/pi/terminal-setup.md",
+      "source": "upstream/terminal-setup.md",
+      "target": "docs/terminal-setup.md",
       "sha256": "0fd10e0260b49e0c04b508d4b0eb4e9e0b8982311a0e5129927402d510614e3a"
     },
     {
       "slug": "termux",
-      "source": "upstream/pi/termux.md",
-      "target": "docs/pi/termux.md",
+      "source": "upstream/termux.md",
+      "target": "docs/termux.md",
       "sha256": "1b0687157f2384385d07800ec23e6c225ef28fbf6648f55453cc7ce62f4c64ea"
     },
     {
       "slug": "themes",
-      "source": "upstream/pi/themes.md",
-      "target": "docs/pi/themes.md",
+      "source": "upstream/themes.md",
+      "target": "docs/themes.md",
       "sha256": "6f11eb43ca6dad4c71bcfa2fc72ac13c013e3cb9383688b88923e0139b2d097c"
     },
     {
       "slug": "tmux",
-      "source": "upstream/pi/tmux.md",
-      "target": "docs/pi/tmux.md",
+      "source": "upstream/tmux.md",
+      "target": "docs/tmux.md",
       "sha256": "cba8048064e0f3322d5b693b5e7b50a0d17c2e0af2aabc59285eb6024775b7d4"
     },
     {
       "slug": "tui",
-      "source": "upstream/pi/tui.md",
-      "target": "docs/pi/tui.md",
+      "source": "upstream/tui.md",
+      "target": "docs/tui.md",
       "sha256": "5fecd255d262bb2bb0746f0256c36aa6bdf686f8832bc2e7df180b78bb3f8181"
     },
     {
       "slug": "usage",
-      "source": "upstream/pi/usage.md",
-      "target": "docs/pi/usage.md",
+      "source": "upstream/usage.md",
+      "target": "docs/usage.md",
       "sha256": "6dfe7446c81d601d5ebef5769523115229f802da364fe90fcdf96e322ae9fbcd"
     },
     {
       "slug": "virtual-models",
-      "source": "upstream/pi/virtual-models.md",
-      "target": "docs/pi/virtual-models.md",
+      "source": "upstream/virtual-models.md",
+      "target": "docs/virtual-models.md",
       "sha256": "5ab04dee3b3712b317522bb0784e28a3fef2e6b7fe1aeb1c1ca27778685a38f7"
     },
     {
       "slug": "windows",
-      "source": "upstream/pi/windows.md",
-      "target": "docs/pi/windows.md",
+      "source": "upstream/windows.md",
+      "target": "docs/windows.md",
       "sha256": "65433b9fe5bb3186e8bd469c4e599d03cffdf4ec4f5534ad19cb972f5d4f3070"
     }
   ]

@@ -1,7 +1,7 @@
 import { removeBase, useLocation, withBase } from '@rspress/core/runtime';
 import { Layout as DefaultLayout, Link, NavList, type LayoutProps } from '@rspress/core/theme-original';
-import { DocumentSwitcher } from '../shared/DocumentSwitcher';
-import { projectForPath, projectNavigation } from '../shared/projects.mjs';
+import { DocumentSwitcher } from './DocumentSwitcher';
+import { projectForPath, projectNavigation } from '../projects/registry.mjs';
 
 export * from '@rspress/core/theme-original';
 

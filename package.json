@@ -7,7 +7,7 @@
     "node": ">=22.12.0"
   },
   "scripts": {
-    "dev": "rspress dev --host 127.0.0.1",
+    "dev": "node scripts/dev.mjs",
     "build": "npm run typecheck && node scripts/verify.mjs && rspress build",
     "typecheck": "tsc --noEmit",
     "verify": "node scripts/verify.mjs",

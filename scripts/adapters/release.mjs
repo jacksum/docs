@@ -1,12 +1,9 @@
 import assert from 'node:assert/strict';
 import { readFile, readdir } from 'node:fs/promises';
-import { fileURLToPath } from 'node:url';
+import { projectRoot } from '../projects.mjs';
 import { resolve } from 'node:path';
-import { parse, walk, headings, sha256 } from './markdown.mjs';
-import { pageMetadata } from './page-metadata.mjs';
-
-const root = fileURLToPath(new URL('../', import.meta.url));
-const read = (path) => readFile(resolve(root, path), 'utf8');
+import { parse, walk, headings, sha256 } from '../markdown.mjs';
+import { pageMetadata } from '../page-metadata.mjs';
 
 function signature(text) {
   const result = { code: [], headings: [], tables: [], lists: [] };
@@ -19,9 +16,11 @@ function signature(text) {
   return result;
 }
 
-export async function verifyPi() {
-  const manifest = JSON.parse(await read('pi-source-manifest.json'));
-  const upstreamDirectory = JSON.parse(await read('upstream/pi/docs.json'));
+export async function verify(project) {
+  const root = projectRoot(project.id);
+  const read = (path) => readFile(resolve(root, path), 'utf8');
+  const manifest = JSON.parse(await read('source-manifest.json'));
+  const upstreamDirectory = JSON.parse(await read('upstream/docs.json'));
   const officialFiles = [];
   function visit(value) {
     if (!value || typeof value !== 'object') return;
@@ -33,16 +32,17 @@ export async function verifyPi() {
   }
   visit(upstreamDirectory);
   assert.deepEqual(manifest.pages.map(({ slug }) => slug).sort(), officialFiles.sort(), 'Pi source manifest does not match the official directory');
-  const files = (await readdir(resolve(root, 'docs/pi'))).filter((name) => name.endsWith('.md')).sort();
+  const files = (await readdir(resolve(root, 'docs'))).filter((name) => name.endsWith('.md')).sort();
   assert.deepEqual(files, [...officialFiles, 'translation'].map((slug) => `${slug}.md`).sort(), 'Missing or extra Pi pages');
-  const notice = await read('docs/pi/translation.md');
+  const notice = await read('docs/translation.md');
   assert.ok(notice.includes(manifest.version) && notice.includes(manifest.commit), 'Pi translation version is stale');
-  const license = await read('upstream/pi/LICENSE');
+  const license = await read('upstream/LICENSE');
   for (const line of license.split('\n').filter((line) => line.startsWith('Copyright'))) {
     assert.ok(notice.includes(line), 'Pi translation notice must retain current upstream copyright');
   }
-  const projects = await read('shared/projects.mjs');
-  assert.ok(projects.includes(manifest.version), 'Pi switcher version is stale');
+  const revisions = JSON.parse(await read('translation-manifest.json'));
+  assert.deepEqual(revisions.pages, manifest.pages.map(({ slug, sha256 }) => ({ slug, sourceSha256: sha256 })), 'Translation revisions do not match the release snapshot');
+  assert.ok(project.description.includes(manifest.version), 'Project switcher version is stale');
   for (const page of manifest.pages) {
     const source = await read(page.source);
     const translated = await read(page.target);
@@ -67,5 +67,3 @@ export async function verifyPi() {
   }
   console.log(`Pi verified: ${manifest.version}, ${manifest.pages.length} source pages; source hashes, structure, code and original anchors match`);
 }
-
-if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) await verifyPi();

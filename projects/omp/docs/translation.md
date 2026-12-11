@@ -8,7 +8,7 @@ description: "OMP 官网文档的非官方简体中文翻译说明，包含翻�
 
 ## 翻译版本
 
-当前译文基于 **2026-12-07（UTC）的 OMP 官网文档快照**。抓取时间见[来源清单](https://github.com/jacksum/docs/blob/main/source-manifest.json)的 `fetchedAt` 字段；各页译文对应的原文 SHA-256 见[翻译版本清单](https://github.com/jacksum/docs/blob/main/translation-manifest.json)。
+当前译文基于 **2026-12-07（UTC）的 OMP 官网文档快照**。抓取时间见[来源清单](https://github.com/jacksum/docs/blob/main/projects/omp/source-manifest.json)的 `fetchedAt` 字段；各页译文对应的原文 SHA-256 见[翻译版本清单](https://github.com/jacksum/docs/blob/main/projects/omp/translation-manifest.json)。
 
 此处的版本标识是官网文档快照日期，不是 OMP 软件发布版本号。来源清单未记录对应的软件版本号，无法据此确认译文适用于某个特定发行版。官网后续内容可能与此快照不同。
 
@@ -20,7 +20,7 @@ description: "OMP 官网文档的非官方简体中文翻译说明，包含翻�
 
 译文由 AI 辅助生成，经过结构、代码、链接和构建检查，尚未经逐句人工审校。结构检查不能保证语义完全准确。
 
-[原文快照](https://github.com/jacksum/docs/tree/main/upstream)保存在仓库中。来源清单还记录每页的官网地址与原文 SHA-256。官网变更后，需核对差异并同步译文。
+[原文快照](https://github.com/jacksum/docs/tree/main/projects/omp/upstream)保存在仓库中。来源清单还记录每页的官网地址与原文 SHA-256。官网变更后，需核对差异并同步译文。
 
 ## 术语
 

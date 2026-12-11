@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { navigationData, verifyNavigation } from './navigation.mjs';
 
-const manifest = JSON.parse(await readFile(new URL('../source-manifest.json', import.meta.url), 'utf8'));
+const manifest = JSON.parse(await readFile(new URL('../projects/omp/source-manifest.json', import.meta.url), 'utf8'));
 
 test('native sidebar uses section headings and flat files in official order', () => {
   const meta = navigationData(manifest)['_meta.json'];

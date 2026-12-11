@@ -3,6 +3,8 @@ import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseDocument, isMap } from 'yaml';
 import { headings, parse, stripTranslationNotice, textContent } from './markdown.mjs';
+import { projects } from '../projects/registry.mjs';
+import { projectRoot } from './projects.mjs';
 
 export function pageMetadata(markdown) {
   const header = parse(markdown).children.find((node) => node.type === 'yaml');
@@ -63,14 +65,18 @@ export function withDescription(markdown) {
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const root = fileURLToPath(new URL('../', import.meta.url));
+  const selected = process.argv[2] ? projects.filter(({ id }) => id === process.argv[2]) : projects;
+  if (!selected.length) throw new Error(`Unknown project: ${process.argv[2]}`);
   let changed = 0;
-  for (const name of await readdir(resolve(root, 'docs'))) {
-    if (!/\.mdx?$/.test(name)) continue;
-    const path = resolve(root, 'docs', name);
-    const markdown = await readFile(path, 'utf8');
-    const output = withDescription(markdown);
-    if (output !== markdown) { await writeFile(path, output); changed++; }
+  for (const project of selected) {
+    const root = projectRoot(project.id);
+    for (const name of await readdir(resolve(root, 'docs'))) {
+      if (!/\.mdx?$/.test(name)) continue;
+      const path = resolve(root, 'docs', name);
+      const markdown = await readFile(path, 'utf8');
+      const output = withDescription(markdown);
+      if (output !== markdown) { await writeFile(path, output); changed++; }
+    }
   }
   console.log(`Added source-backed description frontmatter to ${changed} pages`);
 }

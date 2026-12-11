@@ -29,10 +29,10 @@ test('does not reinterpret quotes after body text or on non-official pages', () 
 });
 
 test('all official pages have exactly one description promoted, with every other block preserved', async () => {
-  const manifest = JSON.parse(await readFile(new URL('../source-manifest.json', import.meta.url), 'utf8'));
+  const manifest = JSON.parse(await readFile(new URL('../projects/omp/source-manifest.json', import.meta.url), 'utf8'));
   const apply = remarkPageDescription({ slugs: manifest.pages.map(({ slug }) => slug) });
   for (const page of manifest.pages) {
-    const tree = parse(await readFile(new URL(`../${page.target}`, import.meta.url), 'utf8'));
+    const tree = parse(await readFile(new URL(`../projects/omp/${page.target}`, import.meta.url), 'utf8'));
     const quotes = tree.children.filter((node) => node.type === 'blockquote');
     const before = structuredClone(tree);
     apply(tree, { path: page.target });

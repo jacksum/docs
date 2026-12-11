@@ -1,10 +1,10 @@
 import { createHash } from 'node:crypto';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
-import { fileURLToPath } from 'node:url';
+import { projectRoot } from './projects.mjs';
 import { resolve } from 'node:path';
 import { navigationChanged, parseOfficialDirectory } from './upstream-directory.mjs';
 
-const root = fileURLToPath(new URL('../', import.meta.url));
+const root = projectRoot('omp');
 const origin = 'https://omp.sh';
 const check = process.argv.includes('--check');
 const sha256 = (text) => createHash('sha256').update(text).digest('hex');

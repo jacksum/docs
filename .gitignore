@@ -2,6 +2,7 @@
 /doc_build/
 /.translation-work/
 /.rspress/
+/.rspress-content/
 .env
 .env.*
 *.log

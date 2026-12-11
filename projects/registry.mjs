@@ -1,6 +1,7 @@
 export const projects = [
   {
     id: 'pi',
+    sourceType: 'release',
     label: 'Pi 中文文档',
     description: '可扩展的终端智能体 · v1.9.0',
     link: '/pi/',
@@ -10,6 +11,7 @@ export const projects = [
   },
   {
     id: 'omp',
+    sourceType: 'omp-website',
     label: 'Oh My Pi 中文文档',
     description: '内置子代理和开发工具',
     link: '/',
@@ -20,7 +22,8 @@ export const projects = [
 ];
 
 export function projectForPath(pathname) {
-  return projects.find(({ id }) => id === (/^\/pi(?:\/|\.html$|$)/.test(pathname) ? 'pi' : 'omp'));
+  return [...projects].sort((a, b) => b.link.length - a.link.length)
+    .find(({ link }) => link === '/' || pathname === link.slice(0, -1) || pathname.startsWith(link));
 }
 
 export function projectNavigation(project) {

@@ -1,12 +1,12 @@
 import assert from 'node:assert/strict';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { projectRoot } from './projects.mjs';
 import { renderTranslation, sha256, structure } from './markdown.mjs';
 import { withDescription } from './page-metadata.mjs';
 import { writeNavigation } from './navigation.mjs';
 
-const root = fileURLToPath(new URL('../', import.meta.url));
+const root = projectRoot('omp');
 const input = process.argv[2];
 if (!input) throw new Error('Usage: node scripts/import-translations.mjs <translated-markdown-directory> [slug ...]');
 const directory = resolve(input);

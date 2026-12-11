@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { withBase } from '@rspress/core/runtime';
-import { projects } from './projects.mjs';
+import { projects } from '../projects/registry.mjs';
 import './document-switcher.css';
 
 const gridIcon = (

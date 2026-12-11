@@ -2,13 +2,13 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile, readdir } from 'node:fs/promises';
 import { pageMetadata } from './page-metadata.mjs';
-import { projects, projectForPath, projectNavigation } from '../shared/projects.mjs';
+import { projects, projectForPath, projectNavigation } from '../projects/registry.mjs';
 import { documentationSidebar } from './sidebar.mjs';
-import { verifyPi } from './verify-pi.mjs';
+import { verify as verifyRelease } from './adapters/release.mjs';
 
-const manifest = JSON.parse(await readFile(new URL('../pi-source-manifest.json', import.meta.url), 'utf8'));
+const manifest = JSON.parse(await readFile(new URL('../projects/pi/source-manifest.json', import.meta.url), 'utf8'));
 
-const root = new URL('../docs/pi/', import.meta.url);
+const root = new URL('../projects/pi/docs/', import.meta.url);
 
 test('Pi snapshot keeps every page in its own flat sidebar', async () => {
   const files = (await readdir(root)).filter((name) => name.endsWith('.md')).sort();
@@ -25,7 +25,7 @@ test('Pi snapshot keeps every page in its own flat sidebar', async () => {
 });
 
 test('Pi sidebar routes stay within the Pi documentation', async () => {
-  const sidebar = documentationSidebar('pi');
+  const sidebar = documentationSidebar(projects.find(({ id }) => id === 'pi'));
   const pages = sidebar.filter(({ link }) => link);
   assert.equal(pages.length, manifest.pages.length + 1);
   assert.ok(pages.every(({ link }) => link.startsWith('/pi/')));
@@ -42,7 +42,7 @@ test('Pi retains the pinned upstream provenance and its separate copyright', asy
 });
 
 test('Pi translations match the pinned release source and documented examples', async () => {
-  await verifyPi();
+  await verifyRelease(projects.find(({ id }) => id === 'pi'));
 });
 
 test('document switcher keeps both entry points and page-specific navigation', () => {
