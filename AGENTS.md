@@ -1,6 +1,6 @@
 # 翻译与维护约定
 
-本文件适用于整个仓库。操作命令、目录用途和同步流程见 [README.md](./README.md)。修改技术文档前加载 `technical-writer:technical-writing` skill；修改本文件前加载 `writing-for-agents` skill。
+本文件适用于整个仓库。操作命令、目录用途和同步流程见 [README.md](./README.md)。修改本文件前加载 `writing-for-agents` skill。
 
 ## 翻译说明集中管理
 
