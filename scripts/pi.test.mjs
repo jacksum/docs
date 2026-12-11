@@ -46,19 +46,19 @@ test('Pi translations match the pinned release source and documented examples', 
 });
 
 test('document switcher keeps both entry points and page-specific navigation', () => {
-  assert.deepEqual(projects.map(({ link }) => link), ['/pi/', '/']);
+  assert.deepEqual(projects.map(({ link }) => link), ['/pi/', '/omp/']);
   for (const path of ['/pi/', '/pi/quickstart.html', '/pi/extensions']) {
     assert.equal(projectForPath(path).id, 'pi');
   }
-  for (const path of ['/', '/quickstart.html', '/privacy.html']) {
+  for (const path of ['/omp/', '/omp/quickstart.html', '/omp/privacy.html']) {
     assert.equal(projectForPath(path).id, 'omp');
   }
   assert.deepEqual(projectNavigation(projectForPath('/pi/')), [
     { text: '快速入门', link: '/pi/quickstart.html' },
     { text: '官网原文', link: 'https://docs.pi.dev/latest/' },
   ]);
-  assert.deepEqual(projectNavigation(projectForPath('/')), [
-    { text: '快速入门', link: '/quickstart.html' },
+  assert.deepEqual(projectNavigation(projectForPath('/omp/')), [
+    { text: '快速入门', link: '/omp/quickstart.html' },
     { text: '官网原文', link: 'https://omp.sh/docs' },
   ]);
 });

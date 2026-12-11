@@ -28,7 +28,7 @@ export function prepareSite() {
     if (!/^\/(?:[a-z0-9-]+\/)*$/.test(project.link)) throw new Error(`Invalid project route: ${project.link}`);
     include(resolve(projectRoot(project.id), 'docs'), project.link.slice(1));
   }
-  include(resolve(repoRoot, 'site/public'), 'public');
+  include(resolve(repoRoot, 'site'), '');
   for (const path of filesIn(siteRoot)) if (!planned.has(path)) rmSync(path);
   for (const [destination, source] of planned) {
     if (!destination.startsWith(`${siteRoot}${sep}`)) throw new Error(`Path outside site root: ${destination}`);

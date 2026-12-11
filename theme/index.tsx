@@ -7,23 +7,23 @@ export * from '@rspress/core/theme-original';
 
 export function Layout({ beforeNavTitle, afterRightNavItems, ...props }: LayoutProps) {
   const { pathname } = useLocation();
-  const project = projectForPath(removeBase(pathname))!;
+  const project = projectForPath(removeBase(pathname));
 
   return (
     <DefaultLayout
       {...props}
-      beforeNavTitle={<>{beforeNavTitle}<DocumentSwitcher key={project.id} current={project.id} /></>}
+      beforeNavTitle={<>{beforeNavTitle}<DocumentSwitcher key={project?.id ?? 'home'} current={project?.id ?? ''} /></>}
       navTitle={
         <div className="rp-nav__title">
-          <Link href={project.link} className="rp-nav__title__link">
-            <div className="rp-nav__title__logo">
+          <Link href={project?.link ?? '/'} className="rp-nav__title__link">
+            {project && <div className="rp-nav__title__logo">
               <img src={withBase(project.icon)} alt="" className="rspress-logo rp-nav__title__logo-image" />
-            </div>
-            <span>{project.label}</span>
+            </div>}
+            <span>{project?.label ?? 'docs-translate'}</span>
           </Link>
         </div>
       }
-      afterRightNavItems={<><NavList items={projectNavigation(project)} />{afterRightNavItems}</>}
+      afterRightNavItems={<>{project && <NavList items={projectNavigation(project)} />}{afterRightNavItems}</>}
     />
   );
 }

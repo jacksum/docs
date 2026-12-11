@@ -8,7 +8,7 @@ import remarkPageDescription from './scripts/remark-page-description.mjs';
 import { documentationSidebar } from './scripts/sidebar.mjs';
 
 prepareSite();
-const defaultProject = projectForPath('/')!;
+const defaultProject = projects[0];
 
 export default defineConfig({
   root: siteRoot,
@@ -28,7 +28,7 @@ export default defineConfig({
     link: { checkDeadLinks: true, checkAnchors: false },
     remarkPlugins: [[remarkPageDescription, {
       slugs: publishedPages().filter(({ project, url }) => project.sourceType === 'omp-website' && url)
-        .map(({ route }) => route.slice(1)),
+        .map(({ route }) => route.split('/').at(-1)),
     }]],
   },
   search: { searchHooks: resolve('theme/search-hooks.mjs') },
@@ -50,7 +50,8 @@ export default defineConfig({
             await retainLicense(path);
           } else if (/\.(html|md)$/.test(entry.name)) {
             const route = `/${relative(outDir, path).split(sep).join('/')}`;
-            const notice = projectLicense(projectForPath(route)!);
+            const project = projectForPath(route);
+            const notice = project ? projectLicense(project) : (await readFile('LICENSE', 'utf8')).trimEnd();
             if (notice.includes('-->')) throw new Error('Cannot embed license as an HTML comment');
             const content = await readFile(path, 'utf8');
             if (entry.name.endsWith('.html')) {

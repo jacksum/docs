@@ -9,7 +9,7 @@ import { projectForPath } from '../projects/registry.mjs';
 import { repoRoot, publishedPages, projectLicense } from './projects.mjs';
 
 const output = resolve(repoRoot, 'doc_build');
-const pages = publishedPages();
+const pages = [...publishedPages(), { route: '/index', targetPath: resolve(repoRoot, 'site/index.md') }];
 const base = '/docs/';
 const origin = 'https://jacksum.github.io';
 const routeFor = (path) => `/${relative(output, path).split(sep).join('/')}`;
@@ -34,7 +34,8 @@ const html = new Map();
 for (const path of files.filter((file) => file.endsWith('.html'))) {
   const document = await readFile(path, 'utf8');
   const project = projectForPath(routeFor(path));
-  assert.ok(document.includes(projectLicense(project)), `${relative(output, path)}: missing upstream copyright and license`);
+  const license = project ? projectLicense(project) : (await readFile(resolve(repoRoot, 'LICENSE'), 'utf8')).trimEnd();
+  assert.ok(document.includes(license), `${relative(output, path)}: missing upstream copyright and license`);
   assert.ok(!document.includes('翻译文档已下线'), `${path}: obsolete notice`);
   const ids = new Set(), links = [], descriptions = [], metaDescriptions = [], sidebarLinks = [];
   visit(parse(document), (node) => {
@@ -55,7 +56,7 @@ for (const path of files.filter((file) => file.endsWith('.html'))) {
     if (node.tagName === 'link' && attrs.href) links.push(attrs.href);
     if ((node.tagName === 'script' || node.tagName === 'img') && attrs.src) links.push(attrs.src);
   });
-  if (!path.endsWith(`${sep}404.html`)) {
+  if (project && !path.endsWith(`${sep}404.html`)) {
     assert.ok(sidebarLinks.length > 0, `${relative(output, path)}: missing sidebar`);
     assert.ok(sidebarLinks.every((link) => projectForPath(link.slice(base.length - 1))?.id === project.id), `${relative(output, path)}: sidebar points to the other project`);
     assert.ok(links.includes(`${base.slice(0, -1)}${project.quickstart}`), `${relative(output, path)}: missing project quickstart`);
@@ -70,7 +71,7 @@ for (const page of pages) {
   assert.match(html.get(path).document, /lang="zh/);
   const { description } = pageMetadata(await readFile(page.targetPath, 'utf8'));
   assert.deepEqual(html.get(path).metaDescriptions, [description], `${page.route}: rendered description does not match frontmatter`);
-  if (page.project.sourceType === 'omp-website' && page.url) {
+  if (page.project?.sourceType === 'omp-website' && page.url) {
     assert.deepEqual(html.get(path).descriptions, ['p'], `${page.route}: page description must render as a paragraph`);
   }
   if (page.sourcePath) {
@@ -105,7 +106,7 @@ assert.ok((await stat(resolve(output, 'index.html'))).size > 10_000, 'Overview i
 const searchFile = files.find((file) => /search.*\.json$/.test(file));
 assert.ok(searchFile, 'Missing local search index');
 const index = JSON.parse(await readFile(searchFile, 'utf8'));
-assert.equal(index.length, pages.length, 'Search does not cover every published page');
+assert.equal(index.length, pages.filter(({ project }) => project).length, 'Search does not cover every documentation page');
 for (const entry of index) {
   const route = htmlLink(entry.routePath);
   const file = resolve(output, route.endsWith('/') ? `${route.slice(1)}index.html` : route.replace(/^\//, ''));

@@ -14,9 +14,9 @@ export const projects = [
     sourceType: 'omp-website',
     label: 'Oh My Pi 中文文档',
     description: '内置子代理和开发工具',
-    link: '/',
+    link: '/omp/',
     icon: '/omp-official.svg',
-    quickstart: '/quickstart.html',
+    quickstart: '/omp/quickstart.html',
     official: 'https://omp.sh/docs',
   },
 ];

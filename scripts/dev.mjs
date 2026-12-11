@@ -7,7 +7,7 @@ import { projectRoot, repoRoot } from './projects.mjs';
 
 prepareSite();
 let timer;
-const watchers = [...projects.map(({ id }) => resolve(projectRoot(id), 'docs')), resolve(repoRoot, 'site/public')]
+const watchers = [...projects.map(({ id }) => resolve(projectRoot(id), 'docs')), resolve(repoRoot, 'site')]
   .map((directory) => watch(directory, { recursive: true }, () => {
     clearTimeout(timer);
     timer = setTimeout(() => {

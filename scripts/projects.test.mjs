@@ -35,16 +35,17 @@ test('assembly preserves every source page and published route and removes stale
   prepareSite();
   await assert.rejects(stat(stale), { code: 'ENOENT' });
   assert.ok((await stat(resolve(siteRoot, 'public/.nojekyll'))).isFile());
-  const rootPage = publishedPages().find(({ route }) => route === '/index');
+  await assert.rejects(stat(resolve(siteRoot, 'acp.md')), { code: 'ENOENT' });
+  assert.ok((await stat(resolve(siteRoot, 'omp/index.md'))).isFile());
   const before = (await stat(resolve(siteRoot, 'index.md'))).mtimeMs;
   prepareSite();
   assert.equal((await stat(resolve(siteRoot, 'index.md'))).mtimeMs, before, 'Unchanged pages should not trigger HMR');
-  assert.equal(rootPage.project.id, 'omp');
 });
 
 test('project selection uses longest route prefix without mistaking similarly named paths', () => {
   assert.equal(projectForPath('/pi/sdk.html').id, 'pi');
-  assert.equal(projectForPath('/pine/example.html').id, 'omp');
-  assert.equal(projectForPath('/').id, 'omp');
+  assert.equal(projectForPath('/pine/example.html'), undefined);
+  assert.equal(projectForPath('/'), undefined);
+  assert.equal(projectForPath('/omp/acp.html').id, 'omp');
   assert.throws(() => projectRoot('../outside'), /Unknown documentation project/);
 });
