@@ -63,6 +63,7 @@ export async function verifyPi() {
     const { description } = pageMetadata(translated);
     assert.ok(typeof description === 'string' && description.trim(), `${page.slug}: missing description`);
     assert.ok(!/TODO_TRANSLATE|\[翻译待补\]/.test(translated), `${page.slug}: unfinished translation`);
+    assert.ok(!/翻译说明|本文档为版本快照|本文对应|本站译自|非官方.*翻译/.test(translated), `${page.slug}: translation notices belong only on translation.md`);
   }
   console.log(`Pi verified: ${manifest.version}, ${manifest.pages.length} source pages; source hashes, structure, code and original anchors match`);
 }

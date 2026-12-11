@@ -141,8 +141,8 @@
       "target": "docs/pi/quickstart.md",
       "sha256": "d3d2ca438dc2fff747bae69deccf2bb512027825fe1c9b3a7b7f478f3c889850",
       "codeAdaptation": {
-        "reason": "固定版本安装说明、中文任务示例及 Windows 重装命令",
-        "sha256": "7445c5033357424fa2edef8ac50b7a91ab197e7fdb3f9a492a90f1c535684f42"
+        "reason": "中文任务示例及 Windows 重装命令",
+        "sha256": "fb623d05fa08f53d0430bbc8e16ffad4b843a6f65fa0fe95173d2ff7147c26f3"
       }
     },
     {
