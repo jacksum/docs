@@ -1,4 +1,4 @@
-# Pi / OMP 中文文档
+# docs-translate
 
 本站收录 Pi 和 Oh My Pi 的非官方简体中文文档：
 
