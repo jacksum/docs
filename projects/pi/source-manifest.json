@@ -7,7 +7,24 @@
       "slug": "cli-integration",
       "source": "upstream/cli-integration.md",
       "target": "docs/cli-integration.md",
-      "sha256": "edf8e723a70b4c3c40275db0391219e55d30597936212a9cfdef33963dd37f93"
+      "sha256": "edf8e723a70b4c3c40275db0391219e55d30597936212a9cfdef33963dd37f93",
+      "structureAdaptation": {
+        "reason": "保留已有译文对 RPC 命令确认、data.disposition 和失败响应的补充说明，其余差异为标识符代码格式。",
+        "inlineCode": {
+          "remove": [],
+          "add": [
+            "\"handled\"",
+            "\"queued\"",
+            "\"started\"",
+            "agent_settled",
+            "data.disposition",
+            "data.disposition",
+            "id",
+            "id",
+            "success: false"
+          ]
+        }
+      }
     },
     {
       "slug": "cli",
@@ -25,7 +42,23 @@
       "slug": "compaction",
       "source": "upstream/compaction.md",
       "target": "docs/compaction.md",
-      "sha256": "b5b23d10bb86d8ab32b67f80a7e57febd953222c6da6fd422ae91d232ef28faf"
+      "sha256": "b5b23d10bb86d8ab32b67f80a7e57febd953222c6da6fd422ae91d232ef28faf",
+      "structureAdaptation": {
+        "reason": "已有译文将摘要字段名与 token 配置键标为行内代码，原文对应词汇为普通文本。",
+        "inlineCode": {
+          "remove": [],
+          "add": [
+            "Constraints & Preferences",
+            "Critical Context",
+            "Goal",
+            "Key Decisions",
+            "Next Steps",
+            "Progress",
+            "keepRecentTokens",
+            "reserveTokens"
+          ]
+        }
+      }
     },
     {
       "slug": "configuration",
@@ -55,7 +88,46 @@
       "slug": "extensions",
       "source": "upstream/extensions.md",
       "target": "docs/extensions.md",
-      "sha256": "7b0749f408b350f4583bcacea9defa1128503f011c08a420972b662ac75161db"
+      "sha256": "7b0749f408b350f4583bcacea9defa1128503f011c08a420972b662ac75161db",
+      "structureAdaptation": {
+        "reason": "已有译文将工具名、文件名和布尔值标为行内代码；并将同一示例中三次 foo.ts 合并为两次，保留并发覆盖含义。",
+        "inlineCode": {
+          "remove": [
+            "foo.ts"
+          ],
+          "add": [
+            "!",
+            "\"off\"",
+            "@",
+            "@",
+            "agent_settled",
+            "bash.ts",
+            "dynamic-tools.ts",
+            "edit.ts",
+            "find.ts",
+            "grep",
+            "grep",
+            "grep.ts",
+            "ls.ts",
+            "mcp.json",
+            "next()",
+            "pi.getThinkingLevel()",
+            "powershell.ts",
+            "read.ts",
+            "reload-runtime.ts",
+            "send-user-message.ts",
+            "ssh.ts",
+            "structured-output.ts",
+            "tool-execution.ts",
+            "tool-override.ts",
+            "true",
+            "true",
+            "true",
+            "truncated-tool.ts",
+            "write.ts"
+          ]
+        }
+      }
     },
     {
       "slug": "how-pi-works",
@@ -67,13 +139,28 @@
       "slug": "index",
       "source": "upstream/index.md",
       "target": "docs/index.md",
-      "sha256": "c107426e88eac570e9ecbea325cb45c2a6b778a324fd6e424bd032380a65614d"
+      "sha256": "c107426e88eac570e9ecbea325cb45c2a6b778a324fd6e424bd032380a65614d",
+      "structureAdaptation": {
+        "reason": "原文定制能力段落在译文中拆为两段。",
+        "paragraphs": 1
+      }
     },
     {
       "slug": "json",
       "source": "upstream/json.md",
       "target": "docs/json.md",
-      "sha256": "f103191816fdcf3627dfc98b89acad8a28eee737697130ddaeb2581131213543"
+      "sha256": "f103191816fdcf3627dfc98b89acad8a28eee737697130ddaeb2581131213543",
+      "structureAdaptation": {
+        "reason": "已有译文将原文普通文本中的布尔值标为行内代码。",
+        "inlineCode": {
+          "remove": [],
+          "add": [
+            "false",
+            "true",
+            "true"
+          ]
+        }
+      }
     },
     {
       "slug": "keybindings",
@@ -91,19 +178,219 @@
       "slug": "mcp",
       "source": "upstream/mcp.md",
       "target": "docs/mcp.md",
-      "sha256": "e47dc4ca9b6eafd405e7dbcb3685d53ac9766d8a9395badcef45438e1a6022d2"
+      "sha256": "e47dc4ca9b6eafd405e7dbcb3685d53ac9766d8a9395badcef45438e1a6022d2",
+      "structureAdaptation": {
+        "reason": "已有译文将 CIMD JSON 配置键 cimd 标为行内代码。",
+        "inlineCode": {
+          "remove": [],
+          "add": [
+            "cimd"
+          ]
+        }
+      }
     },
     {
       "slug": "message-types",
       "source": "upstream/message-types.md",
       "target": "docs/message-types.md",
-      "sha256": "4dc1befb84d59716cfa561a52c3208cd7b9805409258ae296ecf507c3128e7c6"
+      "sha256": "4dc1befb84d59716cfa561a52c3208cd7b9805409258ae296ecf507c3128e7c6",
+      "structureAdaptation": {
+        "reason": "已有译文将原文普通文本的 redacted 和 true 标为行内代码。",
+        "inlineCode": {
+          "remove": [],
+          "add": [
+            "redacted",
+            "true"
+          ]
+        }
+      }
     },
     {
       "slug": "models-configuration",
       "source": "upstream/models-configuration.md",
       "target": "docs/models-configuration.md",
-      "sha256": "cfc99eab9eb60002b1384443ec86cf48f48d1bda09f9811cfd35ca4f305c4cf0"
+      "sha256": "cfc99eab9eb60002b1384443ec86cf48f48d1bda09f9811cfd35ca4f305c4cf0",
+      "structureAdaptation": {
+        "reason": "已有译文将表格说明中的配置键、示例值和协议字段标为行内代码；HTML 转义的 thinking 标签还原后展示。",
+        "inlineCode": {
+          "remove": [],
+          "add": [
+            "\"!command\"",
+            "\"\"",
+            "\"$NAME\"",
+            "\"anthropic-messages\"",
+            "\"assets\"",
+            "\"baseten\"",
+            "\"chat-template\"",
+            "\"google-generative-ai\"",
+            "\"images\"",
+            "\"openai-completions\"",
+            "\"openai-responses\"",
+            "\"state-image-urls\"",
+            "\"thinking.budget\"",
+            "\"thinking.budget\"",
+            "\"thinking.effort\"",
+            "\"thinking.effort\"",
+            "\"thinking.enabled\"",
+            "\"thinking.enabled\"",
+            "\"thinking_budget\"",
+            "\"thinking_budget_tokens\"",
+            "\"thinking_token_budget\"",
+            "\"tools\": []",
+            "$var",
+            "$var",
+            "--model",
+            "--model",
+            "--scheduling-policy priority",
+            "0",
+            "<thinking>",
+            "Authorization: Bearer",
+            "TypeSafe-Danger-Zone-Images: true",
+            "additional_tools",
+            "api",
+            "api.anthropic.com",
+            "api.openai.com",
+            "api.openai.com",
+            "apiKey",
+            "apiKey",
+            "apiKey",
+            "assets",
+            "assets",
+            "auto",
+            "auto",
+            "auto",
+            "auto",
+            "baseUrl",
+            "baseUrl",
+            "baseUrl",
+            "baseUrl",
+            "cache_control",
+            "cache_control",
+            "cache_control",
+            "cache_control.ttl",
+            "cache_control.ttl: \"1h\"",
+            "chat_template_args",
+            "chat_template_kwargs",
+            "compat",
+            "configuration_update",
+            "developer",
+            "developer",
+            "developer",
+            "developer",
+            "disabled",
+            "disabled",
+            "eager_input_streaming",
+            "enabled",
+            "enabled",
+            "fallbacks",
+            "false",
+            "false",
+            "false",
+            "false",
+            "false",
+            "false",
+            "false",
+            "false",
+            "false",
+            "false",
+            "false",
+            "false",
+            "false",
+            "false",
+            "false",
+            "fine-grained-tool-streaming-2025-05-14",
+            "finish_reason",
+            "image_url",
+            "images",
+            "long",
+            "long",
+            "max_output_tokens",
+            "max_tokens",
+            "modelOverrides",
+            "models",
+            "name",
+            "null",
+            "openai",
+            "openai",
+            "openai",
+            "openai-codex-responses",
+            "openai-nosession",
+            "openai-nosession",
+            "openai-responses",
+            "openrouter",
+            "openrouter",
+            "openrouter",
+            "options.sessionId",
+            "options.sessionId",
+            "output_config.effort",
+            "priority",
+            "prompt_cache_key",
+            "prompt_cache_key",
+            "prompt_cache_key",
+            "prompt_cache_key",
+            "prompt_cache_options",
+            "prompt_cache_options.ttl: \"30m\"",
+            "prompt_cache_retention: \"24h\"",
+            "prompt_cache_retention: \"24h\"",
+            "provider",
+            "reasoning.effort",
+            "reasoning_content",
+            "reasoning_effort",
+            "samplingParams",
+            "samplingParams",
+            "samplingParams",
+            "samplingParams",
+            "session-id",
+            "session_id",
+            "short",
+            "short",
+            "stop",
+            "store",
+            "stream_options.include_usage",
+            "strict",
+            "supportsLongCacheRetention",
+            "supportsMidConvoSystemMessages",
+            "supportsMidConvoSystemMessages",
+            "system",
+            "system",
+            "system",
+            "system",
+            "system",
+            "temperature",
+            "thinking.type: adaptive",
+            "thinkingBudgets",
+            "thinkingFormat",
+            "thinkingFormat",
+            "thinkingTokenBudgetField",
+            "thinkingTokenBudgetField: \"thinking_token_budget\"",
+            "toolUse",
+            "tool_addition",
+            "tool_removal",
+            "tool_stream",
+            "tools[].eager_input_streaming",
+            "true",
+            "true",
+            "true",
+            "true",
+            "true",
+            "true",
+            "true",
+            "true",
+            "typesafe-system-one",
+            "x-client-request-id",
+            "x-client-request-id",
+            "x-client-request-id",
+            "x-client-request-id",
+            "x-session-affinity",
+            "x-session-affinity",
+            "x-session-affinity",
+            "x-session-affinity",
+            "x-session-id",
+            "x-session-id",
+            "x-session-id"
+          ]
+        }
+      }
     },
     {
       "slug": "models",
@@ -121,13 +408,38 @@
       "slug": "packages",
       "source": "upstream/packages.md",
       "target": "docs/packages.md",
-      "sha256": "f03ce96224985c1b0daac643cb6edc97a58701c492243c8eda16a7d1633e9dac"
+      "sha256": "f03ce96224985c1b0daac643cb6edc97a58701c492243c8eda16a7d1633e9dac",
+      "structureAdaptation": {
+        "reason": "已有译文将 Tab 与版本表达式标为行内代码，版本范围示例包含 @^1.2.3。",
+        "inlineCode": {
+          "remove": [],
+          "add": [
+            "@1.2.3",
+            "@^1.2.3",
+            "Tab"
+          ]
+        }
+      }
     },
     {
       "slug": "prompt-templates",
       "source": "upstream/prompt-templates.md",
       "target": "docs/prompt-templates.md",
-      "sha256": "3ca3033678cd7f762d8bf4fff40e52e6c7fce3e5c6f24716105fa7fcbca60267"
+      "sha256": "3ca3033678cd7f762d8bf4fff40e52e6c7fce3e5c6f24716105fa7fcbca60267",
+      "structureAdaptation": {
+        "reason": "已有译文将占位符 <angle brackets> 和 [square brackets] 本地化为 <尖括号>、[方括号]，并将 input 标为行内代码。",
+        "inlineCode": {
+          "remove": [
+            "<angle brackets>",
+            "[square brackets]"
+          ],
+          "add": [
+            "<尖括号>",
+            "[方括号]",
+            "input"
+          ]
+        }
+      }
     },
     {
       "slug": "providers",
@@ -143,19 +455,51 @@
       "codeAdaptation": {
         "reason": "中文任务示例及 Windows 重装命令",
         "sha256": "fb623d05fa08f53d0430bbc8e16ffad4b843a6f65fa0fe95173d2ff7147c26f3"
+      },
+      "structureAdaptation": {
+        "reason": "已有译文拆分安装说明和重装平台说明，共增加四个段落；代码例外另由 codeAdaptation 记录。",
+        "paragraphs": 4
       }
     },
     {
       "slug": "rpc-commands",
       "source": "upstream/rpc-commands.md",
       "target": "docs/rpc-commands.md",
-      "sha256": "a9b930a96292138e3f06dc9d1346294814eb481b83d77ac705e5047ff7abc2b9"
+      "sha256": "a9b930a96292138e3f06dc9d1346294814eb481b83d77ac705e5047ff7abc2b9",
+      "structureAdaptation": {
+        "reason": "已有译文链接显式指向对应文档的原始一级标题锚点。",
+        "links": {
+          "remove": [
+            "https://github.com/earendil-works/pi/blob/release/packages/coding-agent/docs/message-types.md",
+            "https://github.com/earendil-works/pi/blob/release/packages/coding-agent/docs/message-types.md",
+            "https://github.com/earendil-works/pi/blob/release/packages/coding-agent/docs/rpc.md"
+          ],
+          "add": [
+            "https://github.com/earendil-works/pi/blob/release/packages/coding-agent/docs/message-types.md#message-types",
+            "https://github.com/earendil-works/pi/blob/release/packages/coding-agent/docs/message-types.md#message-types",
+            "https://github.com/earendil-works/pi/blob/release/packages/coding-agent/docs/rpc.md#rpc-mode"
+          ]
+        }
+      }
     },
     {
       "slug": "rpc-extension-ui",
       "source": "upstream/rpc-extension-ui.md",
       "target": "docs/rpc-extension-ui.md",
-      "sha256": "3c6f2c6edfc8b1ace6642343727aef97a7e9234c85509850921b52d6ff09a48e"
+      "sha256": "3c6f2c6edfc8b1ace6642343727aef97a7e9234c85509850921b52d6ff09a48e",
+      "structureAdaptation": {
+        "reason": "已有译文将原文普通文本中的 UI 方法名与 id 标为行内代码。",
+        "inlineCode": {
+          "remove": [],
+          "add": [
+            "confirm",
+            "editor",
+            "id",
+            "input",
+            "select"
+          ]
+        }
+      }
     },
     {
       "slug": "rpc",
@@ -171,7 +515,18 @@
       "slug": "sdk",
       "source": "upstream/sdk.md",
       "target": "docs/sdk.md",
-      "sha256": "30f78a074aee6ba2f60e534efcf1d1a7edd2a48b9e526662fd6aec82d13c5af1"
+      "sha256": "30f78a074aee6ba2f60e534efcf1d1a7edd2a48b9e526662fd6aec82d13c5af1",
+      "structureAdaptation": {
+        "reason": "已有译文将内置扩展说明独立成段，并将 cwd 和 prompt() 标为行内代码。",
+        "paragraphs": 1,
+        "inlineCode": {
+          "remove": [],
+          "add": [
+            "cwd",
+            "prompt()"
+          ]
+        }
+      }
     },
     {
       "slug": "security",

@@ -5,7 +5,6 @@ import { projects, projectForPath } from './projects/registry.mjs';
 import { projectLicense, publishedPages, siteRoot } from './scripts/projects.mjs';
 import { prepareSite } from './scripts/prepare-site.mjs';
 import remarkPageDescription from './scripts/remark-page-description.mjs';
-import { documentationSidebar } from './scripts/sidebar.mjs';
 
 prepareSite();
 const defaultProject = projects[0];
@@ -27,14 +26,12 @@ export default defineConfig({
   markdown: {
     link: { checkDeadLinks: true, checkAnchors: false },
     remarkPlugins: [[remarkPageDescription, {
-      slugs: publishedPages().filter(({ project, url }) => project.sourceType === 'omp-website' && url)
-        .map(({ route }) => route.split('/').at(-1)),
+      paths: publishedPages().filter(({ project, url }) => project.sourceType === 'omp-website' && url)
+        .map(({ route }) => resolve(siteRoot, `${route.slice(1)}.md`)),
     }]],
   },
   search: { searchHooks: resolve('theme/search-hooks.mjs') },
   themeConfig: {
-    nav: [],
-    sidebar: Object.fromEntries(projects.map((project) => [project.link, documentationSidebar(project)])),
     socialLinks: [{ icon: 'github', mode: 'link', content: 'https://github.com/jacksum/docs' }],
     lastUpdated: false,
   },

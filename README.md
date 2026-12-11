@@ -53,9 +53,9 @@ projects/<id>/
 
 清单中的文件路径相对于各项目目录。`scripts/prepare-site.mjs` 根据注册信息组装 `.rspress-content/`；`rspress.config.ts` 以它为内容根。正文只有 `projects/<id>/docs/` 一份维护来源。
 
-源码目录与网址独立：OMP 使用 `/docs/omp/`，Pi 使用 `/docs/pi/`，`/docs/` 为文档选择首页。生成内容分别位于 `.rspress-content/omp/` 和 `.rspress-content/pi/`。侧边栏从各项目 `_meta.json` 生成，文档切换组件按当前路径选择标题、图标和链接。
+源码目录与网址独立：OMP 使用 `/docs/omp/`，Pi 使用 `/docs/pi/`，`/docs/` 为文档选择首页。生成内容分别位于 `.rspress-content/omp/` 和 `.rspress-content/pi/`。侧边栏由 Rspress 原生读取各项目 `_meta.json`，支持目录顺序和标签的热更新；文档切换组件按当前路径选择标题、图标和链接。
 
-新增项目时，建立上述目录并注册独立发布路径。校验通过 `scripts/verify.mjs` 按 `sourceType` 分派到 `scripts/adapters/`。现有适配器分别处理 OMP 官网与 Pi 发行版文档格式；不同来源格式需新增适配器，不能仅改项目名称。站点组装、主题、许可证保留及产物检查共用项目注册信息。
+新增项目时，建立上述目录并注册独立发布路径。校验通过 `scripts/verify.mjs` 按 `sourceType` 分派到 `scripts/adapters/`。现有适配器分别处理 OMP 官网与 Pi 发行版文档格式；不同来源格式需新增适配器，不能仅改项目名称。站点组装、首页入口、主题、许可证保留及产物检查共用项目注册信息。首页按钮由注册表生成，`site/index.md` 只维护页面文案。
 
 ## 同步 OMP 官网
 
@@ -66,7 +66,9 @@ npm run check:upstream
 npm run sync:upstream
 ```
 
-检查命令不修改快照。同步后，根据差异翻译新增和变更页面，将译文存入临时目录，文件名与官网 slug 一致；保留 Markdown 结构与代码。
+检查命令不修改快照。同步命令先下载全部页面，再暂存并替换原文与清单；下载失败保留原状态，替换失败则回滚。写入期间使用项目内的 `.sync-lock` 防止冲突。若异常中断留下锁或备份，先确认没有同步进程并核对备份再处理，不直接删除恢复数据。
+
+同步后，根据差异翻译新增和变更页面，将译文存入临时目录，文件名与官网 slug 一致；保留 Markdown 结构与代码。
 
 ```sh
 node scripts/import-translations.mjs <译文目录> install
@@ -78,7 +80,7 @@ node scripts/import-translations.mjs <译文目录> install
 
 `projects/pi/source-manifest.json` 记录发行版、提交 ID、原文路径与哈希；`translation-manifest.json` 记录译文对应的原文哈希。
 
-对比目标发行版的 `packages/coding-agent/docs/`，翻译差异并补齐新增页面，同步两份清单、原文快照、Pi 导航、翻译说明及注册信息中的版本。本站补充示例的例外记录在来源清单的 `codeAdaptation` 中。
+对比目标发行版的 `packages/coding-agent/docs/`，翻译差异并补齐新增页面，同步两份清单、原文快照、Pi 导航、翻译说明及注册信息中的版本。本站补充示例的例外记录在来源清单的 `codeAdaptation` 中。段落拆分、行内代码格式和链接锚点等已审阅差异记录在 `structureAdaptation` 中；校验逐项核对这些例外，仍会拒绝额外的遗漏或修改。
 
 ## 页面元数据
 

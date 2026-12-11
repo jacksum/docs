@@ -3,6 +3,7 @@ import { readFile, readdir } from 'node:fs/promises';
 import { projectRoot } from '../projects.mjs';
 import { resolve } from 'node:path';
 import { parse, walk, headings, sha256 } from '../markdown.mjs';
+import { verifyReleaseStructure } from '../release-structure.mjs';
 import { pageMetadata } from '../page-metadata.mjs';
 
 function signature(text) {
@@ -47,6 +48,7 @@ export async function verify(project) {
     const source = await read(page.source);
     const translated = await read(page.target);
     assert.equal(sha256(source), page.sha256, `${page.slug}: damaged source snapshot`);
+    verifyReleaseStructure(source, translated, page);
     const original = signature(source), actual = signature(translated);
     if (page.codeAdaptation) {
       assert.ok(page.codeAdaptation.reason);

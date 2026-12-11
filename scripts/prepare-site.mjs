@@ -1,6 +1,7 @@
 import { mkdirSync, readdirSync, readFileSync, writeFileSync, rmSync, existsSync } from 'node:fs';
 import { resolve, dirname, relative, sep } from 'node:path';
 import { projects } from '../projects/registry.mjs';
+import { renderHomepage } from './homepage.mjs';
 import { projectRoot, repoRoot, siteRoot } from './projects.mjs';
 
 function filesIn(directory) {
@@ -32,7 +33,9 @@ export function prepareSite() {
   for (const path of filesIn(siteRoot)) if (!planned.has(path)) rmSync(path);
   for (const [destination, source] of planned) {
     if (!destination.startsWith(`${siteRoot}${sep}`)) throw new Error(`Path outside site root: ${destination}`);
-    const content = readFileSync(source);
+    const content = source === resolve(repoRoot, 'site/index.md')
+      ? Buffer.from(renderHomepage(readFileSync(source, 'utf8'), projects))
+      : readFileSync(source);
     if (existsSync(destination) && readFileSync(destination).equals(content)) continue;
     mkdirSync(dirname(destination), { recursive: true });
     writeFileSync(destination, content);

@@ -20,8 +20,12 @@ function runCheck(change) {
         : await readFile('upstream/' + path.split('/').at(-1), 'utf8');
       return new Response(body, { status: 200 });
     };
-    process.argv.push('--check');
-    await import(${JSON.stringify(checker)});
+    const { syncUpstream } = await import(${JSON.stringify(checker)});
+    const { changed: pages, removed, directoryChanged } = await syncUpstream({ check: true });
+    if (pages.length || removed.length || directoryChanged) {
+      console.error('Official directory metadata changed');
+      process.exitCode = 1;
+    } else console.log('Official sources unchanged');
   `;
   return spawnSync(process.execPath, ['--input-type=module', '-e', script], { cwd: root, encoding: 'utf8', timeout: 15_000 });
 }

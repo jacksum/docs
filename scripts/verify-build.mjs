@@ -6,10 +6,10 @@ import { headings } from './markdown.mjs';
 import { htmlLink } from '../theme/search-hooks.mjs';
 import { pageMetadata } from './page-metadata.mjs';
 import { projectForPath } from '../projects/registry.mjs';
-import { repoRoot, publishedPages, projectLicense } from './projects.mjs';
+import { repoRoot, publishedPages, projectLicense, siteRoot } from './projects.mjs';
 
 const output = resolve(repoRoot, 'doc_build');
-const pages = [...publishedPages(), { route: '/index', targetPath: resolve(repoRoot, 'site/index.md') }];
+const pages = [...publishedPages(), { route: '/index', targetPath: resolve(siteRoot, 'index.md') }];
 const base = '/docs/';
 const origin = 'https://jacksum.github.io';
 const routeFor = (path) => `/${relative(output, path).split(sep).join('/')}`;

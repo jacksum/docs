@@ -6,11 +6,4 @@ hero:
   name: docs-translate
   text: 中文文档
   tagline: 选择需要阅读的项目文档。
-  actions:
-    - theme: brand
-      text: Pi 文档
-      link: /pi/
-    - theme: alt
-      text: Oh My Pi 文档
-      link: /omp/
 ---

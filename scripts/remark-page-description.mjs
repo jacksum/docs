@@ -1,11 +1,11 @@
 const text = (node) => node.value ?? (node.children ?? []).map(text).join('');
 
 // The official Markdown export quotes the page description, but its HTML uses a header paragraph.
-export default function remarkPageDescription({ slugs }) {
-  const pages = new Set(slugs);
+const normalizePath = (path) => String(path ?? '').replaceAll('\\', '/');
+export default function remarkPageDescription({ paths }) {
+  const pages = new Set(paths.map(normalizePath));
   return (tree, file) => {
-    const slug = String(file.path ?? '').replaceAll('\\', '/').split('/').at(-1)?.replace(/\.md$/, '');
-    if (!pages.has(slug)) return;
+    if (!pages.has(normalizePath(file.path))) return;
     const heading = tree.children.findIndex((node) => node.type === 'heading' && node.depth === 1);
     if (heading < 0) return;
     for (let index = heading + 1; index < tree.children.length; index++) {
